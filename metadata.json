@@ -1,0 +1,6 @@
+{
+  "name": "KODAN — Groupe d'Intervention",
+  "description": "Plateforme officielle de KODAN — Groupe d'Intervention : sécurité physique, électronique et maritime, ingénierie immobilière, logistique et distribution internationale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
