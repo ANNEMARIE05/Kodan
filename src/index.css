@@ -1,38 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --font-affichage: "Outfit", sans-serif;
-  --font-corps: "Plus Jakarta Sans", sans-serif;
-  --font-technique: "JetBrains Mono", monospace;
+  --font-affichage: "Bricolage Grotesque", sans-serif;
+  --font-corps: "Manrope", sans-serif;
+  --font-technique: "IBM Plex Mono", monospace;
 
-  --color-kodan-marine: #081C3A;
-  --color-kodan-marine-clair: #102B54;
-  --color-kodan-encre: #182942;
-  --color-kodan-papier: #F6F8FB;
+  --color-kodan-obsidienne: #111513;
+  --color-kodan-emeraude: #123A2D;
+  --color-kodan-emeraude-clair: #1B5240;
+  --color-kodan-encre: #1E2421;
+  --color-kodan-ivoire: #F4F1EA;
   --color-kodan-surface: #FFFFFF;
-  --color-kodan-bordure: #DCE3EE;
-  --color-kodan-carmin: #C41E2B;
-  --color-kodan-ambre: #E88717;
-  --color-kodan-ardoise: #4C5D75;
+  --color-kodan-bordure: #E2DBD0;
+  --color-kodan-or: #C5A059;
+  --color-kodan-or-fonce: #96712E;
+  --color-kodan-pierre: #5D635E;
 }
 
 @layer base {
-  html,
-  body {
-    overflow-x: clip;
-  }
-
-  html {
+  html, body {
     font-family: var(--font-corps);
     scroll-behavior: smooth;
-    color: var(--color-kodan-marine);
-    background-color: var(--color-kodan-papier);
+    color: var(--color-kodan-obsidienne);
+    background-color: var(--color-kodan-ivoire);
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-affichage);
+    letter-spacing: -0.02em;
     text-wrap: balance;
-    overflow-wrap: break-word;
   }
 
   .chiffres-tabulaires {
@@ -41,19 +38,20 @@
   }
 }
 
-/* Trame d'ingénierie subtile pour sections structurelles */
+/* Trame architecturale subtile sur fond ivoire pierre */
 .trame-ingenierie {
   background-image:
-    linear-gradient(to right, rgba(8, 28, 58, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(8, 28, 58, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(18, 58, 45, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 58, 45, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
+/* Trame architecturale sur fond obsidienne / vert émeraude */
 .trame-ingenierie-sombre {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(197, 160, 89, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 160, 89, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
 /* Transitions fluides respectant prefers-reduced-motion */

@@ -62,7 +62,7 @@ function CoquilleApplicationKodan() {
     : null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F8FB] text-[#081C3A]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F4F1EA] text-[#141715]">
       <BarreNavigation />
 
       <main className="flex-1">

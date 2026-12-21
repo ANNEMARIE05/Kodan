@@ -25,10 +25,10 @@ export function ImageResiliente({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#081C3A] via-[#102B54] to-[#081C3A] p-6 text-center text-white ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#111513] via-[#123A2D] to-[#111513] p-6 text-center text-[#F4F1EA] ${className}`}
       >
-        <Shield className="mb-3 h-8 w-8 text-[#E88717]" aria-hidden="true" />
-        <span className="font-medium text-sm tracking-tight text-white/90">
+        <Shield className="mb-3 h-8 w-8 text-[#C5A059]" aria-hidden="true" />
+        <span className="font-medium text-sm tracking-tight text-[#F4F1EA]/90">
           {libelleSecours}
         </span>
       </div>

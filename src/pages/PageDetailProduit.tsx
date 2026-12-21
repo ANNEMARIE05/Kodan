@@ -50,25 +50,25 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
   };
 
   return (
-    <div className="bg-[#F6F8FB]">
+    <div className="bg-[#F4F1EA]">
       {/* Barre supérieure de contexte */}
-      <div className="border-b border-[#DCE3EE] bg-white">
+      <div className="border-b border-[#E2DBD0] bg-white">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => dispatch(revenirPagePrecedente())}
-              className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#081C3A] transition-colors hover:text-[#C41E2B]"
+              className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#141715] transition-colors hover:text-[#96712E]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Retour</span>
             </button>
 
-            <nav aria-label="Fil d'Ariane" className="hidden items-center gap-2 text-xs text-[#4C5D75] sm:flex">
+            <nav aria-label="Fil d'Ariane" className="hidden items-center gap-2 text-xs text-[#5D635E] sm:flex">
               <button
                 type="button"
                 onClick={() => dispatch(naviguerVers('accueil'))}
-                className="cursor-pointer hover:text-[#081C3A]"
+                className="cursor-pointer hover:text-[#141715]"
               >
                 Accueil
               </button>
@@ -76,18 +76,18 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
               <button
                 type="button"
                 onClick={() => dispatch(naviguerVers('catalogue'))}
-                className="cursor-pointer hover:text-[#081C3A]"
+                className="cursor-pointer hover:text-[#141715]"
               >
                 Catalogue
               </button>
               <span aria-hidden="true">/</span>
-              <span className="chiffres-tabulaires font-medium text-[#081C3A]">
+              <span className="chiffres-tabulaires font-medium text-[#141715]">
                 {produit.reference}
               </span>
             </nav>
           </div>
 
-          <div className="inline-flex rounded-md border border-[#DCE3EE] bg-[#F6F8FB] p-1">
+          <div className="inline-flex rounded-md border border-[#E2DBD0] bg-[#F4F1EA] p-1">
             {(['XOF', 'EUR'] as const).map((d) => (
               <button
                 key={d}
@@ -95,8 +95,8 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
                 onClick={() => dispatch(changerDevise(d))}
                 className={`cursor-pointer rounded px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                   devise === d
-                    ? 'bg-[#081C3A] text-white'
-                    : 'text-[#4C5D75] hover:text-[#081C3A]'
+                    ? 'bg-[#123A2D] text-white'
+                    : 'text-[#5D635E] hover:text-[#141715]'
                 }`}
               >
                 {d === 'XOF' ? 'FCFA' : 'EUR €'}
@@ -107,13 +107,13 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
       </div>
 
       {/* Section produit principale */}
-      <section ref={detailsRef} className="py-8 sm:py-12">
+      <section ref={detailsRef} className="py-12">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12">
+          <div className="grid items-stretch gap-8 lg:grid-cols-12">
             {/* Visuel principal */}
             <div
               data-bloc-produit
-              className="relative h-64 overflow-hidden rounded-xl border border-[#DCE3EE] bg-white sm:min-h-[340px] lg:col-span-6 lg:h-full"
+              className="relative min-h-[240px] overflow-hidden rounded-sm border border-[#E2DBD0]/45 bg-white sm:min-h-[340px] lg:col-span-6"
             >
               <ImageResiliente
                 src={produit.image}
@@ -125,11 +125,11 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
             {/* Panneau d'achat & informations clés */}
             <div
               data-bloc-produit
-              className="flex flex-col justify-between rounded-xl border border-[#DCE3EE] bg-white p-5 sm:p-8 lg:col-span-6"
+              className="flex flex-col justify-between rounded-sm border border-[#E2DBD0]/45 bg-white p-6 sm:p-8 lg:col-span-6"
             >
               <div>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#4C5D75]">
-                  <span className="font-semibold text-[#081C3A]">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#5D635E]">
+                  <span className="font-semibold text-[#141715]">
                     {produit.categorie}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -138,28 +138,28 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
                   <span className="chiffres-tabulaires">{produit.reference}</span>
                 </div>
 
-                <h1 className="mt-3 text-xl font-semibold tracking-tight text-[#081C3A] sm:text-3xl lg:text-4xl">
+                <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#141715] sm:text-4xl">
                   {produit.nom}
                 </h1>
 
-                <p className="mt-3 text-sm leading-relaxed text-[#4C5D75] sm:mt-4 sm:text-base">
+                <p className="mt-4 text-sm leading-relaxed text-[#5D635E] sm:text-base">
                   {produit.description}
                 </p>
 
-                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-3 border-t border-b border-[#DCE3EE] py-4 sm:mt-6 sm:gap-4 sm:py-5">
+                <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4 border-t border-b border-[#E2DBD0] py-5">
                   <div>
-                    <p className="chiffres-tabulaires text-2xl font-semibold text-[#081C3A] sm:text-3xl">
+                    <p className="chiffres-tabulaires text-3xl font-semibold text-[#141715]">
                       {formaterMontant(produit.prixXof * quantite, devise)}
                     </p>
-                    <p className="mt-1 text-xs text-[#4C5D75]">
+                    <p className="mt-1 text-xs text-[#5D635E]">
                       Tarif HT · {produit.unite}
                     </p>
                   </div>
                   <div className="text-left text-xs sm:text-right">
-                    <p className="font-semibold text-[#081C3A]">
+                    <p className="font-semibold text-[#141715]">
                       {produit.disponibilite}
                     </p>
-                    <p className="mt-0.5 text-[#4C5D75]">
+                    <p className="mt-0.5 text-[#5D635E]">
                       Garantie : {produit.garantie}
                     </p>
                   </div>
@@ -169,10 +169,10 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
                   {produit.pointsForts.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-2.5 text-sm text-[#182942]"
+                      className="flex items-start gap-2.5 text-sm text-[#1E2421]"
                     >
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#E88717]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A059]"
                         aria-hidden="true"
                       />
                       <span>{point}</span>
@@ -181,25 +181,25 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
                 </ul>
               </div>
 
-              <div className="mt-6 space-y-3 border-t border-[#DCE3EE] pt-5 sm:mt-8 sm:pt-6">
+              <div className="mt-8 space-y-3 border-t border-[#E2DBD0] pt-6">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <div className="inline-flex w-full items-center justify-between rounded-md border border-[#DCE3EE] bg-[#F6F8FB] sm:w-auto sm:self-start">
+                  <div className="inline-flex items-center self-start rounded-md border border-[#E2DBD0] bg-[#F4F1EA]">
                     <button
                       type="button"
                       onClick={() => definirQuantite((q) => Math.max(1, q - 1))}
                       aria-label="Diminuer la quantité"
-                      className="flex h-12 w-12 cursor-pointer items-center justify-center text-[#081C3A] hover:bg-white"
+                      className="flex h-12 w-12 cursor-pointer items-center justify-center text-[#141715] hover:bg-white"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
-                    <span className="chiffres-tabulaires w-12 text-center text-sm font-semibold text-[#081C3A]">
+                    <span className="chiffres-tabulaires w-12 text-center text-sm font-semibold text-[#141715]">
                       {quantite}
                     </span>
                     <button
                       type="button"
                       onClick={() => definirQuantite((q) => q + 1)}
                       aria-label="Augmenter la quantité"
-                      className="flex h-12 w-12 cursor-pointer items-center justify-center text-[#081C3A] hover:bg-white"
+                      className="flex h-12 w-12 cursor-pointer items-center justify-center text-[#141715] hover:bg-white"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
@@ -208,7 +208,7 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
                   <button
                     type="button"
                     onClick={gererCommande}
-                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md bg-[#081C3A] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#C41E2B]"
+                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md bg-[#123A2D] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#123A2D]"
                   >
                     <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                     <span>
@@ -222,7 +222,7 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
                 <button
                   type="button"
                   onClick={() => dispatch(naviguerVers('devis'))}
-                  className="w-full cursor-pointer rounded-md border border-[#DCE3EE] bg-[#F6F8FB] px-5 py-2.5 text-xs font-semibold text-[#081C3A] transition-colors hover:bg-white"
+                  className="w-full cursor-pointer rounded-md border border-[#E2DBD0] bg-[#F4F1EA] px-5 py-2.5 text-xs font-semibold text-[#141715] transition-colors hover:bg-white"
                 >
                   Besoin d’un volume important ? Demander un devis sur mesure
                 </button>
@@ -233,19 +233,19 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
           {/* Fiche technique détaillée pleine largeur */}
           <div
             data-bloc-produit
-            className="mt-6 rounded-xl border border-[#DCE3EE] bg-white p-5 sm:mt-8 sm:p-8"
+            className="mt-8 rounded-sm border border-[#E2DBD0]/45 bg-white p-6 sm:p-8"
           >
-            <h2 className="text-lg font-semibold text-[#081C3A] sm:text-xl">
+            <h2 className="text-xl font-semibold text-[#141715]">
               Caractéristiques techniques
             </h2>
-            <dl className="mt-4 grid gap-x-10 divide-y divide-[#DCE3EE] sm:mt-5 md:grid-cols-2">
+            <dl className="mt-5 grid gap-x-10 divide-y divide-[#E2DBD0] md:grid-cols-2">
               {produit.specifications.map((spec) => (
                 <div
                   key={spec.libelle}
-                  className="flex flex-col gap-0.5 py-3 text-sm sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:py-3.5"
+                  className="flex flex-col gap-1 py-3 text-sm sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:py-3.5"
                 >
-                  <dt className="text-xs text-[#4C5D75] sm:text-sm">{spec.libelle}</dt>
-                  <dd className="chiffres-tabulaires font-semibold text-[#081C3A] sm:text-right">
+                  <dt className="text-xs text-[#5D635E] sm:text-sm">{spec.libelle}</dt>
+                  <dd className="chiffres-tabulaires font-semibold text-[#141715] sm:text-right">
                     {spec.valeur}
                   </dd>
                 </div>
@@ -256,19 +256,19 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
       </section>
 
       {/* Produits complémentaires */}
-      <section className="border-t border-[#DCE3EE] bg-white py-14">
+      <section className="border-t border-[#E2DBD0] bg-white py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-semibold text-[#081C3A]">
+          <h2 className="text-2xl font-semibold text-[#141715]">
             Équipements et forfaits complémentaires
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {produitsAssocies.map((autre) => (
               <CarteAnimeeGsap
                 key={autre.id}
-                className="flex flex-col justify-between rounded-xl border border-[#DCE3EE] bg-[#F6F8FB]"
+                className="flex flex-col justify-between rounded-sm border border-[#E2DBD0]/45 bg-[#F4F1EA]"
               >
                 <div>
-                  <div className="h-44 overflow-hidden border-b border-[#DCE3EE]">
+                  <div className="h-44 overflow-hidden border-b border-[#E2DBD0]">
                     <ImageResiliente
                       src={autre.image}
                       alt={autre.nom}
@@ -276,22 +276,22 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
                     />
                   </div>
                   <div className="p-5">
-                    <p className="chiffres-tabulaires text-xs text-[#4C5D75]">
+                    <p className="chiffres-tabulaires text-xs text-[#5D635E]">
                       {autre.reference} · {autre.modeAcquisition}
                     </p>
-                    <h3 className="mt-1.5 text-base font-semibold text-[#081C3A]">
+                    <h3 className="mt-1.5 text-base font-semibold text-[#141715]">
                       {autre.nom}
                     </h3>
-                    <p className="chiffres-tabulaires mt-3 text-sm font-semibold text-[#C41E2B]">
+                    <p className="chiffres-tabulaires mt-3 text-sm font-semibold text-[#96712E]">
                       {formaterMontant(autre.prixXof, devise)}
                     </p>
                   </div>
                 </div>
-                <div className="border-t border-[#DCE3EE] px-5 py-3.5">
+                <div className="border-t border-[#E2DBD0] px-5 py-3.5">
                   <button
                     type="button"
                     onClick={() => dispatch(ouvrirDetailProduit(autre.id))}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#081C3A] hover:text-[#C41E2B]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#141715] hover:text-[#96712E]"
                   >
                     <span>Voir la fiche complète</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

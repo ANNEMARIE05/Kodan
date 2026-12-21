@@ -150,13 +150,11 @@ export function RideauTransitionGsap({
             <div
               key={idx}
               data-rideau-barre
-              className="relative h-full w-full border-r border-white/10 bg-[#081C3A]"
+              className={`relative h-full w-full border-r border-[#C5A059]/15 ${
+                idx % 2 === 0 ? 'bg-[#111513]' : 'bg-[#123A2D]'
+              }`}
             >
-              <span
-                className={`absolute inset-x-0 top-0 h-1 ${
-                  idx % 2 === 0 ? 'bg-[#C41E2B]' : 'bg-[#E88717]'
-                }`}
-              />
+              <span className="absolute inset-x-0 top-0 h-1 bg-[#C5A059]" />
             </div>
           ))}
         </div>
@@ -166,7 +164,9 @@ export function RideauTransitionGsap({
             <div
               key={idx}
               data-rideau-carreau
-              className="border border-white/10 bg-[#081C3A]"
+              className={`border border-[#C5A059]/15 ${
+                idx % 2 === 0 ? 'bg-[#123A2D]' : 'bg-[#111513]'
+              }`}
             />
           ))}
         </div>
@@ -177,12 +177,12 @@ export function RideauTransitionGsap({
         data-rideau-embleme
         className="absolute inset-0 flex items-center justify-center opacity-0"
       >
-        <div className="rounded-lg bg-white px-5 py-3 shadow-2xl">
+        <div className="rounded-sm border border-[#C5A059]/40 bg-[#FAF8F4] px-6 py-4 shadow-2xl">
           <img
             src={LOGO_KODAN}
             alt=""
             referrerPolicy="no-referrer"
-            className="h-9 w-auto object-contain"
+            className="h-12 w-auto object-contain"
           />
         </div>
       </div>

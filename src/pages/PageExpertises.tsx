@@ -60,11 +60,11 @@ export function PageExpertises() {
       : POLES_ACTIVITE.find((p) => p.id === filtreActif) ?? null;
 
   return (
-    <div className="bg-[#F6F8FB]">
+    <div className="bg-[#F4F1EA]">
       {/* En-tête de page */}
-      <section className="trame-ingenierie-sombre bg-[#081C3A] py-10 text-white sm:py-14">
+      <section className="trame-ingenierie-sombre bg-[#111513] py-10 text-white sm:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium text-[#E88717]">
+          <p className="text-xs font-medium text-[#C5A059]">
             KODAN — Domaines d’activité stratégiques
           </p>
           <h1 className="mt-2 max-w-3xl text-2xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -75,7 +75,7 @@ export function PageExpertises() {
           </p>
 
           {/* Barre de filtres segmentée */}
-          <div className="mt-6 grid w-full grid-cols-2 gap-1 rounded-lg bg-white/10 p-1 sm:mt-8 sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center">
+          <div className="mt-6 grid grid-cols-2 gap-1.5 rounded-lg bg-white/10 p-1.5 sm:mt-8 sm:inline-flex sm:flex-wrap sm:items-center sm:gap-1 sm:p-1">
             {FILTRES_POLES.map((filtre) => {
               const actif = filtreActif === filtre.id;
               return (
@@ -83,9 +83,9 @@ export function PageExpertises() {
                   key={filtre.id}
                   type="button"
                   onClick={() => dispatch(definirFiltrePoleExpertises(filtre.id))}
-                  className={`cursor-pointer rounded-md px-2.5 py-2 text-center text-xs font-medium transition-colors sm:px-4 sm:whitespace-nowrap sm:shrink-0 ${
+                  className={`min-h-[42px] cursor-pointer rounded-md px-3 py-2 text-center text-xs font-medium transition-colors sm:min-h-0 sm:px-4 sm:whitespace-nowrap sm:shrink-0 ${
                     actif
-                      ? 'bg-white text-[#081C3A]'
+                      ? 'bg-white text-[#141715]'
                       : 'text-slate-200 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -99,31 +99,31 @@ export function PageExpertises() {
 
       {/* Mise en avant du pôle sélectionné */}
       {poleCourant && (
-        <section className="border-b border-[#DCE3EE] bg-white py-10">
+        <section className="border-b border-[#E2DBD0] bg-white py-10">
           <div className="mx-auto grid max-w-[1320px] items-stretch gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="flex flex-col justify-center lg:col-span-7">
-              <div className="flex items-center gap-2 text-xs text-[#4C5D75]">
-                <span className="chiffres-tabulaires font-semibold text-[#C41E2B]">
+              <div className="flex items-center gap-2 text-xs text-[#5D635E]">
+                <span className="chiffres-tabulaires font-semibold text-[#96712E]">
                   {poleCourant.code}
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>{poleCourant.indicateurDetail}</span>
               </div>
-              <h2 className="mt-2 text-2xl font-semibold text-[#081C3A] sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-semibold text-[#141715] sm:text-3xl">
                 {poleCourant.numero}. {poleCourant.nom}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#4C5D75] sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#5D635E] sm:text-base">
                 {poleCourant.description}
               </p>
               <div className="mt-5 grid gap-2 sm:grid-cols-2">
                 {poleCourant.sousDomaines.map((sd) => (
-                  <p key={sd} className="text-xs font-medium text-[#182942]">
+                  <p key={sd} className="text-xs font-medium text-[#1E2421]">
                     — {sd}
                   </p>
                 ))}
               </div>
             </div>
-            <div className="relative h-60 overflow-hidden rounded-xl border border-[#DCE3EE] lg:col-span-5 lg:h-full">
+            <div className="relative h-60 overflow-hidden rounded-sm border border-[#E2DBD0]/45 lg:col-span-5 lg:h-full">
               <ImageResiliente
                 src={poleCourant.imageSecondaire}
                 alt={poleCourant.nom}
@@ -137,13 +137,13 @@ export function PageExpertises() {
       {/* Liste des services */}
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-col gap-1 text-xs text-[#4C5D75] sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
-            <span className="chiffres-tabulaires">
+          <div className="mb-6 flex flex-col gap-1 text-xs text-[#5D635E] sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
+            <span className="chiffres-tabulaires font-medium text-[#141715]">
               {chargement
                 ? 'Chargement des prestations...'
                 : `${services.length} prestation${services.length > 1 ? 's' : ''} détaillée${services.length > 1 ? 's' : ''}`}
             </span>
-            <span>Cliquez sur une prestation pour consulter sa fiche technique</span>
+            <span>Touchez une prestation pour consulter sa fiche technique</span>
           </div>
 
           {chargement ? (
@@ -151,7 +151,7 @@ export function PageExpertises() {
               {[1, 2, 3].map((n) => (
                 <div
                   key={n}
-                  className="h-96 animate-pulse rounded-xl border border-[#DCE3EE] bg-white"
+                  className="h-96 animate-pulse rounded-sm border border-[#E2DBD0]/45 bg-white"
                 />
               ))}
             </div>
@@ -164,10 +164,10 @@ export function PageExpertises() {
                 <CarteAnimeeGsap
                   key={service.id}
                   attributAnimation="data-carte-service"
-                  className="flex flex-col justify-between rounded-xl border border-[#DCE3EE] bg-white"
+                  className="flex flex-col justify-between rounded-sm border border-[#E2DBD0]/45 bg-white"
                 >
                   <div>
-                    <div className="relative h-48 overflow-hidden border-b border-[#DCE3EE]">
+                    <div className="relative h-48 overflow-hidden border-b border-[#E2DBD0]">
                       <ImageResiliente
                         src={service.image}
                         alt={service.titre}
@@ -175,8 +175,8 @@ export function PageExpertises() {
                       />
                     </div>
 
-                    <div className="p-4 sm:p-6">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#4C5D75]">
+                    <div className="p-6">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#5D635E]">
                         <span>{service.categorie}</span>
                         <span aria-hidden="true">·</span>
                         <span className="chiffres-tabulaires">
@@ -184,24 +184,24 @@ export function PageExpertises() {
                         </span>
                       </div>
 
-                      <h3 className="mt-2 text-base font-semibold leading-snug text-[#081C3A] sm:text-lg">
+                      <h3 className="mt-2 text-lg font-semibold leading-snug text-[#141715]">
                         {service.titre}
                       </h3>
 
-                      <p className="mt-2 text-sm leading-relaxed text-[#4C5D75] sm:mt-2.5">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#5D635E]">
                         {service.resume}
                       </p>
 
-                      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#DCE3EE] pt-4 text-xs sm:mt-5">
-                        <div className="min-w-0">
-                          <dt className="text-[#4C5D75]">Déploiement</dt>
-                          <dd className="mt-0.5 font-semibold text-[#081C3A]">
+                      <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-[#E2DBD0] pt-4 text-xs">
+                        <div>
+                          <dt className="text-[#5D635E]">Déploiement</dt>
+                          <dd className="mt-0.5 font-semibold text-[#141715]">
                             {service.delaiDeploiement}
                           </dd>
                         </div>
-                        <div className="min-w-0">
-                          <dt className="text-[#4C5D75]">Base indicative</dt>
-                          <dd className="chiffres-tabulaires mt-0.5 font-semibold text-[#C41E2B]">
+                        <div>
+                          <dt className="text-[#5D635E]">Base indicative</dt>
+                          <dd className="chiffres-tabulaires mt-0.5 font-semibold text-[#96712E]">
                             {formaterMontant(service.tarifIndicatifXof, devise)}
                           </dd>
                         </div>
@@ -209,13 +209,13 @@ export function PageExpertises() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 border-t border-[#DCE3EE] bg-[#F6F8FB]/60 px-4 py-3.5 sm:px-6 sm:py-4">
+                  <div className="flex items-center gap-2 border-t border-[#E2DBD0] bg-[#F4F1EA]/60 px-6 py-4">
                     <button
                       type="button"
                       onClick={() => dispatch(ouvrirDetailService(service.id))}
-                      className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#DCE3EE] bg-white px-2.5 py-2.5 text-xs font-medium text-[#081C3A] transition-colors hover:bg-[#F6F8FB] sm:px-3 sm:py-2"
+                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#E2DBD0] bg-white px-3 py-2 text-xs font-medium text-[#141715] whitespace-nowrap transition-colors hover:bg-[#F4F1EA]"
                     >
-                      <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Voir détails</span>
                     </button>
                     <button
@@ -229,10 +229,10 @@ export function PageExpertises() {
                         );
                         dispatch(naviguerVers('devis'));
                       }}
-                      className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#081C3A] px-2.5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#C41E2B] sm:px-3 sm:py-2"
+                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#123A2D] px-3 py-2 text-xs font-medium text-white whitespace-nowrap transition-colors hover:bg-[#123A2D]"
                     >
                       <span>Devis</span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </CarteAnimeeGsap>

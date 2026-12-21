@@ -7,7 +7,7 @@ import type {
   TemoignageClient,
 } from '../modeles/kodan.types';
 
-export const LOGO_KODAN = '/assets/aistudio/image_b835b04d.png';
+export const LOGO_KODAN = '/assets/aistudio/logo_kodan.png';
 
 export const IMAGES_KODAN = {
   heroSecurite: '/src/assets/images/kodan_hero_securite_1797322779303.jpg',
