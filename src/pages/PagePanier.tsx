@@ -6,6 +6,7 @@ import {
   Check,
   Clock,
   FileCheck2,
+  MessageCircle,
   Minus,
   Plus,
   Printer,
@@ -39,6 +40,7 @@ import {
 } from '../magasin/tranchePanier';
 import type { CommandeClient, CoordonneesClient } from '../modeles/kodan.types';
 import { serviceKodan } from '../services/serviceKodan';
+import { construireMessagePanier, ouvrirWhatsApp } from '../services/whatsapp';
 
 const COORDONNEES_INITIALES: CoordonneesClient = {
   nomComplet: '',
@@ -194,16 +196,16 @@ export function PagePanier() {
     icone: 'truck' | 'wrench' | 'building',
     actif: boolean
   ) => {
-    const classe = `h-4 w-4 shrink-0 ${actif ? 'text-[#C5A059]' : 'text-[#123A2D]'}`;
+    const classe = `h-4 w-4 shrink-0 ${actif ? 'text-[#c5a46d]' : 'text-[#183b32]'}`;
     if (icone === 'truck') return <Truck className={classe} aria-hidden="true" />;
     if (icone === 'wrench') return <Wrench className={classe} aria-hidden="true" />;
     return <Building2 className={classe} aria-hidden="true" />;
   };
 
   return (
-    <div className="bg-[#F4F1EA]">
+    <div className="bg-[#f7f5ef]">
       {/* En-tête éditorial Obsidienne & Or */}
-      <section className="trame-ingenierie-sombre bg-[#111513] text-[#F4F1EA]">
+      <section className="trame-ingenierie-sombre bg-[#102820] text-[#f7f5ef]">
         <div className="mx-auto max-w-[1320px] px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-12 lg:px-8">
           {/* Barre de contexte supérieure : Retour, Fil d'Ariane, Devise */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
@@ -211,7 +213,7 @@ export function PagePanier() {
               <button
                 type="button"
                 onClick={() => dispatch(revenirPagePrecedente())}
-                className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 text-xs font-semibold text-[#F4F1EA] transition-colors hover:text-[#C5A059]"
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 text-xs font-semibold text-[#f7f5ef] transition-colors hover:text-[#c5a46d]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 <span>Retour</span>
@@ -237,7 +239,7 @@ export function PagePanier() {
                   Catalogue
                 </button>
                 <span aria-hidden="true">/</span>
-                <span className="font-medium text-[#C5A059]">Panier</span>
+                <span className="font-medium text-[#c5a46d]">Panier</span>
               </nav>
             </div>
 
@@ -250,8 +252,8 @@ export function PagePanier() {
                   onClick={() => dispatch(changerDevise(d))}
                   className={`cursor-pointer rounded-xs px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                     devise === d
-                      ? 'bg-[#C5A059] text-[#111513]'
-                      : 'text-[#CBD3CE] hover:text-white'
+                      ? 'bg-[#c5a46d] text-[#102820]'
+                      : 'text-[#d0d9d3] hover:text-white'
                   }`}
                 >
                   {d === 'XOF' ? 'FCFA' : 'EUR €'}
@@ -263,7 +265,7 @@ export function PagePanier() {
           {/* Titre éditorial + Tunnel 3 étapes */}
           <div className="mt-7 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium text-[#C5A059]">
+              <p className="text-xs font-medium text-[#c5a46d]">
                 KODAN — Approvisionnement & Bon de Commande Officiel
               </p>
               <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
@@ -306,9 +308,9 @@ export function PagePanier() {
                       }}
                       className={`w-full border-t-2 pt-2.5 text-left transition-colors ${
                         estActive
-                          ? 'border-[#C5A059] text-white'
+                          ? 'border-[#c5a46d] text-white'
                           : estTerminee
-                            ? 'border-[#123A2D] text-[#C5A059]'
+                            ? 'border-[#183b32] text-[#c5a46d]'
                             : 'border-white/15 text-[#7F8882]'
                       } ${estCliquable ? 'cursor-pointer hover:text-white' : 'cursor-default'}`}
                     >
@@ -333,18 +335,18 @@ export function PagePanier() {
           {/* ÉTAPE 3 : REÇU OFFICIEL DE COMMANDE */}
           {etape === 'confirmation' && commandeConfirmee ? (
             <div data-bloc-panier className="mx-auto max-w-4xl space-y-6">
-              <article className="overflow-hidden rounded-sm border border-[#E2DBD0]/60 bg-white shadow-xs">
+              <article className="overflow-hidden rounded-sm border border-[#e8e8e2]/60 bg-white shadow-xs">
                 {/* Bandeau officiel Émeraude Profond */}
-                <div className="flex flex-col justify-between gap-5 border-b border-[#C5A059]/30 bg-[#123A2D] p-6 text-[#F4F1EA] sm:flex-row sm:items-center sm:p-8">
+                <div className="flex flex-col justify-between gap-5 border-b border-[#c5a46d]/30 bg-[#183b32] p-6 text-[#f7f5ef] sm:flex-row sm:items-center sm:p-8">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm border border-[#C5A059]/40 bg-[#111513]/40">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm border border-[#c5a46d]/40 bg-[#102820]/40">
                       <Check
-                        className="h-6 w-6 text-[#C5A059]"
+                        className="h-6 w-6 text-[#c5a46d]"
                         aria-hidden="true"
                       />
                     </div>
                     <div>
-                      <p className="text-xs font-medium text-[#C5A059]">
+                      <p className="text-xs font-medium text-[#c5a46d]">
                         Confirmation enregistrée · Statut : {commandeConfirmee.statut}
                       </p>
                       <h2 className="mt-1 text-xl font-semibold text-white sm:text-2xl">
@@ -364,43 +366,43 @@ export function PagePanier() {
                 </div>
 
                 {/* Informations client & synthèse financière */}
-                <div className="grid gap-6 border-b border-[#E2DBD0] p-6 sm:grid-cols-2 sm:p-8">
+                <div className="grid gap-6 border-b border-[#e8e8e2] p-6 sm:grid-cols-2 sm:p-8">
                   <div className="space-y-3">
-                    <p className="text-xs font-semibold text-[#96712E]">
+                    <p className="text-xs font-semibold text-[#9a7b45]">
                       Donneur d’ordre & déploiement
                     </p>
                     <dl className="space-y-2 text-sm">
                       <div className="flex justify-between gap-4">
-                        <dt className="text-[#5D635E]">Contact</dt>
-                        <dd className="text-right font-semibold text-[#141715]">
+                        <dt className="text-[#69736e]">Contact</dt>
+                        <dd className="text-right font-semibold text-[#17231f]">
                           {commandeConfirmee.client.nomComplet}
                         </dd>
                       </div>
                       {commandeConfirmee.client.entreprise && (
                         <div className="flex justify-between gap-4">
-                          <dt className="text-[#5D635E]">Organisation</dt>
-                          <dd className="text-right font-medium text-[#141715]">
+                          <dt className="text-[#69736e]">Organisation</dt>
+                          <dd className="text-right font-medium text-[#17231f]">
                             {commandeConfirmee.client.entreprise}
                           </dd>
                         </div>
                       )}
                       <div className="flex justify-between gap-4">
-                        <dt className="text-[#5D635E]">Coordonnées</dt>
-                        <dd className="text-right text-[#141715]">
+                        <dt className="text-[#69736e]">Coordonnées</dt>
+                        <dd className="text-right text-[#17231f]">
                           {commandeConfirmee.client.telephone} ·{' '}
                           {commandeConfirmee.client.email}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <dt className="text-[#5D635E]">Mode choisi</dt>
-                        <dd className="text-right font-semibold text-[#123A2D]">
+                        <dt className="text-[#69736e]">Mode choisi</dt>
+                        <dd className="text-right font-semibold text-[#183b32]">
                           {commandeConfirmee.modeLivraison}
                         </dd>
                       </div>
                       {commandeConfirmee.client.ville && (
                         <div className="flex justify-between gap-4">
-                          <dt className="text-[#5D635E]">Site d’intervention</dt>
-                          <dd className="text-right text-[#141715]">
+                          <dt className="text-[#69736e]">Site d’intervention</dt>
+                          <dd className="text-right text-[#17231f]">
                             {commandeConfirmee.client.ville}
                           </dd>
                         </div>
@@ -408,26 +410,26 @@ export function PagePanier() {
                     </dl>
                   </div>
 
-                  <div className="rounded-sm border border-[#E2DBD0]/60 bg-[#FAF8F4] p-5">
-                    <p className="text-xs font-semibold text-[#96712E]">
+                  <div className="rounded-sm border border-[#e8e8e2]/60 bg-[#fbfbf9] p-5">
+                    <p className="text-xs font-semibold text-[#9a7b45]">
                       Synthèse financière
                     </p>
                     <dl className="mt-3 space-y-2 text-sm">
-                      <div className="flex justify-between text-[#5D635E]">
+                      <div className="flex justify-between text-[#69736e]">
                         <dt>Sous-total HT</dt>
-                        <dd className="chiffres-tabulaires font-medium text-[#141715]">
+                        <dd className="chiffres-tabulaires font-medium text-[#17231f]">
                           {formaterMontant(commandeConfirmee.sousTotalXof, devise)}
                         </dd>
                       </div>
-                      <div className="flex justify-between text-[#5D635E]">
+                      <div className="flex justify-between text-[#69736e]">
                         <dt>TVA (18 %)</dt>
-                        <dd className="chiffres-tabulaires font-medium text-[#141715]">
+                        <dd className="chiffres-tabulaires font-medium text-[#17231f]">
                           {formaterMontant(commandeConfirmee.tvaXof, devise)}
                         </dd>
                       </div>
-                      <div className="flex items-baseline justify-between border-t border-[#E2DBD0] pt-3">
-                        <dt className="font-semibold text-[#141715]">Total TTC</dt>
-                        <dd className="chiffres-tabulaires text-xl font-semibold text-[#123A2D]">
+                      <div className="flex items-baseline justify-between border-t border-[#e8e8e2] pt-3">
+                        <dt className="font-semibold text-[#17231f]">Total TTC</dt>
+                        <dd className="chiffres-tabulaires text-xl font-semibold text-[#183b32]">
                           {formaterMontant(commandeConfirmee.totalTtcXof, devise)}
                         </dd>
                       </div>
@@ -437,10 +439,10 @@ export function PagePanier() {
 
                 {/* Détail des lignes commandées */}
                 <div className="p-6 sm:p-8">
-                  <p className="text-xs font-semibold text-[#96712E]">
+                  <p className="text-xs font-semibold text-[#9a7b45]">
                     Détail des équipements & forfaits commandés
                   </p>
-                  <ul className="mt-4 divide-y divide-[#E2DBD0]">
+                  <ul className="mt-4 divide-y divide-[#e8e8e2]">
                     {commandeConfirmee.lignes.map((ligne) => (
                       <li
                         key={ligne.produit.id}
@@ -451,22 +453,22 @@ export function PagePanier() {
                             src={ligne.produit.image}
                             alt={ligne.produit.nom}
                             referrerPolicy="no-referrer"
-                            className="h-14 w-16 shrink-0 rounded-sm border border-[#E2DBD0]/60 object-cover"
+                            className="h-14 w-16 shrink-0 rounded-sm border border-[#e8e8e2]/60 object-cover"
                           />
                           <div>
-                            <p className="chiffres-tabulaires text-xs text-[#5D635E]">
+                            <p className="chiffres-tabulaires text-xs text-[#69736e]">
                               {ligne.produit.reference} · {ligne.produit.modeAcquisition}
                             </p>
-                            <p className="text-sm font-semibold text-[#141715]">
+                            <p className="text-sm font-semibold text-[#17231f]">
                               {ligne.produit.nom}
                             </p>
-                            <p className="chiffres-tabulaires text-xs text-[#5D635E]">
+                            <p className="chiffres-tabulaires text-xs text-[#69736e]">
                               {formaterMontant(ligne.produit.prixXof, devise)} ×{' '}
                               {ligne.quantite}
                             </p>
                           </div>
                         </div>
-                        <p className="chiffres-tabulaires text-sm font-semibold text-[#141715] sm:text-right">
+                        <p className="chiffres-tabulaires text-sm font-semibold text-[#17231f] sm:text-right">
                           {formaterMontant(
                             ligne.produit.prixXof * ligne.quantite,
                             devise
@@ -476,9 +478,9 @@ export function PagePanier() {
                     ))}
                   </ul>
 
-                  <div className="mt-6 rounded-sm border border-[#C5A059]/30 bg-[#FAF8F4] p-4 text-xs leading-relaxed text-[#5D635E]">
+                  <div className="mt-6 rounded-sm border border-[#c5a46d]/30 bg-[#fbfbf9] p-4 text-xs leading-relaxed text-[#69736e]">
                     Un chargé d’affaires KODAN vous contacte sous{' '}
-                    <strong className="font-semibold text-[#141715]">
+                    <strong className="font-semibold text-[#17231f]">
                       2 heures ouvrées
                     </strong>{' '}
                     pour confirmer votre créneau de{' '}
@@ -489,9 +491,9 @@ export function PagePanier() {
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] px-5 py-2.5 text-xs font-semibold text-[#141715] transition-colors hover:border-[#123A2D] hover:bg-white"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] px-5 py-2.5 text-xs font-semibold text-[#17231f] transition-colors hover:border-[#183b32] hover:bg-white"
                     >
-                      <Printer className="h-4 w-4 text-[#96712E]" aria-hidden="true" />
+                      <Printer className="h-4 w-4 text-[#9a7b45]" aria-hidden="true" />
                       <span>Imprimer le récapitulatif</span>
                     </button>
 
@@ -499,10 +501,10 @@ export function PagePanier() {
                       <button
                         type="button"
                         onClick={() => dispatch(naviguerVers('catalogue'))}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#123A2D] px-6 py-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors hover:bg-[#111513]"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#183b32] px-6 py-2.5 text-xs font-semibold text-[#f7f5ef] transition-colors hover:bg-[#102820]"
                       >
                         <span>Retour au catalogue</span>
-                        <ArrowRight className="h-4 w-4 text-[#C5A059]" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 text-[#c5a46d]" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -514,21 +516,21 @@ export function PagePanier() {
             <div className="space-y-12">
               <div
                 data-bloc-panier
-                className="mx-auto max-w-2xl rounded-sm border border-[#E2DBD0]/55 bg-white p-8 text-center sm:p-12"
+                className="mx-auto max-w-2xl rounded-sm border border-[#e8e8e2]/55 bg-white p-8 text-center sm:p-12"
               >
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-sm border border-[#C5A059]/35 bg-[#FAF8F4]">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-sm border border-[#c5a46d]/35 bg-[#fbfbf9]">
                   <ShoppingBag
-                    className="h-7 w-7 text-[#123A2D]"
+                    className="h-7 w-7 text-[#183b32]"
                     aria-hidden="true"
                   />
                 </div>
-                <p className="mt-5 text-xs font-semibold text-[#96712E]">
+                <p className="mt-5 text-xs font-semibold text-[#9a7b45]">
                   Sélection vide
                 </p>
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#141715]">
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#17231f]">
                   Votre panier KODAN attend votre sélection
                 </h2>
-                <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#5D635E]">
+                <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#69736e]">
                   Ajoutez des équipements de sécurité électronique, du matériel BTP ou des forfaits logistiques pour préparer votre bon de commande en quelques instants.
                 </p>
 
@@ -536,15 +538,15 @@ export function PagePanier() {
                   <button
                     type="button"
                     onClick={() => dispatch(naviguerVers('catalogue'))}
-                    className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#123A2D] px-6 py-3 text-sm font-semibold text-[#F4F1EA] transition-colors hover:bg-[#111513]"
+                    className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#183b32] px-6 py-3 text-sm font-semibold text-[#f7f5ef] transition-colors hover:bg-[#102820]"
                   >
                     <span>Explorer le catalogue</span>
-                    <ArrowRight className="h-4 w-4 text-[#C5A059]" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-[#c5a46d]" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => dispatch(naviguerVers('devis'))}
-                    className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] px-6 py-3 text-sm font-semibold text-[#141715] transition-colors hover:border-[#123A2D] hover:bg-white"
+                    className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] px-6 py-3 text-sm font-semibold text-[#17231f] transition-colors hover:border-[#183b32] hover:bg-white"
                   >
                     <span>Demander un devis sur mesure</span>
                   </button>
@@ -555,17 +557,17 @@ export function PagePanier() {
               <div data-bloc-panier>
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                   <div>
-                    <p className="text-xs font-semibold text-[#96712E]">
+                    <p className="text-xs font-semibold text-[#9a7b45]">
                       Sélection rapide KODAN
                     </p>
-                    <h2 className="mt-1 text-xl font-semibold text-[#141715] sm:text-2xl">
+                    <h2 className="mt-1 text-xl font-semibold text-[#17231f] sm:text-2xl">
                       Équipements et forfaits les plus sollicités
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={() => dispatch(naviguerVers('catalogue'))}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#123A2D] hover:text-[#96712E]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#183b32] hover:text-[#9a7b45]"
                   >
                     <span>Voir tout le catalogue</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -576,10 +578,10 @@ export function PagePanier() {
                   {produitsSuggestions.map((produit) => (
                     <CarteAnimeeGsap
                       key={produit.id}
-                      className="flex flex-col justify-between rounded-sm border border-[#E2DBD0]/45 bg-white"
+                      className="flex flex-col justify-between rounded-sm border border-[#e8e8e2]/45 bg-white"
                     >
                       <div>
-                        <div className="h-44 overflow-hidden border-b border-[#E2DBD0]">
+                        <div className="h-44 overflow-hidden border-b border-[#e8e8e2]">
                           <ImageResiliente
                             src={produit.image}
                             alt={produit.nom}
@@ -587,23 +589,23 @@ export function PagePanier() {
                           />
                         </div>
                         <div className="p-5">
-                          <p className="chiffres-tabulaires text-xs text-[#5D635E]">
+                          <p className="chiffres-tabulaires text-xs text-[#69736e]">
                             {produit.categorie} · {produit.reference}
                           </p>
-                          <h3 className="mt-1.5 text-base font-semibold text-[#141715]">
+                          <h3 className="mt-1.5 text-base font-semibold text-[#17231f]">
                             {produit.nom}
                           </h3>
-                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5D635E]">
+                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#69736e]">
                             {produit.resume}
                           </p>
                         </div>
                       </div>
-                      <div className="border-t border-[#E2DBD0] bg-[#FAF8F4] px-5 py-4">
+                      <div className="border-t border-[#e8e8e2] bg-[#fbfbf9] px-5 py-4">
                         <div className="flex items-baseline justify-between">
-                          <span className="chiffres-tabulaires text-base font-semibold text-[#123A2D]">
+                          <span className="chiffres-tabulaires text-base font-semibold text-[#183b32]">
                             {formaterMontant(produit.prixXof, devise)}
                           </span>
-                          <span className="text-[11px] text-[#5D635E]">
+                          <span className="text-[11px] text-[#69736e]">
                             HT · {produit.modeAcquisition}
                           </span>
                         </div>
@@ -611,7 +613,7 @@ export function PagePanier() {
                           <button
                             type="button"
                             onClick={() => dispatch(ouvrirDetailProduit(produit.id))}
-                            className="min-h-[40px] flex-1 cursor-pointer rounded-sm border border-[#E2DBD0] bg-white px-3 text-xs font-medium text-[#141715] transition-colors hover:bg-[#F4F1EA]"
+                            className="min-h-[40px] flex-1 cursor-pointer rounded-sm border border-[#e8e8e2] bg-white px-3 text-xs font-medium text-[#17231f] transition-colors hover:bg-[#f7f5ef]"
                           >
                             Détails
                           </button>
@@ -620,9 +622,9 @@ export function PagePanier() {
                             onClick={() =>
                               dispatch(ajouterAuPanier({ produit, quantite: 1 }))
                             }
-                            className="inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#123A2D] px-3 text-xs font-medium text-[#F4F1EA] transition-colors hover:bg-[#111513]"
+                            className="inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#183b32] px-3 text-xs font-medium text-[#f7f5ef] transition-colors hover:bg-[#102820]"
                           >
-                            <Plus className="h-3.5 w-3.5 text-[#C5A059]" aria-hidden="true" />
+                            <Plus className="h-3.5 w-3.5 text-[#c5a46d]" aria-hidden="true" />
                             <span>Ajouter</span>
                           </button>
                         </div>
@@ -636,32 +638,32 @@ export function PagePanier() {
               {historiqueCommandes.length > 0 && (
                 <div
                   data-bloc-panier
-                  className="rounded-sm border border-[#E2DBD0]/55 bg-white p-6 sm:p-8"
+                  className="rounded-sm border border-[#e8e8e2]/55 bg-white p-6 sm:p-8"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DBD0] pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e8e2] pb-4">
                     <div>
-                      <p className="text-xs font-semibold text-[#96712E]">
+                      <p className="text-xs font-semibold text-[#9a7b45]">
                         Historique client
                       </p>
-                      <h3 className="mt-1 text-lg font-semibold text-[#141715]">
+                      <h3 className="mt-1 text-lg font-semibold text-[#17231f]">
                         Vos dernières commandes validées ({historiqueCommandes.length})
                       </h3>
                     </div>
                   </div>
-                  <div className="mt-4 divide-y divide-[#E2DBD0]">
+                  <div className="mt-4 divide-y divide-[#e8e8e2]">
                     {historiqueCommandes.slice(0, 3).map((cmd) => (
                       <div
                         key={cmd.id}
                         className="flex flex-col justify-between gap-2 py-3.5 text-sm sm:flex-row sm:items-center"
                       >
                         <div>
-                          <span className="chiffres-tabulaires font-semibold text-[#141715]">
+                          <span className="chiffres-tabulaires font-semibold text-[#17231f]">
                             {cmd.reference}
                           </span>
-                          <span className="mx-2 text-[#5D635E]" aria-hidden="true">
+                          <span className="mx-2 text-[#69736e]" aria-hidden="true">
                             ·
                           </span>
-                          <span className="text-xs text-[#5D635E]">
+                          <span className="text-xs text-[#69736e]">
                             {new Date(cmd.dateCreation).toLocaleDateString('fr-FR', {
                               day: '2-digit',
                               month: 'long',
@@ -670,7 +672,7 @@ export function PagePanier() {
                             — {cmd.modeLivraison}
                           </span>
                         </div>
-                        <span className="chiffres-tabulaires font-semibold text-[#123A2D]">
+                        <span className="chiffres-tabulaires font-semibold text-[#183b32]">
                           {formaterMontant(cmd.totalTtcXof, devise)}
                         </span>
                       </div>
@@ -687,10 +689,10 @@ export function PagePanier() {
                 {etape === 'panier' ? (
                   <>
                     {/* Barre d'actions de la liste */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DBD0] pb-4">
-                      <h2 className="text-base font-semibold text-[#141715] sm:text-lg">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e8e2] pb-4">
+                      <h2 className="text-base font-semibold text-[#17231f] sm:text-lg">
                         Articles dans votre sélection{' '}
-                        <span className="chiffres-tabulaires text-sm font-normal text-[#5D635E]">
+                        <span className="chiffres-tabulaires text-sm font-normal text-[#69736e]">
                           ({totalArticles})
                         </span>
                       </h2>
@@ -699,7 +701,7 @@ export function PagePanier() {
                         <button
                           type="button"
                           onClick={() => dispatch(naviguerVers('catalogue'))}
-                          className="cursor-pointer text-xs font-semibold text-[#123A2D] transition-colors hover:text-[#96712E]"
+                          className="cursor-pointer text-xs font-semibold text-[#183b32] transition-colors hover:text-[#9a7b45]"
                         >
                           + Ajouter d’autres articles
                         </button>
@@ -708,27 +710,27 @@ export function PagePanier() {
                           <button
                             type="button"
                             onClick={() => definirConfirmerVidage(true)}
-                            className="cursor-pointer text-xs text-[#5D635E] transition-colors hover:text-[#96712E]"
+                            className="cursor-pointer text-xs text-[#69736e] transition-colors hover:text-[#9a7b45]"
                           >
                             Vider le panier
                           </button>
                         ) : (
                           <div className="inline-flex items-center gap-2 text-xs">
-                            <span className="text-[#5D635E]">Tout retirer ?</span>
+                            <span className="text-[#69736e]">Tout retirer ?</span>
                             <button
                               type="button"
                               onClick={() => {
                                 dispatch(viderPanier());
                                 definirConfirmerVidage(false);
                               }}
-                              className="cursor-pointer font-semibold text-[#96712E] underline"
+                              className="cursor-pointer font-semibold text-[#9a7b45] underline"
                             >
                               Oui
                             </button>
                             <button
                               type="button"
                               onClick={() => definirConfirmerVidage(false)}
-                              className="cursor-pointer text-[#5D635E] hover:text-[#141715]"
+                              className="cursor-pointer text-[#69736e] hover:text-[#17231f]"
                             >
                               Annuler
                             </button>
@@ -742,7 +744,7 @@ export function PagePanier() {
                       {lignes.map((ligne) => (
                         <li
                           key={ligne.produit.id}
-                          className="overflow-hidden rounded-sm border border-[#E2DBD0]/55 bg-white transition-colors hover:border-[#C5A059]/60"
+                          className="overflow-hidden rounded-sm border border-[#e8e8e2]/55 bg-white transition-colors hover:border-[#c5a46d]/60"
                         >
                           <div className="flex flex-col sm:flex-row">
                             {/* Miniature produit */}
@@ -751,7 +753,7 @@ export function PagePanier() {
                               onClick={() =>
                                 dispatch(ouvrirDetailProduit(ligne.produit.id))
                               }
-                              className="h-44 w-full shrink-0 cursor-pointer overflow-hidden border-b border-[#E2DBD0] bg-[#FAF8F4] sm:h-auto sm:w-40 sm:border-r sm:border-b-0"
+                              className="h-44 w-full shrink-0 cursor-pointer overflow-hidden border-b border-[#e8e8e2] bg-[#fbfbf9] sm:h-auto sm:w-40 sm:border-r sm:border-b-0"
                               aria-label={`Voir la fiche de ${ligne.produit.nom}`}
                             >
                               <ImageResiliente
@@ -765,7 +767,7 @@ export function PagePanier() {
                             <div className="flex flex-1 flex-col justify-between p-5">
                               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                                 <div className="min-w-0">
-                                  <p className="chiffres-tabulaires text-xs text-[#5D635E]">
+                                  <p className="chiffres-tabulaires text-xs text-[#69736e]">
                                     {ligne.produit.categorie} ·{' '}
                                     {ligne.produit.modeAcquisition} ·{' '}
                                     {ligne.produit.reference}
@@ -775,24 +777,24 @@ export function PagePanier() {
                                     onClick={() =>
                                       dispatch(ouvrirDetailProduit(ligne.produit.id))
                                     }
-                                    className="mt-1 cursor-pointer text-left text-base font-semibold leading-snug text-[#141715] transition-colors hover:text-[#123A2D] sm:text-lg"
+                                    className="mt-1 cursor-pointer text-left text-base font-semibold leading-snug text-[#17231f] transition-colors hover:text-[#183b32] sm:text-lg"
                                   >
                                     {ligne.produit.nom}
                                   </button>
-                                  <p className="mt-1.5 text-xs text-[#5D635E]">
+                                  <p className="mt-1.5 text-xs text-[#69736e]">
                                     {ligne.produit.disponibilite} · Garantie :{' '}
                                     {ligne.produit.garantie}
                                   </p>
                                 </div>
 
                                 <div className="text-left sm:shrink-0 sm:text-right">
-                                  <p className="chiffres-tabulaires text-lg font-semibold text-[#123A2D]">
+                                  <p className="chiffres-tabulaires text-lg font-semibold text-[#183b32]">
                                     {formaterMontant(
                                       ligne.produit.prixXof * ligne.quantite,
                                       devise
                                     )}
                                   </p>
-                                  <p className="chiffres-tabulaires mt-0.5 text-[11px] text-[#5D635E]">
+                                  <p className="chiffres-tabulaires mt-0.5 text-[11px] text-[#69736e]">
                                     {formaterMontant(ligne.produit.prixXof, devise)} HT /{' '}
                                     {ligne.produit.unite}
                                   </p>
@@ -800,8 +802,8 @@ export function PagePanier() {
                               </div>
 
                               {/* Ligne quantité + suppression */}
-                              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2DBD0]/80 pt-4">
-                                <div className="inline-flex items-center rounded-sm border border-[#E2DBD0] bg-[#FAF8F4]">
+                              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#e8e8e2]/80 pt-4">
+                                <div className="inline-flex items-center rounded-sm border border-[#e8e8e2] bg-[#fbfbf9]">
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -813,11 +815,11 @@ export function PagePanier() {
                                       )
                                     }
                                     aria-label={`Diminuer la quantité de ${ligne.produit.nom}`}
-                                    className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#141715] transition-colors hover:bg-white"
+                                    className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#17231f] transition-colors hover:bg-white"
                                   >
                                     <Minus className="h-3.5 w-3.5" />
                                   </button>
-                                  <span className="chiffres-tabulaires w-10 text-center text-sm font-semibold text-[#141715]">
+                                  <span className="chiffres-tabulaires w-10 text-center text-sm font-semibold text-[#17231f]">
                                     {ligne.quantite}
                                   </span>
                                   <button
@@ -831,7 +833,7 @@ export function PagePanier() {
                                       )
                                     }
                                     aria-label={`Augmenter la quantité de ${ligne.produit.nom}`}
-                                    className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#141715] transition-colors hover:bg-white"
+                                    className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#17231f] transition-colors hover:bg-white"
                                   >
                                     <Plus className="h-3.5 w-3.5" />
                                   </button>
@@ -842,7 +844,7 @@ export function PagePanier() {
                                   onClick={() =>
                                     dispatch(retirerDuPanier(ligne.produit.id))
                                   }
-                                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-sm px-2.5 text-xs font-medium text-[#5D635E] transition-colors hover:bg-[#FAF8F4] hover:text-[#96712E]"
+                                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-sm px-2.5 text-xs font-medium text-[#69736e] transition-colors hover:bg-[#fbfbf9] hover:text-[#9a7b45]"
                                 >
                                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                                   <span>Retirer</span>
@@ -857,26 +859,26 @@ export function PagePanier() {
                     {/* Suggestions complémentaires sobres */}
                     {produitsSuggestions.length > 0 && (
                       <div className="pt-4">
-                        <p className="text-xs font-semibold text-[#96712E]">
+                        <p className="text-xs font-semibold text-[#9a7b45]">
                           Compléter votre déploiement
                         </p>
                         <div className="mt-3 grid gap-4 sm:grid-cols-2">
                           {produitsSuggestions.map((item) => (
                             <div
                               key={item.id}
-                              className="flex items-center gap-4 rounded-sm border border-[#E2DBD0]/50 bg-white p-3.5"
+                              className="flex items-center gap-4 rounded-sm border border-[#e8e8e2]/50 bg-white p-3.5"
                             >
                               <img
                                 src={item.image}
                                 alt={item.nom}
                                 referrerPolicy="no-referrer"
-                                className="h-16 w-16 shrink-0 rounded-sm border border-[#E2DBD0]/50 object-cover"
+                                className="h-16 w-16 shrink-0 rounded-sm border border-[#e8e8e2]/50 object-cover"
                               />
                               <div className="min-w-0 flex-1">
-                                <p className="truncate text-xs font-semibold text-[#141715]">
+                                <p className="truncate text-xs font-semibold text-[#17231f]">
                                   {item.nom}
                                 </p>
-                                <p className="chiffres-tabulaires mt-1 text-xs font-semibold text-[#96712E]">
+                                <p className="chiffres-tabulaires mt-1 text-xs font-semibold text-[#9a7b45]">
                                   {formaterMontant(item.prixXof, devise)}
                                 </p>
                                 <button
@@ -886,7 +888,7 @@ export function PagePanier() {
                                       ajouterAuPanier({ produit: item, quantite: 1 })
                                     )
                                   }
-                                  className="mt-1.5 inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#123A2D] hover:text-[#96712E]"
+                                  className="mt-1.5 inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#183b32] hover:text-[#9a7b45]"
                                 >
                                   <Plus className="h-3 w-3" aria-hidden="true" />
                                   <span>Ajouter au panier</span>
@@ -903,21 +905,21 @@ export function PagePanier() {
                   <form
                     id="formulaire-commande-page"
                     onSubmit={validerFormulaire}
-                    className="space-y-6 rounded-sm border border-[#E2DBD0]/55 bg-white p-6 sm:p-8"
+                    className="space-y-6 rounded-sm border border-[#e8e8e2]/55 bg-white p-6 sm:p-8"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DBD0] pb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e8e2] pb-4">
                       <div>
-                        <p className="text-xs font-semibold text-[#96712E]">
+                        <p className="text-xs font-semibold text-[#9a7b45]">
                           Étape 02 / 03
                         </p>
-                        <h2 className="mt-1 text-xl font-semibold text-[#141715]">
+                        <h2 className="mt-1 text-xl font-semibold text-[#17231f]">
                           Livraison, installation & coordonnées
                         </h2>
                       </div>
                       <button
                         type="button"
                         onClick={() => definirEtape('panier')}
-                        className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#5D635E] transition-colors hover:text-[#123A2D]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#69736e] transition-colors hover:text-[#183b32]"
                       >
                         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Modifier le panier</span>
@@ -927,7 +929,7 @@ export function PagePanier() {
                     {erreur && (
                       <div
                         role="alert"
-                        className="rounded-sm border border-[#96712E]/40 bg-[#C5A059]/10 p-3.5 text-xs font-medium text-[#7A591E]"
+                        className="rounded-sm border border-[#9a7b45]/40 bg-[#c5a46d]/10 p-3.5 text-xs font-medium text-[#7A591E]"
                       >
                         {erreur}
                       </div>
@@ -935,7 +937,7 @@ export function PagePanier() {
 
                     {/* Choix du mode de livraison / installation */}
                     <div>
-                      <p className="text-xs font-semibold text-[#141715]">
+                      <p className="text-xs font-semibold text-[#17231f]">
                         Mode de livraison ou de mise en service
                       </p>
                       <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -948,8 +950,8 @@ export function PagePanier() {
                               onClick={() => definirModeLivraison(option.id)}
                               className={`flex cursor-pointer flex-col justify-between rounded-sm border p-4 text-left transition-colors ${
                                 actif
-                                  ? 'border-[#123A2D] bg-[#123A2D] text-[#F4F1EA]'
-                                  : 'border-[#E2DBD0] bg-[#FAF8F4] text-[#141715] hover:border-[#123A2D]/50 hover:bg-white'
+                                  ? 'border-[#183b32] bg-[#183b32] text-[#f7f5ef]'
+                                  : 'border-[#e8e8e2] bg-[#fbfbf9] text-[#17231f] hover:border-[#183b32]/50 hover:bg-white'
                               }`}
                             >
                               <div>
@@ -957,7 +959,7 @@ export function PagePanier() {
                                   {renderIconeLivraison(option.icone, actif)}
                                   <span
                                     className={`chiffres-tabulaires text-[11px] font-medium ${
-                                      actif ? 'text-[#C5A059]' : 'text-[#96712E]'
+                                      actif ? 'text-[#c5a46d]' : 'text-[#9a7b45]'
                                     }`}
                                   >
                                     {option.delai}
@@ -968,7 +970,7 @@ export function PagePanier() {
                                 </p>
                                 <p
                                   className={`mt-1 text-xs leading-relaxed ${
-                                    actif ? 'text-[#CBD3CE]' : 'text-[#5D635E]'
+                                    actif ? 'text-[#d0d9d3]' : 'text-[#69736e]'
                                   }`}
                                 >
                                   {option.detail}
@@ -981,13 +983,13 @@ export function PagePanier() {
                     </div>
 
                     {/* Champs coordonnées */}
-                    <div className="space-y-4 border-t border-[#E2DBD0] pt-6">
+                    <div className="space-y-4 border-t border-[#e8e8e2] pt-6">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <p className="text-xs font-semibold text-[#141715]">
+                        <p className="text-xs font-semibold text-[#17231f]">
                           Informations du responsable de commande
                         </p>
                         {utilisateur && (
-                          <span className="text-[11px] text-[#123A2D]">
+                          <span className="text-[11px] text-[#183b32]">
                             Pré-rempli depuis votre espace client
                           </span>
                         )}
@@ -997,7 +999,7 @@ export function PagePanier() {
                         <div>
                           <label
                             htmlFor="panier-nom"
-                            className="block text-xs font-medium text-[#141715]"
+                            className="block text-xs font-medium text-[#17231f]"
                           >
                             Nom complet *
                           </label>
@@ -1010,13 +1012,13 @@ export function PagePanier() {
                               definirClient({ ...client, nomComplet: e.target.value })
                             }
                             placeholder="Ex. Kouassi Jean-Marc"
-                            className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:bg-white focus:outline-none"
+                            className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:bg-white focus:outline-none"
                           />
                         </div>
                         <div>
                           <label
                             htmlFor="panier-entreprise"
-                            className="block text-xs font-medium text-[#141715]"
+                            className="block text-xs font-medium text-[#17231f]"
                           >
                             Entreprise / Organisation
                           </label>
@@ -1028,7 +1030,7 @@ export function PagePanier() {
                               definirClient({ ...client, entreprise: e.target.value })
                             }
                             placeholder="Ex. Groupe Industriel Ivoire"
-                            className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:bg-white focus:outline-none"
+                            className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:bg-white focus:outline-none"
                           />
                         </div>
                       </div>
@@ -1037,7 +1039,7 @@ export function PagePanier() {
                         <div>
                           <label
                             htmlFor="panier-email"
-                            className="block text-xs font-medium text-[#141715]"
+                            className="block text-xs font-medium text-[#17231f]"
                           >
                             E-mail professionnel *
                           </label>
@@ -1050,13 +1052,13 @@ export function PagePanier() {
                               definirClient({ ...client, email: e.target.value })
                             }
                             placeholder="nom@organisation.ci"
-                            className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:bg-white focus:outline-none"
+                            className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:bg-white focus:outline-none"
                           />
                         </div>
                         <div>
                           <label
                             htmlFor="panier-telephone"
-                            className="block text-xs font-medium text-[#141715]"
+                            className="block text-xs font-medium text-[#17231f]"
                           >
                             Téléphone direct *
                           </label>
@@ -1069,7 +1071,7 @@ export function PagePanier() {
                               definirClient({ ...client, telephone: e.target.value })
                             }
                             placeholder="+225 07 00 00 00 00"
-                            className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:bg-white focus:outline-none"
+                            className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:bg-white focus:outline-none"
                           />
                         </div>
                       </div>
@@ -1077,7 +1079,7 @@ export function PagePanier() {
                       <div>
                         <label
                           htmlFor="panier-ville"
-                          className="block text-xs font-medium text-[#141715]"
+                          className="block text-xs font-medium text-[#17231f]"
                         >
                           Ville / Adresse exacte de livraison ou d’intervention
                         </label>
@@ -1089,14 +1091,14 @@ export function PagePanier() {
                             definirClient({ ...client, ville: e.target.value })
                           }
                           placeholder="Abidjan — Zone industrielle / Cocody / Bingerville..."
-                          className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:bg-white focus:outline-none"
+                          className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:bg-white focus:outline-none"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="panier-notes"
-                          className="block text-xs font-medium text-[#141715]"
+                          className="block text-xs font-medium text-[#17231f]"
                         >
                           Contraintes d’accès ou précisions techniques (facultatif)
                         </label>
@@ -1108,24 +1110,24 @@ export function PagePanier() {
                             definirClient({ ...client, notes: e.target.value })
                           }
                           placeholder="Horaires de réception, contact sur site, exigences particulières d'installation..."
-                          className="mt-1.5 w-full rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:bg-white focus:outline-none"
+                          className="mt-1.5 w-full rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:bg-white focus:outline-none"
                         />
                       </div>
                     </div>
 
                     {/* Bouton mobile retour rapide */}
-                    <div className="flex flex-col gap-3 border-t border-[#E2DBD0] pt-5 sm:flex-row sm:items-center sm:justify-between lg:hidden">
+                    <div className="flex flex-col gap-3 border-t border-[#e8e8e2] pt-5 sm:flex-row sm:items-center sm:justify-between lg:hidden">
                       <button
                         type="submit"
                         disabled={envoiEnCours}
-                        className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#123A2D] px-6 py-3 text-sm font-semibold text-[#F4F1EA] transition-colors hover:bg-[#111513] disabled:opacity-60"
+                        className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#183b32] px-6 py-3 text-sm font-semibold text-[#f7f5ef] transition-colors hover:bg-[#102820] disabled:opacity-60"
                       >
                         <span>
                           {envoiEnCours
                             ? 'Validation en cours...'
                             : 'Confirmer le bon de commande'}
                         </span>
-                        <ArrowRight className="h-4 w-4 text-[#C5A059]" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 text-[#c5a46d]" aria-hidden="true" />
                       </button>
                     </div>
                   </form>
@@ -1137,14 +1139,14 @@ export function PagePanier() {
                 data-bloc-panier
                 className="lg:sticky lg:top-24 lg:col-span-5 xl:col-span-4"
               >
-                <div className="overflow-hidden rounded-sm border border-[#E2DBD0]/60 bg-white">
+                <div className="overflow-hidden rounded-sm border border-[#e8e8e2]/60 bg-white">
                   {/* En-tête Émeraude Profond */}
-                  <div className="border-b border-[#C5A059]/30 bg-[#123A2D] px-6 py-5 text-[#F4F1EA]">
+                  <div className="border-b border-[#c5a46d]/30 bg-[#183b32] px-6 py-5 text-[#f7f5ef]">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-medium text-[#C5A059]">
+                      <p className="text-xs font-medium text-[#c5a46d]">
                         Récapitulatif officiel
                       </p>
-                      <span className="chiffres-tabulaires text-xs text-[#CBD3CE]">
+                      <span className="chiffres-tabulaires text-xs text-[#d0d9d3]">
                         {totalArticles} article{totalArticles > 1 ? 's' : ''}
                       </span>
                     </div>
@@ -1156,19 +1158,19 @@ export function PagePanier() {
                   <div className="p-6">
                     {/* Rappel compact des lignes à l'étape formulaire */}
                     {etape === 'formulaire' && (
-                      <ul className="mb-5 divide-y divide-[#E2DBD0]/70 border-b border-[#E2DBD0] pb-4 text-xs">
+                      <ul className="mb-5 divide-y divide-[#e8e8e2]/70 border-b border-[#e8e8e2] pb-4 text-xs">
                         {lignes.map((l) => (
                           <li
                             key={l.produit.id}
                             className="flex items-baseline justify-between gap-3 py-2"
                           >
-                            <span className="truncate text-[#1E2421]">
+                            <span className="truncate text-[#17231f]">
                               {l.produit.nom}{' '}
-                              <span className="chiffres-tabulaires text-[#5D635E]">
+                              <span className="chiffres-tabulaires text-[#69736e]">
                                 × {l.quantite}
                               </span>
                             </span>
-                            <span className="chiffres-tabulaires shrink-0 font-medium text-[#141715]">
+                            <span className="chiffres-tabulaires shrink-0 font-medium text-[#17231f]">
                               {formaterMontant(l.produit.prixXof * l.quantite, devise)}
                             </span>
                           </li>
@@ -1178,35 +1180,35 @@ export function PagePanier() {
 
                     {/* Détail HT / TVA / TTC */}
                     <dl className="space-y-3 text-sm">
-                      <div className="flex items-center justify-between text-[#5D635E]">
+                      <div className="flex items-center justify-between text-[#69736e]">
                         <dt>Sous-total HT</dt>
-                        <dd className="chiffres-tabulaires font-medium text-[#141715]">
+                        <dd className="chiffres-tabulaires font-medium text-[#17231f]">
                           {formaterMontant(sousTotalXof, devise)}
                         </dd>
                       </div>
-                      <div className="flex items-center justify-between text-[#5D635E]">
+                      <div className="flex items-center justify-between text-[#69736e]">
                         <dt>TVA applicable (18 %)</dt>
-                        <dd className="chiffres-tabulaires font-medium text-[#141715]">
+                        <dd className="chiffres-tabulaires font-medium text-[#17231f]">
                           {formaterMontant(tvaXof, devise)}
                         </dd>
                       </div>
-                      <div className="flex items-center justify-between text-[#5D635E]">
+                      <div className="flex items-center justify-between text-[#69736e]">
                         <dt>Logistique & mise en service</dt>
-                        <dd className="text-xs font-medium text-[#123A2D]">
+                        <dd className="text-xs font-medium text-[#183b32]">
                           {etape === 'formulaire' ? modeLivraison : 'À définir étape 02'}
                         </dd>
                       </div>
 
-                      <div className="border-t border-[#E2DBD0] pt-4">
+                      <div className="border-t border-[#e8e8e2] pt-4">
                         <div className="flex items-baseline justify-between gap-2">
-                          <dt className="text-sm font-semibold text-[#141715]">
+                          <dt className="text-sm font-semibold text-[#17231f]">
                             Total TTC
                           </dt>
-                          <dd className="chiffres-tabulaires text-2xl font-semibold text-[#123A2D]">
+                          <dd className="chiffres-tabulaires text-2xl font-semibold text-[#183b32]">
                             {formaterMontant(totalTtcXof, devise)}
                           </dd>
                         </div>
-                        <p className="chiffres-tabulaires mt-1 text-right text-[11px] text-[#5D635E]">
+                        <p className="chiffres-tabulaires mt-1 text-right text-[11px] text-[#69736e]">
                           Soit environ{' '}
                           {formaterMontant(
                             totalTtcXof,
@@ -1225,11 +1227,11 @@ export function PagePanier() {
                             definirEtape('formulaire');
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#123A2D] px-5 py-3 text-sm font-semibold text-[#F4F1EA] transition-colors hover:bg-[#111513]"
+                          className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#183b32] px-5 py-3 text-sm font-semibold text-[#f7f5ef] transition-colors hover:bg-[#102820]"
                         >
                           <span>Finaliser ma commande</span>
                           <ArrowRight
-                            className="h-4 w-4 text-[#C5A059]"
+                            className="h-4 w-4 text-[#c5a46d]"
                             aria-hidden="true"
                           />
                         </button>
@@ -1238,7 +1240,7 @@ export function PagePanier() {
                           type="submit"
                           form="formulaire-commande-page"
                           disabled={envoiEnCours}
-                          className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#C5A059] px-5 py-3 text-sm font-semibold text-[#111513] transition-colors hover:bg-[#111513] hover:text-[#F4F1EA] disabled:opacity-60"
+                          className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#c5a46d] px-5 py-3 text-sm font-semibold text-[#102820] transition-colors hover:bg-[#102820] hover:text-[#f7f5ef] disabled:opacity-60"
                         >
                           <span>
                             {envoiEnCours
@@ -1251,18 +1253,44 @@ export function PagePanier() {
 
                       <button
                         type="button"
+                        onClick={() =>
+                          ouvrirWhatsApp(
+                            construireMessagePanier({
+                              articles: lignes.map((l) => ({
+                                nom: l.produit.nom,
+                                quantite: l.quantite,
+                                prixUnitaire: formaterMontant(
+                                  l.produit.prixXof,
+                                  devise
+                                ),
+                              })),
+                              totalTtc: formaterMontant(totalTtcXof, devise),
+                              modeLivraison,
+                              nomComplet: client.nomComplet,
+                              telephone: client.telephone,
+                            })
+                          )
+                        }
+                        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#c5a46d] px-4 py-2.5 text-xs font-semibold text-[#17231f] transition-colors hover:bg-[#e1c28c]"
+                      >
+                        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>Envoyer cette commande via WhatsApp</span>
+                      </button>
+
+                      <button
+                        type="button"
                         onClick={() => dispatch(naviguerVers('devis'))}
-                        className="min-h-[42px] w-full cursor-pointer rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] px-4 py-2.5 text-xs font-semibold text-[#141715] transition-colors hover:border-[#123A2D] hover:bg-white"
+                        className="min-h-[42px] w-full cursor-pointer rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] px-4 py-2.5 text-xs font-semibold text-[#17231f] transition-colors hover:border-[#183b32] hover:bg-white"
                       >
                         Volume important ? Demander un devis dédié
                       </button>
                     </div>
 
                     {/* Engagements de confiance KODAN */}
-                    <ul className="mt-6 space-y-3 border-t border-[#E2DBD0] pt-5 text-xs text-[#5D635E]">
+                    <ul className="mt-6 space-y-3 border-t border-[#e8e8e2] pt-5 text-xs text-[#69736e]">
                       <li className="flex items-start gap-2.5">
                         <ShieldCheck
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#96712E]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#9a7b45]"
                           aria-hidden="true"
                         />
                         <span>
@@ -1271,7 +1299,7 @@ export function PagePanier() {
                       </li>
                       <li className="flex items-start gap-2.5">
                         <Clock
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#96712E]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#9a7b45]"
                           aria-hidden="true"
                         />
                         <span>
@@ -1280,7 +1308,7 @@ export function PagePanier() {
                       </li>
                       <li className="flex items-start gap-2.5">
                         <FileCheck2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#96712E]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#9a7b45]"
                           aria-hidden="true"
                         />
                         <span>

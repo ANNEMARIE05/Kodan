@@ -112,28 +112,28 @@ export function PageConnexion() {
   };
 
   return (
-    <div className="trame-ingenierie min-h-[calc(100vh-4rem)] bg-[#F4F1EA] py-10 lg:py-14">
+    <div className="trame-ingenierie min-h-[calc(100vh-4rem)] bg-[#f7f5ef] py-10 lg:py-14">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Barre supérieure retour */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:mb-6">
           <button
             type="button"
             onClick={() => dispatch(revenirPagePrecedente())}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-semibold text-[#141715] transition-colors hover:text-[#96712E]"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-semibold text-[#17231f] transition-colors hover:text-[#9a7b45]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Retour</span>
           </button>
 
-          <span className="text-xs text-[#5D635E]">
+          <span className="text-xs text-[#69736e]">
             Espace Client · KODAN
           </span>
         </div>
 
         {/* Conteneur principal 2 colonnes (formulaire prioritaire sur mobile) */}
-        <div className="grid items-stretch overflow-hidden rounded-sm border border-[#E2DBD0]/45 bg-white lg:grid-cols-12">
+        <div className="grid items-stretch overflow-hidden rounded-sm border border-[#e8e8e2]/45 bg-white lg:grid-cols-12">
           {/* Colonne gauche éditoriale KODAN */}
-          <div className="relative order-2 flex flex-col justify-between bg-[#123A2D] p-6 text-white sm:p-10 lg:order-1 lg:col-span-5">
+          <div className="relative order-2 flex flex-col justify-between bg-[#183b32] p-6 text-white sm:p-10 lg:order-1 lg:col-span-5">
             <div className="absolute inset-0">
               <ImageResiliente
                 src={IMAGES_KODAN.heroSecurite}
@@ -142,12 +142,12 @@ export function PageConnexion() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-[#111513]/92 via-[#123A2D]/85 to-[#111513]/96"
+                className="absolute inset-0 bg-gradient-to-b from-[#102820]/92 via-[#183b32]/85 to-[#102820]/96"
               />
             </div>
 
             <div className="relative z-10">
-              <div className="inline-block rounded-sm bg-[#FAF8F4] px-4 py-2.5">
+              <div className="inline-block rounded-sm bg-[#fbfbf9] px-4 py-2.5">
                 <img
                   src={LOGO_KODAN}
                   alt="KODAN Groupe d'Intervention"
@@ -168,21 +168,21 @@ export function PageConnexion() {
               <ul className="mt-8 space-y-3 border-t border-white/15 pt-6 text-sm text-slate-200">
                 <li className="flex items-start gap-2.5">
                   <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A059]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#c5a46d]"
                     aria-hidden="true"
                   />
                   <span>Suivi centralisé de vos devis et commandes validées</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A059]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#c5a46d]"
                     aria-hidden="true"
                   />
                   <span>Pré-remplissage instantané de vos coordonnées société</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A059]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#c5a46d]"
                     aria-hidden="true"
                   />
                   <span>Accès prioritaire à nos chargés d’affaires 24/7</span>
@@ -193,7 +193,7 @@ export function PageConnexion() {
             <div className="relative z-10 mt-10 border-t border-white/15 pt-5 text-xs text-slate-400">
               Permanence opérationnelle :{' '}
               <span className="chiffres-tabulaires text-slate-200">
-                +228 22 40 00 88
+                +225 01 40 39 30 15
               </span>
             </div>
           </div>
@@ -205,20 +205,20 @@ export function PageConnexion() {
           >
             {utilisateur ? (
               <div className="space-y-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DBD0] pb-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e8e8e2] pb-6">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#123A2D] text-white">
-                      <User className="h-6 w-6 text-[#C5A059]" aria-hidden="true" />
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#183b32] text-white">
+                      <User className="h-6 w-6 text-[#c5a46d]" aria-hidden="true" />
                     </div>
                     <div>
-                      <h2 className="text-2xl font-semibold text-[#141715]">
+                      <h2 className="text-2xl font-semibold text-[#17231f]">
                         {utilisateur.nomComplet}
                       </h2>
-                      <p className="text-xs text-[#5D635E]">
+                      <p className="text-xs text-[#69736e]">
                         {utilisateur.entreprise} · {utilisateur.email}
                       </p>
                       {utilisateur.telephone && (
-                        <p className="chiffres-tabulaires mt-0.5 text-xs text-[#5D635E]">
+                        <p className="chiffres-tabulaires mt-0.5 text-xs text-[#69736e]">
                           {utilisateur.telephone}
                         </p>
                       )}
@@ -228,7 +228,7 @@ export function PageConnexion() {
                   <button
                     type="button"
                     onClick={() => dispatch(deconnecterUtilisateur())}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#E2DBD0] px-4 py-2 text-xs font-semibold text-[#96712E] transition-colors hover:bg-[#123A2D] hover:text-white"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#e8e8e2] px-4 py-2 text-xs font-semibold text-[#9a7b45] transition-colors hover:bg-[#183b32] hover:text-white"
                   >
                     <LogOut className="h-4 w-4" aria-hidden="true" />
                     <span>Se déconnecter</span>
@@ -237,30 +237,30 @@ export function PageConnexion() {
 
                 {/* Synthèse des dossiers */}
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-sm border border-[#E2DBD0]/45 bg-[#F4F1EA] p-5">
-                    <p className="text-xs text-[#5D635E]">Commandes passées</p>
-                    <p className="chiffres-tabulaires mt-1 text-3xl font-semibold text-[#141715]">
+                  <div className="rounded-sm border border-[#e8e8e2]/45 bg-[#f7f5ef] p-5">
+                    <p className="text-xs text-[#69736e]">Commandes passées</p>
+                    <p className="chiffres-tabulaires mt-1 text-3xl font-semibold text-[#17231f]">
                       {historiqueCommandes.length}
                     </p>
                     <button
                       type="button"
                       onClick={() => dispatch(naviguerVers('catalogue'))}
-                      className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#141715] hover:text-[#96712E]"
+                      className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#17231f] hover:text-[#9a7b45]"
                     >
                       <span>Voir le catalogue & mes commandes</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
 
-                  <div className="rounded-sm border border-[#E2DBD0]/45 bg-[#F4F1EA] p-5">
-                    <p className="text-xs text-[#5D635E]">Devis soumis</p>
-                    <p className="chiffres-tabulaires mt-1 text-3xl font-semibold text-[#96712E]">
+                  <div className="rounded-sm border border-[#e8e8e2]/45 bg-[#f7f5ef] p-5">
+                    <p className="text-xs text-[#69736e]">Devis soumis</p>
+                    <p className="chiffres-tabulaires mt-1 text-3xl font-semibold text-[#9a7b45]">
                       {historiqueDevis.length}
                     </p>
                     <button
                       type="button"
                       onClick={() => dispatch(naviguerVers('devis'))}
-                      className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#141715] hover:text-[#96712E]"
+                      className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#17231f] hover:text-[#9a7b45]"
                     >
                       <span>Ouvrir le simulateur de devis</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -270,20 +270,20 @@ export function PageConnexion() {
 
                 {/* Derniers devis ou commandes */}
                 {historiqueDevis.length > 0 && (
-                  <div className="rounded-sm border border-[#E2DBD0]/45 p-5">
-                    <h3 className="text-sm font-semibold text-[#141715]">
+                  <div className="rounded-sm border border-[#e8e8e2]/45 p-5">
+                    <h3 className="text-sm font-semibold text-[#17231f]">
                       Dernières demandes de devis
                     </h3>
-                    <ul className="mt-3 divide-y divide-[#E2DBD0] text-xs">
+                    <ul className="mt-3 divide-y divide-[#e8e8e2] text-xs">
                       {historiqueDevis.slice(0, 3).map((d) => (
                         <li
                           key={d.id}
                           className="flex items-center justify-between py-2.5"
                         >
-                          <span className="chiffres-tabulaires font-semibold text-[#141715]">
+                          <span className="chiffres-tabulaires font-semibold text-[#17231f]">
                             {d.reference}
                           </span>
-                          <span className="chiffres-tabulaires text-[#5D635E]">
+                          <span className="chiffres-tabulaires text-[#69736e]">
                             {formaterMontant(d.estimationMinXof, devise)} –{' '}
                             {formaterMontant(d.estimationMaxXof, devise)}
                           </span>
@@ -296,7 +296,7 @@ export function PageConnexion() {
             ) : (
               <div>
                 {/* Onglets Connexion / Créer un compte */}
-                <div className="inline-grid w-full max-w-sm grid-cols-2 gap-1 rounded-lg bg-[#F4F1EA] p-1">
+                <div className="inline-grid w-full max-w-sm grid-cols-2 gap-1 rounded-lg bg-[#f7f5ef] p-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -305,8 +305,8 @@ export function PageConnexion() {
                     }}
                     className={`cursor-pointer rounded-md py-2.5 text-xs font-semibold transition-colors ${
                       mode === 'connexion'
-                        ? 'bg-[#123A2D] text-white'
-                        : 'text-[#5D635E] hover:text-[#141715]'
+                        ? 'bg-[#183b32] text-white'
+                        : 'text-[#69736e] hover:text-[#17231f]'
                     }`}
                   >
                     Connexion
@@ -319,8 +319,8 @@ export function PageConnexion() {
                     }}
                     className={`cursor-pointer rounded-md py-2.5 text-xs font-semibold transition-colors ${
                       mode === 'inscription'
-                        ? 'bg-[#123A2D] text-white'
-                        : 'text-[#5D635E] hover:text-[#141715]'
+                        ? 'bg-[#183b32] text-white'
+                        : 'text-[#69736e] hover:text-[#17231f]'
                     }`}
                   >
                     Créer un compte
@@ -328,12 +328,12 @@ export function PageConnexion() {
                 </div>
 
                 <div className="mt-6">
-                  <h2 className="text-2xl font-semibold text-[#141715]">
+                  <h2 className="text-2xl font-semibold text-[#17231f]">
                     {mode === 'connexion'
                       ? 'Accéder à votre espace client'
                       : 'Créer votre compte client KODAN'}
                   </h2>
-                  <p className="mt-1.5 text-sm text-[#5D635E]">
+                  <p className="mt-1.5 text-sm text-[#69736e]">
                     {mode === 'connexion'
                       ? 'Saisissez vos identifiants pour consulter vos devis et commandes.'
                       : 'Renseignez vos coordonnées professionnelles en quelques secondes.'}
@@ -344,7 +344,7 @@ export function PageConnexion() {
                   {erreur && (
                     <div
                       role="alert"
-                      className="rounded-md border border-[#96712E]/30 bg-[#C5A059]/10 p-3.5 text-xs font-medium text-[#96712E]"
+                      className="rounded-md border border-[#9a7b45]/30 bg-[#c5a46d]/10 p-3.5 text-xs font-medium text-[#9a7b45]"
                     >
                       {erreur}
                     </div>
@@ -353,7 +353,7 @@ export function PageConnexion() {
                   {mode === 'inscription' && (
                     <>
                       <div>
-                        <label className="block text-xs font-semibold text-[#141715]">
+                        <label className="block text-xs font-semibold text-[#17231f]">
                           Nom et prénom *
                         </label>
                         <input
@@ -362,13 +362,13 @@ export function PageConnexion() {
                           value={nomComplet}
                           onChange={(e) => definirNomComplet(e.target.value)}
                           placeholder="Ex. Jean-Marc Kouadio"
-                          className="mt-1.5 w-full rounded-md border border-[#E2DBD0] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:outline-none"
+                          className="mt-1.5 w-full rounded-md border border-[#e8e8e2] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:outline-none"
                         />
                       </div>
 
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                          <label className="block text-xs font-semibold text-[#141715]">
+                          <label className="block text-xs font-semibold text-[#17231f]">
                             Entreprise / Organisation
                           </label>
                           <input
@@ -376,11 +376,11 @@ export function PageConnexion() {
                             value={entreprise}
                             onChange={(e) => definirEntreprise(e.target.value)}
                             placeholder="Nom de votre société"
-                            className="mt-1.5 w-full rounded-md border border-[#E2DBD0] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:outline-none"
+                            className="mt-1.5 w-full rounded-md border border-[#e8e8e2] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:outline-none"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-[#141715]">
+                          <label className="block text-xs font-semibold text-[#17231f]">
                             Téléphone direct
                           </label>
                           <input
@@ -388,7 +388,7 @@ export function PageConnexion() {
                             value={telephone}
                             onChange={(e) => definirTelephone(e.target.value)}
                             placeholder="+228 90 00 00 00"
-                            className="mt-1.5 w-full rounded-md border border-[#E2DBD0] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:outline-none"
+                            className="mt-1.5 w-full rounded-md border border-[#e8e8e2] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -396,7 +396,7 @@ export function PageConnexion() {
                   )}
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#141715]">
+                    <label className="block text-xs font-semibold text-[#17231f]">
                       Adresse e-mail professionnelle *
                     </label>
                     <input
@@ -405,7 +405,7 @@ export function PageConnexion() {
                       value={email}
                       onChange={(e) => definirEmail(e.target.value)}
                       placeholder="nom@entreprise.com"
-                      className="mt-1.5 w-full rounded-md border border-[#E2DBD0] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#e8e8e2] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:outline-none"
                     />
                   </div>
 
@@ -415,7 +415,7 @@ export function PageConnexion() {
                     }
                   >
                     <div>
-                      <label className="block text-xs font-semibold text-[#141715]">
+                      <label className="block text-xs font-semibold text-[#17231f]">
                         Mot de passe *
                       </label>
                       <div className="relative mt-1.5">
@@ -426,7 +426,7 @@ export function PageConnexion() {
                           value={motDePasse}
                           onChange={(e) => definirMotDePasse(e.target.value)}
                           placeholder="Minimum 6 caractères"
-                          className="w-full rounded-md border border-[#E2DBD0] py-2.5 pr-10 pl-3.5 text-sm text-[#141715] focus:border-[#123A2D] focus:outline-none"
+                          className="w-full rounded-md border border-[#e8e8e2] py-2.5 pr-10 pl-3.5 text-sm text-[#17231f] focus:border-[#183b32] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -436,7 +436,7 @@ export function PageConnexion() {
                               ? 'Masquer le mot de passe'
                               : 'Afficher le mot de passe'
                           }
-                          className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#5D635E] hover:text-[#141715]"
+                          className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#69736e] hover:text-[#17231f]"
                         >
                           {afficherMdp ? (
                             <EyeOff className="h-4 w-4" />
@@ -449,7 +449,7 @@ export function PageConnexion() {
 
                     {mode === 'inscription' && (
                       <div>
-                        <label className="block text-xs font-semibold text-[#141715]">
+                        <label className="block text-xs font-semibold text-[#17231f]">
                           Confirmer le mot de passe *
                         </label>
                         <input
@@ -459,7 +459,7 @@ export function PageConnexion() {
                           value={confirmationMdp}
                           onChange={(e) => definirConfirmationMdp(e.target.value)}
                           placeholder="Répétez le mot de passe"
-                          className="mt-1.5 w-full rounded-md border border-[#E2DBD0] px-3.5 py-2.5 text-sm text-[#141715] focus:border-[#123A2D] focus:outline-none"
+                          className="mt-1.5 w-full rounded-md border border-[#e8e8e2] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:outline-none"
                         />
                       </div>
                     )}
@@ -467,7 +467,7 @@ export function PageConnexion() {
 
                   <button
                     type="submit"
-                    className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#123A2D] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#123A2D]"
+                    className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#183b32] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#183b32]"
                   >
                     <span>
                       {mode === 'connexion'
@@ -477,7 +477,7 @@ export function PageConnexion() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
 
-                  <p className="pt-2 text-center text-xs text-[#5D635E]">
+                  <p className="pt-2 text-center text-xs text-[#69736e]">
                     {mode === 'connexion' ? (
                       <>
                         Nouveau client KODAN ?{' '}
@@ -487,7 +487,7 @@ export function PageConnexion() {
                             definirMode('inscription');
                             definirErreur('');
                           }}
-                          className="cursor-pointer font-semibold text-[#141715] underline underline-offset-2 hover:text-[#96712E]"
+                          className="cursor-pointer font-semibold text-[#17231f] underline underline-offset-2 hover:text-[#9a7b45]"
                         >
                           Créer un compte
                         </button>
@@ -501,7 +501,7 @@ export function PageConnexion() {
                             definirMode('connexion');
                             definirErreur('');
                           }}
-                          className="cursor-pointer font-semibold text-[#141715] underline underline-offset-2 hover:text-[#96712E]"
+                          className="cursor-pointer font-semibold text-[#17231f] underline underline-offset-2 hover:text-[#9a7b45]"
                         >
                           Se connecter
                         </button>

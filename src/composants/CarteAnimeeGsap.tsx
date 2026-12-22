@@ -48,7 +48,7 @@ export function CarteAnimeeGsap({
       <span
         data-carte-barre
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#123A2D] via-[#C5A059] to-[#123A2D]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#183b32] via-[#c5a46d] to-[#183b32]"
       />
     </article>
   );

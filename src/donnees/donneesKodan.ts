@@ -9,6 +9,33 @@ import type {
 
 export const LOGO_KODAN = '/assets/aistudio/logo_kodan.png';
 
+/**
+ * Coordonnées officielles KODAN & configuration WhatsApp
+ * (issues des informations Côte d'Ivoire / agence immobilière).
+ * Remplacez `whatsappNumero` par le numéro officiel au format international sans + ni espaces.
+ */
+export const INFOS_CONTACT_KODAN = {
+  pays: 'Côte d’Ivoire',
+  localisation: 'Abidjan · Bingerville, Côte d’Ivoire',
+  adresse: 'Centre Opérationnel KODAN — Abidjan / Bingerville, Côte d’Ivoire',
+  whatsappNumero: '2250140393015',
+  telephoneAffiche: '+225 01 40 39 30 15',
+  email: 'contact@kodan-groupe.com',
+  horaires: 'Astreinte intervention et supervision 24h/24, 7j/7',
+  accrocheContact:
+    'Vous recherchez une villa, souhaitez mettre un bien en location, sécuriser un site ou lancer un projet ? Écrivez-nous ou contactez-nous directement sur WhatsApp.',
+  engagements: [
+    'Un interlocuteur à votre écoute',
+    'Des conseils adaptés à votre projet',
+    'Un suivi à chaque étape',
+  ],
+  piliersConfiance: [
+    { titre: 'À vos côtés', sousTitre: 'Un accompagnement dédié' },
+    { titre: 'En toute confiance', sousTitre: 'Conseil & transparence' },
+    { titre: 'De beaux projets', sousTitre: 'Des solutions sur mesure' },
+  ],
+} as const;
+
 export const IMAGES_KODAN = {
   heroSecurite: '/src/assets/images/kodan_hero_securite_1797322779303.jpg',
   poleSecurite: '/src/assets/images/kodan_pole_securite_1797322776703.jpg',

@@ -46,16 +46,16 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
   };
 
   return (
-    <div className="bg-[#F4F1EA]">
+    <div className="bg-[#f7f5ef]">
       {/* En-tête pleine page avec fil d'Ariane et média */}
-      <section className="trame-ingenierie-sombre bg-[#111513] py-12 text-white lg:py-16">
+      <section className="trame-ingenierie-sombre bg-[#102820] py-12 text-white lg:py-16">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           {/* Fil d'Ariane et bouton retour */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
             <button
               type="button"
               onClick={() => dispatch(revenirPagePrecedente())}
-              className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-200 transition-colors hover:text-[#C5A059]"
+              className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-200 transition-colors hover:text-[#c5a46d]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Retour</span>
@@ -78,7 +78,7 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
                 {NOMS_POLES[service.pole]}
               </button>
               <span aria-hidden="true">/</span>
-              <span className="chiffres-tabulaires text-[#C5A059]">
+              <span className="chiffres-tabulaires text-[#c5a46d]">
                 {service.codeReference}
               </span>
             </nav>
@@ -88,7 +88,7 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
             <div className="flex flex-col justify-between lg:col-span-7">
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-                  <span className="font-medium text-[#C5A059]">
+                  <span className="font-medium text-[#c5a46d]">
                     {NOMS_POLES[service.pole]}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -110,7 +110,7 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
                 <button
                   type="button"
                   onClick={lancerDevis}
-                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#C5A059] px-5 py-3 text-center text-sm font-semibold text-[#111513] transition-colors hover:bg-[#F4F1EA] sm:w-auto sm:px-6 sm:whitespace-nowrap"
+                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#c5a46d] px-5 py-3 text-center text-sm font-semibold text-[#102820] transition-colors hover:bg-[#f7f5ef] sm:w-auto sm:px-6 sm:whitespace-nowrap"
                 >
                   <span>Demander un devis pour cette prestation</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
                 <button
                   type="button"
                   onClick={() => dispatch(ouvrirPoleDansExpertises(service.pole))}
-                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-md border border-[#C5A059]/35 bg-[#123A2D]/70 px-5 py-3 text-sm font-medium text-[#F4F1EA] transition-colors hover:bg-[#F4F1EA] hover:text-[#111513] sm:w-auto sm:whitespace-nowrap"
+                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-md border border-[#c5a46d]/35 bg-[#183b32]/70 px-5 py-3 text-sm font-medium text-[#f7f5ef] transition-colors hover:bg-[#f7f5ef] hover:text-[#102820] sm:w-auto sm:whitespace-nowrap"
                 >
                   Voir tout le pôle
                 </button>
@@ -137,25 +137,25 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
       </section>
 
       {/* Bandeau indicateurs clés de la prestation */}
-      <section className="border-b border-[#E2DBD0] bg-white">
-        <div className="mx-auto grid max-w-[1320px] grid-cols-1 divide-y divide-[#E2DBD0] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
+      <section className="border-b border-[#e8e8e2] bg-white">
+        <div className="mx-auto grid max-w-[1320px] grid-cols-1 divide-y divide-[#e8e8e2] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
           <div className="py-6 sm:pr-6">
-            <p className="text-xs text-[#5D635E]">Délai de déploiement</p>
-            <p className="mt-1 text-lg font-semibold text-[#141715]">
+            <p className="text-xs text-[#69736e]">Délai de déploiement</p>
+            <p className="mt-1 text-lg font-semibold text-[#17231f]">
               {service.delaiDeploiement}
             </p>
           </div>
           <div className="py-6 sm:px-6">
-            <p className="text-xs text-[#5D635E]">Zone d’intervention</p>
-            <p className="mt-1 text-lg font-semibold text-[#141715]">
+            <p className="text-xs text-[#69736e]">Zone d’intervention</p>
+            <p className="mt-1 text-lg font-semibold text-[#17231f]">
               {service.zoneCouverture}
             </p>
           </div>
           <div className="py-6 sm:pl-6">
-            <p className="text-xs text-[#5D635E]">Base tarifaire indicative</p>
-            <p className="chiffres-tabulaires mt-1 text-lg font-semibold text-[#96712E]">
+            <p className="text-xs text-[#69736e]">Base tarifaire indicative</p>
+            <p className="chiffres-tabulaires mt-1 text-lg font-semibold text-[#9a7b45]">
               {formaterMontant(service.tarifIndicatifXof, devise)}{' '}
-              <span className="font-sans text-xs font-normal text-[#5D635E]">
+              <span className="font-sans text-xs font-normal text-[#69736e]">
                 ({service.uniteTarif})
               </span>
             </p>
@@ -169,19 +169,19 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
           <div className="space-y-8 lg:col-span-7">
             <div
               data-bloc-detail
-              className="rounded-sm border border-[#E2DBD0]/45 bg-white p-6 sm:p-8"
+              className="rounded-sm border border-[#e8e8e2]/45 bg-white p-6 sm:p-8"
             >
-              <h2 className="text-xl font-semibold text-[#141715]">
+              <h2 className="text-xl font-semibold text-[#17231f]">
                 Livrables & engagements contractuels
               </h2>
               <ul className="mt-5 space-y-3.5">
                 {service.livrables.map((livrable) => (
                   <li
                     key={livrable}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-[#1E2421]"
+                    className="flex items-start gap-3 text-sm leading-relaxed text-[#17231f]"
                   >
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A059]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#c5a46d]"
                       aria-hidden="true"
                     />
                     <span>{livrable}</span>
@@ -192,22 +192,22 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
 
             <div
               data-bloc-detail
-              className="rounded-sm border border-[#E2DBD0]/45 bg-white p-6 sm:p-8"
+              className="rounded-sm border border-[#e8e8e2]/45 bg-white p-6 sm:p-8"
             >
-              <h2 className="text-xl font-semibold text-[#141715]">
+              <h2 className="text-xl font-semibold text-[#17231f]">
                 Protocole d’exécution KODAN
               </h2>
-              <ol className="mt-5 divide-y divide-[#E2DBD0] border-t border-b border-[#E2DBD0]">
+              <ol className="mt-5 divide-y divide-[#e8e8e2] border-t border-b border-[#e8e8e2]">
                 {service.protocole.map((etape) => (
                   <li key={etape.numero} className="flex gap-5 py-5">
-                    <span className="chiffres-tabulaires text-sm font-semibold text-[#96712E]">
+                    <span className="chiffres-tabulaires text-sm font-semibold text-[#9a7b45]">
                       {etape.numero}
                     </span>
                     <div>
-                      <h3 className="text-base font-semibold text-[#141715]">
+                      <h3 className="text-base font-semibold text-[#17231f]">
                         {etape.titre}
                       </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#5D635E]">
+                      <p className="mt-1 text-sm leading-relaxed text-[#69736e]">
                         {etape.description}
                       </p>
                     </div>
@@ -220,33 +220,33 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
           <aside className="space-y-6 lg:col-span-5">
             <div
               data-bloc-detail
-              className="rounded-sm border border-[#E2DBD0]/45 bg-white p-6 sm:p-8"
+              className="rounded-sm border border-[#e8e8e2]/45 bg-white p-6 sm:p-8"
             >
-              <h2 className="text-lg font-semibold text-[#141715]">
+              <h2 className="text-lg font-semibold text-[#17231f]">
                 Spécifications opérationnelles
               </h2>
-              <dl className="mt-4 divide-y divide-[#E2DBD0]">
+              <dl className="mt-4 divide-y divide-[#e8e8e2]">
                 {service.specifications.map((spec) => (
                   <div
                     key={spec.libelle}
                     className="flex flex-col gap-1 py-3 text-sm sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:py-3.5"
                   >
-                    <dt className="text-xs text-[#5D635E] sm:text-sm">{spec.libelle}</dt>
-                    <dd className="chiffres-tabulaires font-semibold text-[#141715] sm:text-right">
+                    <dt className="text-xs text-[#69736e] sm:text-sm">{spec.libelle}</dt>
+                    <dd className="chiffres-tabulaires font-semibold text-[#17231f] sm:text-right">
                       {spec.valeur}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              <div className="mt-6 border-t border-[#E2DBD0] pt-6">
-                <p className="text-xs leading-relaxed text-[#5D635E]">
+              <div className="mt-6 border-t border-[#e8e8e2] pt-6">
+                <p className="text-xs leading-relaxed text-[#69736e]">
                   Besoin d’adapter ce dispositif à vos contraintes de site ou d’effectifs ? Notre bureau d’études prépare votre chiffrage sous 24 heures.
                 </p>
                 <button
                   type="button"
                   onClick={lancerDevis}
-                  className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#123A2D] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#123A2D]"
+                  className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#183b32] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#183b32]"
                 >
                   <span>Configurer mon devis sur mesure</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -259,30 +259,30 @@ export function PageDetailService({ service }: ProprietesPageDetailService) {
 
       {/* Autres prestations du même pôle */}
       {autresServicesDuPole.length > 0 && (
-        <section className="border-t border-[#E2DBD0] bg-white py-14">
+        <section className="border-t border-[#e8e8e2] bg-white py-14">
           <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-semibold text-[#141715]">
+            <h2 className="text-2xl font-semibold text-[#17231f]">
               Autres prestations — {NOMS_POLES[service.pole]}
             </h2>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {autresServicesDuPole.map((autre) => (
                 <CarteAnimeeGsap
                   key={autre.id}
-                  className="flex flex-col justify-between rounded-sm border border-[#E2DBD0]/45 bg-[#F4F1EA] p-6"
+                  className="flex flex-col justify-between rounded-sm border border-[#e8e8e2]/45 bg-[#f7f5ef] p-6"
                 >
                   <div>
-                    <p className="chiffres-tabulaires text-xs text-[#5D635E]">
+                    <p className="chiffres-tabulaires text-xs text-[#69736e]">
                       {autre.codeReference} · {autre.categorie}
                     </p>
-                    <h3 className="mt-2 text-base font-semibold text-[#141715]">
+                    <h3 className="mt-2 text-base font-semibold text-[#17231f]">
                       {autre.titre}
                     </h3>
-                    <p className="mt-2 text-sm text-[#5D635E]">{autre.resume}</p>
+                    <p className="mt-2 text-sm text-[#69736e]">{autre.resume}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => dispatch(ouvrirDetailService(autre.id))}
-                    className="mt-5 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#141715] hover:text-[#96712E]"
+                    className="mt-5 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#17231f] hover:text-[#9a7b45]"
                   >
                     <span>Consulter cette prestation</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

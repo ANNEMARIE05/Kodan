@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { BarreNavigation } from './composants/BarreNavigation';
+import { BoutonWhatsAppFlottant } from './composants/BoutonWhatsAppFlottant';
 import { PiedDePage } from './composants/PiedDePage';
 import { RideauTransitionGsap } from './composants/RideauTransitionGsap';
 import { PRODUITS_CATALOGUE, SERVICES_KODAN } from './donnees/donneesKodan';
@@ -11,6 +12,7 @@ import type { PageActive } from './modeles/kodan.types';
 import { PageAccueil } from './pages/PageAccueil';
 import { PageCatalogue } from './pages/PageCatalogue';
 import { PageConnexion } from './pages/PageConnexion';
+import { PageContact } from './pages/PageContact';
 import { PageDetailProduit } from './pages/PageDetailProduit';
 import { PageDetailService } from './pages/PageDetailService';
 import { PageDevis } from './pages/PageDevis';
@@ -65,7 +67,7 @@ function CoquilleApplicationKodan() {
     : null;
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F4F1EA] text-[#141715]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#f7f5ef] text-[#17231f]">
       <BarreNavigation />
 
       <main className="flex-1">
@@ -74,6 +76,7 @@ function CoquilleApplicationKodan() {
         {vueAffichee.page === 'catalogue' && <PageCatalogue />}
         {vueAffichee.page === 'devis' && <PageDevis />}
         {vueAffichee.page === 'groupe' && <PageGroupe />}
+        {vueAffichee.page === 'contact' && <PageContact />}
         {vueAffichee.page === 'promo-villas' && <PagePromoVillas />}
         {vueAffichee.page === 'panier' && <PagePanier />}
         {vueAffichee.page === 'connexion' && <PageConnexion />}
@@ -92,6 +95,8 @@ function CoquilleApplicationKodan() {
       </main>
 
       <PiedDePage />
+
+      <BoutonWhatsAppFlottant />
 
       <RideauTransitionGsap
         cleRoute={cleRoute}

@@ -59,27 +59,27 @@ export function CarrouselRealisations() {
     definirIndexCourant((i) => (i + 1) % ETUDES_DE_CAS.length);
 
   return (
-    <section className="trame-ingenierie-sombre border-t border-[#C5A059]/20 bg-[#111513] py-14 text-[#F4F1EA] sm:py-20">
+    <section className="trame-ingenierie-sombre border-t border-[#c5a46d]/20 bg-[#102820] py-14 text-[#f7f5ef] sm:py-20">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end sm:gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-[#C5A059]">
+            <p className="text-xs font-medium text-[#c5a46d]">
               Preuves opérationnelles
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#f7f5ef] sm:text-4xl">
               Réalisations vérifiées sur nos trois pôles
             </h2>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="chiffres-tabulaires mr-2 text-xs text-[#C5A059]">
+            <span className="chiffres-tabulaires mr-2 text-xs text-[#c5a46d]">
               0{indexCourant + 1} / 0{ETUDES_DE_CAS.length}
             </span>
             <button
               type="button"
               onClick={precedent}
               aria-label="Étude de cas précédente"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-[#C5A059]/30 bg-[#123A2D]/50 text-[#F4F1EA] transition-colors hover:bg-[#C5A059] hover:text-[#111513]"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-[#c5a46d]/30 bg-[#183b32]/50 text-[#f7f5ef] transition-colors hover:bg-[#c5a46d] hover:text-[#102820]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -87,7 +87,7 @@ export function CarrouselRealisations() {
               type="button"
               onClick={suivant}
               aria-label="Étude de cas suivante"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-[#C5A059]/30 bg-[#123A2D]/50 text-[#F4F1EA] transition-colors hover:bg-[#C5A059] hover:text-[#111513]"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-[#c5a46d]/30 bg-[#183b32]/50 text-[#f7f5ef] transition-colors hover:bg-[#c5a46d] hover:text-[#102820]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -96,7 +96,7 @@ export function CarrouselRealisations() {
 
         <div
           ref={carteRef}
-          className="mt-8 grid items-stretch overflow-hidden rounded-sm border border-[#C5A059]/15 bg-[#123A2D] sm:mt-10 lg:grid-cols-12"
+          className="mt-8 grid items-stretch overflow-hidden rounded-sm border border-[#c5a46d]/15 bg-[#183b32] sm:mt-10 lg:grid-cols-12"
         >
           <div className="relative h-56 overflow-hidden sm:h-72 lg:col-span-6 lg:h-full">
             <ImageResiliente
@@ -112,7 +112,7 @@ export function CarrouselRealisations() {
                 <div
                   key={idx}
                   data-cas-carreau
-                  className="scale-0 border border-[#C5A059]/15 bg-[#111513]"
+                  className="scale-0 border border-[#c5a46d]/15 bg-[#102820]"
                 />
               ))}
             </div>
@@ -121,7 +121,7 @@ export function CarrouselRealisations() {
           <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-10">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#D4D8D2]">
-                <span className="font-medium text-[#C5A059]">
+                <span className="font-medium text-[#c5a46d]">
                   {ETIQUETTES_POLE[etude.pole]}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -130,17 +130,17 @@ export function CarrouselRealisations() {
                 <span className="chiffres-tabulaires">{etude.periode}</span>
               </div>
 
-              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#F4F1EA]">
+              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#f7f5ef]">
                 {etude.titre}
               </h3>
 
               <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#D4D8D2] tracking-[0.01em]">
                 <div>
-                  <p className="font-semibold text-[#C5A059]">Enjeu client</p>
+                  <p className="font-semibold text-[#c5a46d]">Enjeu client</p>
                   <p className="mt-1">{etude.contexte}</p>
                 </div>
                 <div>
-                  <p className="font-semibold text-[#C5A059]">Déploiement KODAN</p>
+                  <p className="font-semibold text-[#c5a46d]">Déploiement KODAN</p>
                   <p className="mt-1">{etude.solution}</p>
                 </div>
               </div>
@@ -149,11 +149,11 @@ export function CarrouselRealisations() {
             <div className="mt-8 flex flex-col justify-between gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs text-[#C7CBC6]">Résultat mesuré</p>
-                <p className="chiffres-tabulaires mt-1 text-xl font-semibold text-[#C5A059]">
+                <p className="chiffres-tabulaires mt-1 text-xl font-semibold text-[#c5a46d]">
                   {etude.resultatChiffre}
                 </p>
               </div>
-              <p className="text-xs font-medium text-[#F4F1EA]">{etude.client}</p>
+              <p className="text-xs font-medium text-[#f7f5ef]">{etude.client}</p>
             </div>
           </div>
         </div>

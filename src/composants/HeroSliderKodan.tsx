@@ -61,7 +61,7 @@ export function HeroSliderKodan() {
   return (
     <section
       aria-label="Présentation des pôles KODAN"
-      className="relative overflow-hidden bg-[#111513] text-[#F4F1EA]"
+      className="relative overflow-hidden bg-[#102820] text-[#f7f5ef]"
     >
       <div
         ref={conteneurSlideRef}
@@ -79,11 +79,11 @@ export function HeroSliderKodan() {
           </div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#111513]/96 via-[#111513]/82 to-[#123A2D]/35"
+            className="absolute inset-0 bg-gradient-to-r from-[#102820]/96 via-[#102820]/82 to-[#183b32]/35"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#111513]/92 via-transparent to-[#111513]/25"
+            className="absolute inset-0 bg-gradient-to-t from-[#102820]/92 via-transparent to-[#102820]/25"
           />
           {/* Volet de 5 barres architecturales qui s'efface en cascade à chaque slide */}
           <div
@@ -94,11 +94,11 @@ export function HeroSliderKodan() {
               <div
                 key={idx}
                 data-hero-barre
-                className={`h-full w-full scale-y-0 border-r border-[#C5A059]/15 ${
-                  idx % 2 === 0 ? 'bg-[#111513]' : 'bg-[#123A2D]'
+                className={`h-full w-full scale-y-0 border-r border-[#c5a46d]/15 ${
+                  idx % 2 === 0 ? 'bg-[#102820]' : 'bg-[#183b32]'
                 }`}
               >
-                <span className="block h-1 w-full bg-[#C5A059]" />
+                <span className="block h-1 w-full bg-[#c5a46d]" />
               </div>
             ))}
           </div>
@@ -106,8 +106,8 @@ export function HeroSliderKodan() {
 
         {/* Contenu principal */}
         <div className="relative z-10 mx-auto flex min-h-[540px] max-w-[1320px] flex-col justify-between px-4 py-8 sm:min-h-[600px] sm:px-6 sm:py-12 lg:min-h-[660px] lg:px-8 lg:py-16">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C5A059]/25 pb-3.5 text-xs text-[#D5D3CB]">
-            <span className="chiffres-tabulaires font-medium text-[#C5A059]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#c5a46d]/25 pb-3.5 text-xs text-[#D5D3CB]">
+            <span className="chiffres-tabulaires font-medium text-[#c5a46d]">
               {slideActif.indexEditorial}
             </span>
             <span className="text-right">{slideActif.surTitre}</span>
@@ -118,23 +118,23 @@ export function HeroSliderKodan() {
               <div data-hero-anime className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="h-[1px] w-7 bg-[#C5A059]"
+                  className="h-[1px] w-7 bg-[#c5a46d]"
                 />
-                <p className="text-xs font-medium text-[#C5A059] tracking-[0.04em]">
+                <p className="text-xs font-medium text-[#c5a46d] tracking-[0.04em]">
                   KODAN — Groupe d’Intervention
                 </p>
               </div>
 
               <h1
                 data-hero-anime
-                className="mt-3.5 max-w-3xl text-[clamp(1.75rem,6vw,3.75rem)] leading-[1.1] font-semibold tracking-tight text-[#F4F1EA]"
+                className="mt-3.5 max-w-3xl text-[clamp(1.75rem,6vw,3.75rem)] leading-[1.1] font-semibold tracking-tight text-[#f7f5ef]"
               >
                 {slideActif.titre}
               </h1>
 
               <p
                 data-hero-anime
-                className="mt-4 max-w-2xl text-sm leading-relaxed text-[#D7D9D4] sm:mt-5 sm:text-base lg:text-lg tracking-[0.01em]"
+                className="mt-4 max-w-2xl text-sm leading-relaxed text-[#e6e9e5] sm:mt-5 sm:text-base lg:text-lg tracking-[0.01em]"
               >
                 {slideActif.sousTitre}
               </p>
@@ -148,7 +148,7 @@ export function HeroSliderKodan() {
                   onClick={() => {
                     dispatch(ouvrirPoleDansExpertises(slideActif.pole));
                   }}
-                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-md border border-[#C5A059]/50 bg-[#123A2D] px-5 py-3 text-sm font-medium text-[#F4F1EA] transition-colors duration-150 hover:bg-[#C5A059] hover:text-[#111513] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] sm:w-auto sm:px-6 sm:whitespace-nowrap"
+                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-md border border-[#c5a46d]/50 bg-[#183b32] px-5 py-3 text-sm font-medium text-[#f7f5ef] transition-colors duration-150 hover:bg-[#c5a46d] hover:text-[#102820] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c5a46d] sm:w-auto sm:px-6 sm:whitespace-nowrap"
                 >
                   <span>{slideActif.libelleAction}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -159,7 +159,7 @@ export function HeroSliderKodan() {
                   onClick={() => {
                     dispatch(naviguerVers('devis'));
                   }}
-                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#F4F1EA]/30 bg-[#111513]/40 px-5 py-3 text-sm font-medium text-[#F4F1EA] backdrop-blur-xs transition-colors duration-150 hover:border-[#C5A059] hover:bg-[#F4F1EA] hover:text-[#111513] sm:w-auto sm:whitespace-nowrap"
+                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#f7f5ef]/30 bg-[#102820]/40 px-5 py-3 text-sm font-medium text-[#f7f5ef] backdrop-blur-xs transition-colors duration-150 hover:border-[#c5a46d] hover:bg-[#f7f5ef] hover:text-[#102820] sm:w-auto sm:whitespace-nowrap"
                 >
                   <span>Configurer un devis</span>
                 </button>
@@ -169,9 +169,9 @@ export function HeroSliderKodan() {
             {/* Encart architectural émeraude (compact sur mobile, carte latérale sur desktop) */}
             <div
               data-hero-anime
-              className="rounded-sm border border-[#C5A059]/15 bg-[#123A2D]/85 p-4 backdrop-blur-sm sm:p-6 lg:col-span-4"
+              className="rounded-sm border border-[#c5a46d]/15 bg-[#183b32]/85 p-4 backdrop-blur-sm sm:p-6 lg:col-span-4"
             >
-              <p className="chiffres-tabulaires text-2xl font-semibold text-[#C5A059] sm:text-3xl">
+              <p className="chiffres-tabulaires text-2xl font-semibold text-[#c5a46d] sm:text-3xl">
                 {slideActif.metriqueValeur}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#E7E5DE] sm:mt-2 sm:text-sm">
@@ -181,7 +181,7 @@ export function HeroSliderKodan() {
           </div>
 
           {/* Contrôles du slider */}
-          <div className="flex flex-col gap-3.5 border-t border-[#C5A059]/20 pt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-5">
+          <div className="flex flex-col gap-3.5 border-t border-[#c5a46d]/20 pt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-5">
             <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
               {SLIDES_HERO.map((slide, idx) => {
                 const actif = idx === indexActif;
@@ -192,7 +192,7 @@ export function HeroSliderKodan() {
                     onClick={() => definirIndexActif(idx)}
                     className={`min-h-[40px] cursor-pointer rounded-md px-2 py-2 text-center text-[11px] font-medium transition-colors sm:min-h-0 sm:px-3.5 sm:text-xs sm:whitespace-nowrap sm:shrink-0 ${
                       actif
-                        ? 'bg-[#C5A059] text-[#111513]'
+                        ? 'bg-[#c5a46d] text-[#102820]'
                         : 'border border-white/15 bg-white/5 text-[#E3E1DA] hover:bg-white/15'
                     }`}
                   >
@@ -215,7 +215,7 @@ export function HeroSliderKodan() {
                     ? 'Mettre en pause le diaporama'
                     : 'Reprendre le diaporama'
                 }
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#C5A059]/30 bg-[#111513]/50 text-[#F4F1EA] transition-colors hover:bg-[#C5A059] hover:text-[#111513]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#c5a46d]/30 bg-[#102820]/50 text-[#f7f5ef] transition-colors hover:bg-[#c5a46d] hover:text-[#102820]"
               >
                 {enLectureAuto ? (
                   <Pause className="h-4 w-4" />
@@ -227,7 +227,7 @@ export function HeroSliderKodan() {
                 type="button"
                 onClick={allerSlidePrecedent}
                 aria-label="Diapositive précédente"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#C5A059]/30 bg-[#111513]/50 text-[#F4F1EA] transition-colors hover:bg-[#C5A059] hover:text-[#111513]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#c5a46d]/30 bg-[#102820]/50 text-[#f7f5ef] transition-colors hover:bg-[#c5a46d] hover:text-[#102820]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -235,7 +235,7 @@ export function HeroSliderKodan() {
                 type="button"
                 onClick={allerSlideSuivant}
                 aria-label="Diapositive suivante"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#C5A059]/30 bg-[#111513]/50 text-[#F4F1EA] transition-colors hover:bg-[#C5A059] hover:text-[#111513]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#c5a46d]/30 bg-[#102820]/50 text-[#f7f5ef] transition-colors hover:bg-[#c5a46d] hover:text-[#102820]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -250,7 +250,7 @@ export function HeroSliderKodan() {
         >
           <div
             ref={barreProgressionRef}
-            className="h-full w-full origin-left bg-[#C5A059]"
+            className="h-full w-full origin-left bg-[#c5a46d]"
           />
         </div>
       </div>

@@ -11,12 +11,12 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
         }`}
       >
         {/* PLAN REZ-DE-CHAUSSÉE */}
-        <div className="rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] p-3 sm:p-4">
-          <div className="mb-2 flex items-center justify-between border-b border-[#E2DBD0] pb-2">
-            <span className="text-[11px] font-semibold text-[#123A2D]">
+        <div className="rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] p-3 sm:p-4">
+          <div className="mb-2 flex items-center justify-between border-b border-[#e8e8e2] pb-2">
+            <span className="text-[11px] font-semibold text-[#183b32]">
               PLAN REZ-DE-CHAUSSÉE
             </span>
-            <span className="chiffres-tabulaires text-[11px] font-medium text-[#96712E]">
+            <span className="chiffres-tabulaires text-[11px] font-medium text-[#9a7b45]">
               Espace Réception · ~74 m²
             </span>
           </div>
@@ -34,7 +34,7 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               width="248"
               height="302"
               fill="#FFFFFF"
-              stroke="#E2DBD0"
+              stroke="#e8e8e2"
               strokeWidth="1.2"
               strokeDasharray="4 3"
             />
@@ -45,8 +45,8 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               y="22"
               width="62"
               height="286"
-              fill="#F4F1EA"
-              stroke="#C5A059"
+              fill="#f7f5ef"
+              stroke="#c5a46d"
               strokeOpacity="0.4"
               strokeWidth="1"
             />
@@ -54,7 +54,7 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               x="225"
               y="140"
               textAnchor="middle"
-              fill="#5D635E"
+              fill="#69736e"
               fontSize="8.5"
               fontWeight="600"
               transform="rotate(-90 225 140)"
@@ -68,7 +68,7 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               height="68"
               rx="4"
               fill="none"
-              stroke="#96712E"
+              stroke="#9a7b45"
               strokeOpacity="0.55"
               strokeWidth="1"
               strokeDasharray="3 2"
@@ -77,7 +77,7 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               x="225"
               y="265"
               textAnchor="middle"
-              fill="#96712E"
+              fill="#9a7b45"
               fontSize="7.5"
               fontWeight="600"
             >
@@ -91,7 +91,7 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               width="170"
               height="286"
               fill="#FFFFFF"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeWidth="2.5"
             />
 
@@ -101,11 +101,11 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               y="22"
               width="98"
               height="48"
-              fill="#F4F1EA"
-              stroke="#123A2D"
+              fill="#f7f5ef"
+              stroke="#183b32"
               strokeWidth="1.2"
             />
-            <text x="73" y="49" textAnchor="middle" fill="#141715" fontSize="8" fontWeight="600">
+            <text x="73" y="49" textAnchor="middle" fill="#17231f" fontSize="8" fontWeight="600">
               TERRASSE ARRIÈRE
             </text>
 
@@ -116,7 +116,7 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               width="72"
               height="48"
               fill="#FFFFFF"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeWidth="1.4"
             />
             {[0, 1, 2, 3, 4, 5].map((s) => (
@@ -126,11 +126,11 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
                 y1="22"
                 x2={128 + s * 10}
                 y2="52"
-                stroke="#5D635E"
+                stroke="#69736e"
                 strokeWidth="0.9"
               />
             ))}
-            <text x="158" y="64" textAnchor="middle" fill="#5D635E" fontSize="7" fontWeight="600">
+            <text x="158" y="64" textAnchor="middle" fill="#69736e" fontSize="7" fontWeight="600">
               ESCALIER · WC
             </text>
 
@@ -141,21 +141,21 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               width="112"
               height="68"
               fill="#FFFFFF"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeWidth="1.5"
             />
             {/* Plan de travail en L */}
             <path
               d="M 27 73 H 78 V 87 H 41 V 135 H 27 Z"
-              fill="#123A2D"
+              fill="#183b32"
               fillOpacity="0.14"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeWidth="0.9"
             />
-            <text x="86" y="106" textAnchor="middle" fill="#141715" fontSize="8.5" fontWeight="600">
+            <text x="86" y="106" textAnchor="middle" fill="#17231f" fontSize="8.5" fontWeight="600">
               CUISINE
             </text>
-            <text x="86" y="118" textAnchor="middle" fill="#5D635E" fontSize="7">
+            <text x="86" y="118" textAnchor="middle" fill="#69736e" fontSize="7">
               Indépendante
             </text>
 
@@ -165,11 +165,11 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               y="70"
               width="58"
               height="68"
-              fill="#FAF8F4"
-              stroke="#123A2D"
+              fill="#fbfbf9"
+              stroke="#183b32"
               strokeWidth="1.2"
             />
-            <text x="165" y="107" textAnchor="middle" fill="#5D635E" fontSize="7.5" fontWeight="600">
+            <text x="165" y="107" textAnchor="middle" fill="#69736e" fontSize="7.5" fontWeight="600">
               HALL
             </text>
 
@@ -180,7 +180,7 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               width="170"
               height="122"
               fill="#FFFFFF"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeWidth="1.5"
             />
             {/* Table salle à manger stylisée */}
@@ -191,27 +191,27 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               height="24"
               rx="2"
               fill="none"
-              stroke="#C5A059"
+              stroke="#c5a46d"
               strokeWidth="1.1"
             />
-            <text x="109" y="196" textAnchor="middle" fill="#141715" fontSize="9.5" fontWeight="700">
+            <text x="109" y="196" textAnchor="middle" fill="#17231f" fontSize="9.5" fontWeight="700">
               GRAND SÉJOUR
             </text>
-            <text x="109" y="209" textAnchor="middle" fill="#5D635E" fontSize="8">
+            <text x="109" y="209" textAnchor="middle" fill="#69736e" fontSize="8">
               & Salle à manger lumineuse
             </text>
             {/* Canapé L stylisé */}
             <path
               d="M 42 222 H 126 V 244 H 108 V 234 H 42 Z"
-              fill="#123A2D"
+              fill="#183b32"
               fillOpacity="0.09"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeOpacity="0.45"
               strokeWidth="0.9"
             />
 
             {/* Baie vitrée avant */}
-            <line x1="44" y1="260" x2="152" y2="260" stroke="#C5A059" strokeWidth="3.2" />
+            <line x1="44" y1="260" x2="152" y2="260" stroke="#c5a46d" strokeWidth="3.2" />
 
             {/* Terrasse avant */}
             <rect
@@ -219,23 +219,23 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               y="260"
               width="170"
               height="48"
-              fill="#F4F1EA"
-              stroke="#123A2D"
+              fill="#f7f5ef"
+              stroke="#183b32"
               strokeWidth="1.5"
             />
-            <text x="109" y="288" textAnchor="middle" fill="#123A2D" fontSize="8.5" fontWeight="700">
+            <text x="109" y="288" textAnchor="middle" fill="#183b32" fontSize="8.5" fontWeight="700">
               TERRASSE AVANT & PORCHE
             </text>
           </svg>
         </div>
 
         {/* PLAN ÉTAGE */}
-        <div className="rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] p-3 sm:p-4">
-          <div className="mb-2 flex items-center justify-between border-b border-[#E2DBD0] pb-2">
-            <span className="text-[11px] font-semibold text-[#123A2D]">
+        <div className="rounded-sm border border-[#e8e8e2] bg-[#fbfbf9] p-3 sm:p-4">
+          <div className="mb-2 flex items-center justify-between border-b border-[#e8e8e2] pb-2">
+            <span className="text-[11px] font-semibold text-[#183b32]">
               PLAN ÉTAGE (R+1)
             </span>
-            <span className="chiffres-tabulaires text-[11px] font-medium text-[#96712E]">
+            <span className="chiffres-tabulaires text-[11px] font-medium text-[#9a7b45]">
               Espace Nuit · ~72 m²
             </span>
           </div>
@@ -256,12 +256,12 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
                     y1={y}
                     x2="266"
                     y2={y}
-                    stroke="#C5A059"
+                    stroke="#c5a46d"
                     strokeOpacity="0.25"
                     strokeWidth="0.8"
                     strokeDasharray="3 3"
                   />
-                  <text x="8" y={y + 3} fill="#96712E" fontSize="7.5" fontWeight="600">
+                  <text x="8" y={y + 3} fill="#9a7b45" fontSize="7.5" fontWeight="600">
                     {axe}
                   </text>
                 </g>
@@ -275,7 +275,7 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               width="216"
               height="286"
               fill="#FFFFFF"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeWidth="2.5"
             />
 
@@ -286,13 +286,13 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               width="124"
               height="86"
               fill="#FFFFFF"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeWidth="1.4"
             />
-            <text x="92" y="61" textAnchor="middle" fill="#141715" fontSize="8.5" fontWeight="700">
+            <text x="92" y="61" textAnchor="middle" fill="#17231f" fontSize="8.5" fontWeight="700">
               CHAMBRE 3
             </text>
-            <text x="92" y="74" textAnchor="middle" fill="#5D635E" fontSize="7.5">
+            <text x="92" y="74" textAnchor="middle" fill="#69736e" fontSize="7.5">
               Autonome + SDE
             </text>
 
@@ -302,11 +302,11 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               y="22"
               width="92"
               height="86"
-              fill="#FAF8F4"
-              stroke="#123A2D"
+              fill="#fbfbf9"
+              stroke="#183b32"
               strokeWidth="1.4"
             />
-            <text x="200" y="58" textAnchor="middle" fill="#123A2D" fontSize="7.5" fontWeight="600">
+            <text x="200" y="58" textAnchor="middle" fill="#183b32" fontSize="7.5" fontWeight="600">
               SDE 3 & PALIER
             </text>
             {[0, 1, 2, 3, 4].map((s) => (
@@ -316,7 +316,7 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
                 y1="72"
                 x2={172 + s * 11}
                 y2="108"
-                stroke="#5D635E"
+                stroke="#69736e"
                 strokeWidth="0.8"
               />
             ))}
@@ -328,13 +328,13 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               width="124"
               height="84"
               fill="#FFFFFF"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeWidth="1.4"
             />
-            <text x="92" y="147" textAnchor="middle" fill="#141715" fontSize="8.5" fontWeight="700">
+            <text x="92" y="147" textAnchor="middle" fill="#17231f" fontSize="8.5" fontWeight="700">
               CHAMBRE 2
             </text>
-            <text x="92" y="160" textAnchor="middle" fill="#5D635E" fontSize="7.5">
+            <text x="92" y="160" textAnchor="middle" fill="#69736e" fontSize="7.5">
               Autonome + SDE
             </text>
 
@@ -344,14 +344,14 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               y="108"
               width="92"
               height="84"
-              fill="#FAF8F4"
-              stroke="#123A2D"
+              fill="#fbfbf9"
+              stroke="#183b32"
               strokeWidth="1.4"
             />
-            <text x="200" y="148" textAnchor="middle" fill="#5D635E" fontSize="7.5" fontWeight="600">
+            <text x="200" y="148" textAnchor="middle" fill="#69736e" fontSize="7.5" fontWeight="600">
               DÉGAGEMENT
             </text>
-            <text x="200" y="160" textAnchor="middle" fill="#5D635E" fontSize="7">
+            <text x="200" y="160" textAnchor="middle" fill="#69736e" fontSize="7">
               & Salle d’eau 2
             </text>
 
@@ -361,15 +361,15 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               y="192"
               width="148"
               height="74"
-              fill="#123A2D"
+              fill="#183b32"
               fillOpacity="0.06"
-              stroke="#123A2D"
+              stroke="#183b32"
               strokeWidth="1.5"
             />
-            <text x="104" y="225" textAnchor="middle" fill="#123A2D" fontSize="9" fontWeight="700">
+            <text x="104" y="225" textAnchor="middle" fill="#183b32" fontSize="9" fontWeight="700">
               SUITE PARENTALE
             </text>
-            <text x="104" y="239" textAnchor="middle" fill="#5D635E" fontSize="7.5">
+            <text x="104" y="239" textAnchor="middle" fill="#69736e" fontSize="7.5">
               Chambre principale + Dressing
             </text>
 
@@ -379,19 +379,19 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               y="192"
               width="68"
               height="74"
-              fill="#FAF8F4"
-              stroke="#123A2D"
+              fill="#fbfbf9"
+              stroke="#183b32"
               strokeWidth="1.4"
             />
-            <text x="212" y="228" textAnchor="middle" fill="#141715" fontSize="7.5" fontWeight="600">
+            <text x="212" y="228" textAnchor="middle" fill="#17231f" fontSize="7.5" fontWeight="600">
               SDB
             </text>
-            <text x="212" y="240" textAnchor="middle" fill="#5D635E" fontSize="7">
+            <text x="212" y="240" textAnchor="middle" fill="#69736e" fontSize="7">
               Suite
             </text>
 
             {/* Baie vitrée vers balcon */}
-            <line x1="50" y1="266" x2="158" y2="266" stroke="#C5A059" strokeWidth="3.2" />
+            <line x1="50" y1="266" x2="158" y2="266" stroke="#c5a46d" strokeWidth="3.2" />
 
             {/* Balcon privatif garde-corps verre */}
             <rect
@@ -399,11 +399,11 @@ export function PlansVillaDuplexSvg({ compact = false }: { compact?: boolean }) 
               y="266"
               width="216"
               height="42"
-              fill="#F4F1EA"
-              stroke="#123A2D"
+              fill="#f7f5ef"
+              stroke="#183b32"
               strokeWidth="1.5"
             />
-            <text x="138" y="290" textAnchor="middle" fill="#123A2D" fontSize="8.5" fontWeight="700">
+            <text x="138" y="290" textAnchor="middle" fill="#183b32" fontSize="8.5" fontWeight="700">
               BALCON PRIVATIF · GARDE-CORPS VERRE
             </text>
           </svg>

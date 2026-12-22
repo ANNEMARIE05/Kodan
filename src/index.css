@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --font-affichage: "Bricolage Grotesque", sans-serif;
-  --font-corps: "Manrope", sans-serif;
+  --font-affichage: "Bricolage Grotesque", "Playfair Display", sans-serif;
+  --font-corps: "DM Sans", "Manrope", sans-serif;
   --font-technique: "IBM Plex Mono", monospace;
 
-  --color-kodan-obsidienne: #111513;
-  --color-kodan-emeraude: #123A2D;
-  --color-kodan-emeraude-clair: #1B5240;
-  --color-kodan-encre: #1E2421;
-  --color-kodan-ivoire: #F4F1EA;
-  --color-kodan-surface: #FFFFFF;
-  --color-kodan-bordure: #E2DBD0;
-  --color-kodan-or: #C5A059;
-  --color-kodan-or-fonce: #96712E;
-  --color-kodan-pierre: #5D635E;
+  --color-kodan-obsidienne: #102820;
+  --color-kodan-emeraude: #183b32;
+  --color-kodan-emeraude-clair: #235246;
+  --color-kodan-encre: #17231f;
+  --color-kodan-ivoire: #f7f5ef;
+  --color-kodan-surface: #ffffff;
+  --color-kodan-bordure: #e8e8e2;
+  --color-kodan-or: #c5a46d;
+  --color-kodan-or-fonce: #9a7b45;
+  --color-kodan-or-clair: #e1c28c;
+  --color-kodan-pierre: #69736e;
 }
 
 @layer base {
   html, body {
     font-family: var(--font-corps);
     scroll-behavior: smooth;
-    color: var(--color-kodan-obsidienne);
+    color: var(--color-kodan-encre);
     background-color: var(--color-kodan-ivoire);
     overflow-x: clip;
   }
@@ -38,19 +39,19 @@
   }
 }
 
-/* Trame architecturale subtile sur fond ivoire pierre */
+/* Trame architecturale subtile sur fond crème */
 .trame-ingenierie {
   background-image:
-    linear-gradient(to right, rgba(18, 58, 45, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 58, 45, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(24, 59, 50, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 59, 50, 0.045) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
-/* Trame architecturale sur fond obsidienne / vert émeraude */
+/* Trame architecturale sur fond vert profond */
 .trame-ingenierie-sombre {
   background-image:
-    linear-gradient(to right, rgba(197, 160, 89, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(197, 160, 89, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(197, 164, 109, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 164, 109, 0.07) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 

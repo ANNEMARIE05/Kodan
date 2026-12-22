@@ -6,6 +6,7 @@ export type PageActive =
   | 'catalogue'
   | 'devis'
   | 'groupe'
+  | 'contact'
   | 'detail-service'
   | 'detail-produit'
   | 'promo-villas'
