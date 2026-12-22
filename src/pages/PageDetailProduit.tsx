@@ -10,7 +10,6 @@ import {
 } from '../magasin/trancheNavigation';
 import {
   ajouterAuPanier,
-  basculerTiroirPanier,
   changerDevise,
 } from '../magasin/tranchePanier';
 import type { ProduitCatalogue } from '../modeles/kodan.types';
@@ -46,7 +45,7 @@ export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
   const gererCommande = () => {
     dispatch(ajouterAuPanier({ produit, quantite }));
     definirMessageAjoute(true);
-    dispatch(basculerTiroirPanier(true));
+    dispatch(naviguerVers('panier'));
   };
 
   return (

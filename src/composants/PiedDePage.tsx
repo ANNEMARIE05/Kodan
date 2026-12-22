@@ -83,6 +83,15 @@ export function PiedDePage() {
               <li>
                 <button
                   type="button"
+                  onClick={() => allerPage('promo-villas')}
+                  className="cursor-pointer transition-colors hover:text-[#C5A059]"
+                >
+                  Promo 12 Villas Duplex (Bingerville)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => allerPage('catalogue')}
                   className="cursor-pointer transition-colors hover:text-[#C5A059]"
                 >

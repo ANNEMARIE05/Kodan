@@ -18,6 +18,11 @@ export const IMAGES_KODAN = {
   poleDistribution: '/src/assets/images/kodan_pole_distribution_1797322781232.jpg',
 } as const;
 
+export const IMAGES_PROMO_VILLAS = {
+  facade: '/src/assets/images/kodan_villa_duplex_bingerville_1797959258827.jpg',
+  perspectiveHd: '/src/assets/images/kodan_pole_immobilier_1797322779540.jpg',
+} as const;
+
 export const SLIDES_HERO: SlideHero[] = [
   {
     id: 'slide-securite',
@@ -987,3 +992,117 @@ export function formaterMontant(montantXof: number, devise: 'XOF' | 'EUR'): stri
     maximumFractionDigits: 0,
   }).format(Math.round(montantXof))} FCFA`;
 }
+
+export const PROGRAMME_12_VILLAS = {
+  code: 'KDN-PROMO-01',
+  surtitre: 'KODAN Immobilier · Promotion Résidentielle Privée',
+  nom: 'Résidence KODAN I — 12 Villas Duplex d’Exception',
+  localisation: 'Bingerville — Village Anan',
+  district: 'Commune de Bingerville · District autonome d’Abidjan',
+  accroche:
+    'Investissez dans un patrimoine architectural durable à Bingerville — Village Anan : un domaine privé, sécurisé par KODAN et limité à douze villas duplex contemporaines.',
+  chiffres: {
+    unites: '12',
+    unitesDetail: 'Une collection résidentielle confidentielle à taille humaine',
+    superficieTotale: '2 272,96 m²',
+    superficieTotaleDetail: 'Un ensemble organisé sur un foncier sécurisé de plus de 2 200 m²',
+    parcelles: '208 à 282 m²',
+    parcellesDetail: 'Des formats de lots différenciés selon l’implantation dans le domaine',
+    surfaceUtile: '145,92 m²',
+    surfaceUtileDetail: 'Surface utile moyenne conçue pour la vie familiale et la lumière naturelle',
+    tempsAcces: '5 min',
+    tempsAccesDetail: 'Du centre-ville de Bingerville avec accès direct par voie goudronnée',
+  },
+  piliers: [
+    {
+      numero: '01',
+      titre: 'Sécurité',
+      description: 'Domaine privé, clôturé et sécurisé 24/7 par l’ingénierie KODAN.',
+    },
+    {
+      numero: '02',
+      titre: 'Accessibilité',
+      description: 'Accès direct par voie goudronnée à 5 minutes de Bingerville Centre.',
+    },
+    {
+      numero: '03',
+      titre: 'Confort',
+      description: 'Des volumes généreux et lumineux pensés pour la vie familiale.',
+    },
+    {
+      numero: '04',
+      titre: 'Échelle humaine',
+      description: 'Une résidence intimiste strictement limitée à 12 villas duplex.',
+    },
+  ],
+  materiaux: [
+    { numero: '01', libelle: 'Blanc pierre architecturale' },
+    { numero: '02', libelle: 'Parement pierre & bois naturel' },
+    { numero: '03', libelle: 'Baies vitrées en verre fumé' },
+    { numero: '04', libelle: 'Lignes contemporaines épurées' },
+  ],
+  distribution: [
+    '3 chambres autonomes avec salles d’eau privatives',
+    'Suite parentale à l’étage avec balcon privatif',
+    'Grand séjour traversant et salle à manger lumineuse',
+    'Cuisine indépendante fonctionnelle avec accès cour',
+    'Terrasses avant et arrière + stationnement privatif',
+    'Vue dégagée dominante pour les lots d’angle',
+  ],
+  strategiesPatrimoniales: [
+    {
+      numero: '01',
+      titre: 'Résidence familiale',
+      horizon: 'Usage direct · Qualité de vie',
+      description:
+        'Acquérir pour habiter, loger ses proches ou préparer un ancrage résidentiel durable dans un secteur calme et recherché de Bingerville.',
+    },
+    {
+      numero: '02',
+      titre: 'Location résidentielle',
+      horizon: 'Revenus locatifs · Forte demande',
+      description:
+        'Envisager une mise en location longue durée auprès de cadres et familles recherchant un domaine sécurisé proche d’Abidjan.',
+    },
+    {
+      numero: '03',
+      titre: 'Conservation / Revente',
+      horizon: 'Actif tangible · Valorisation',
+      description:
+        'Conserver un actif foncier et bâti rare sur un axe urbain en plein essor pour consolider et transmettre un patrimoine pérenne.',
+    },
+  ],
+  cinqRaisons: [
+    { numero: '01', titre: 'Rareté', detail: '12 villas seulement dans le domaine.' },
+    { numero: '02', titre: 'Emplacement', detail: 'Bingerville — Village Anan, proche lagune.' },
+    { numero: '03', titre: 'Sécurité', detail: 'Domaine privé et dispositif KODAN intégré.' },
+    { numero: '04', titre: 'Design', detail: 'Architecture duplex contemporaine soignée.' },
+    { numero: '05', titre: 'Patrimoine', detail: 'Un actif conçu pour être conservé et transmis.' },
+  ],
+  lotsTypes: [
+    {
+      id: 'lot-standard',
+      nom: 'Villa Duplex — Lot Standard',
+      parcelle: '208 m²',
+      surfaceUtile: '145,92 m²',
+      disponibilite: '4 lots disponibles',
+      atout: 'Cour privative + 2 stationnements',
+    },
+    {
+      id: 'lot-confort',
+      nom: 'Villa Duplex — Lot Intermédiaire',
+      parcelle: '245 m²',
+      surfaceUtile: '145,92 m²',
+      disponibilite: '3 lots disponibles',
+      atout: 'Jardin latéral élargi + terrasse arrière',
+    },
+    {
+      id: 'lot-privilege',
+      nom: 'Villa Duplex — Lot d’Angle Privilège',
+      parcelle: '282 m²',
+      surfaceUtile: '152,00 m²',
+      disponibilite: '2 lots disponibles',
+      atout: 'Double orientation + vue dominante',
+    },
+  ],
+} as const;

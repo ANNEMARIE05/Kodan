@@ -3,7 +3,6 @@ import { Menu, ShoppingBag, User, X } from 'lucide-react';
 import { LOGO_KODAN } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import { naviguerVers } from '../magasin/trancheNavigation';
-import { basculerTiroirPanier } from '../magasin/tranchePanier';
 import type { PageActive } from '../modeles/kodan.types';
 
 const LIENS_NAVIGATION: { id: PageActive; libelle: string }[] = [
@@ -62,7 +61,8 @@ export function BarreNavigation() {
           {LIENS_NAVIGATION.map((lien) => {
             const estActif =
               pageActive === lien.id ||
-              (pageActive === 'detail-service' && lien.id === 'expertises') ||
+              ((pageActive === 'detail-service' || pageActive === 'promo-villas') &&
+                lien.id === 'expertises') ||
               (pageActive === 'detail-produit' && lien.id === 'catalogue');
             return (
               <button
@@ -91,13 +91,24 @@ export function BarreNavigation() {
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
-            onClick={() => dispatch(basculerTiroirPanier(true))}
-            aria-label={`Ouvrir le panier (${quantitePanier} article${quantitePanier > 1 ? 's' : ''})`}
-            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-md border border-[#E2DBD0] bg-white px-2.5 text-xs font-medium text-[#141715] whitespace-nowrap shrink-0 transition-colors hover:border-[#123A2D] hover:bg-[#F4F1EA] sm:h-9 sm:px-3"
+            onClick={() => gererNavigation('panier')}
+            aria-label={`Ouvrir la page panier (${quantitePanier} article${quantitePanier > 1 ? 's' : ''})`}
+            className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors sm:h-9 sm:px-3 ${
+              pageActive === 'panier'
+                ? 'border-[#123A2D] bg-[#123A2D] text-[#F4F1EA]'
+                : 'border-[#E2DBD0] bg-white text-[#141715] hover:border-[#123A2D] hover:bg-[#F4F1EA]'
+            }`}
           >
-            <ShoppingBag className="h-4 w-4 text-[#123A2D]" aria-hidden="true" />
+            <ShoppingBag
+              className={`h-4 w-4 ${pageActive === 'panier' ? 'text-[#C5A059]' : 'text-[#123A2D]'}`}
+              aria-hidden="true"
+            />
             <span className="hidden sm:inline">Panier</span>
-            <span className="chiffres-tabulaires font-semibold text-[#96712E]">
+            <span
+              className={`chiffres-tabulaires font-semibold ${
+                pageActive === 'panier' ? 'text-[#C5A059]' : 'text-[#96712E]'
+              }`}
+            >
               ({quantitePanier})
             </span>
           </button>
@@ -141,7 +152,8 @@ export function BarreNavigation() {
             {LIENS_NAVIGATION.map((lien) => {
               const estActif =
                 pageActive === lien.id ||
-                (pageActive === 'detail-service' && lien.id === 'expertises') ||
+                ((pageActive === 'detail-service' || pageActive === 'promo-villas') &&
+                  lien.id === 'expertises') ||
                 (pageActive === 'detail-produit' && lien.id === 'catalogue');
               return (
                 <button
@@ -163,13 +175,17 @@ export function BarreNavigation() {
           <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-[#E2DBD0] pt-4">
             <button
               type="button"
-              onClick={() => {
-                definirMenuMobileOuvert(false);
-                dispatch(basculerTiroirPanier(true));
-              }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border border-[#E2DBD0] bg-white px-3 text-xs font-semibold text-[#141715]"
+              onClick={() => gererNavigation('panier')}
+              className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border px-3 text-xs font-semibold ${
+                pageActive === 'panier'
+                  ? 'border-[#123A2D] bg-[#123A2D] text-[#F4F1EA]'
+                  : 'border-[#E2DBD0] bg-white text-[#141715]'
+              }`}
             >
-              <ShoppingBag className="h-4 w-4 text-[#123A2D]" aria-hidden="true" />
+              <ShoppingBag
+                className={`h-4 w-4 ${pageActive === 'panier' ? 'text-[#C5A059]' : 'text-[#123A2D]'}`}
+                aria-hidden="true"
+              />
               <span>Panier ({quantitePanier})</span>
             </button>
             <button

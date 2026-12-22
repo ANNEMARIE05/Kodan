@@ -4,7 +4,6 @@ import { PersistGate } from 'redux-persist/integration/react';
 import { BarreNavigation } from './composants/BarreNavigation';
 import { PiedDePage } from './composants/PiedDePage';
 import { RideauTransitionGsap } from './composants/RideauTransitionGsap';
-import { TiroirPanier } from './composants/TiroirPanier';
 import { PRODUITS_CATALOGUE, SERVICES_KODAN } from './donnees/donneesKodan';
 import { utiliserSelecteurKodan } from './magasin/crochets';
 import { magasinKodan, persistorKodan } from './magasin/magasin';
@@ -17,6 +16,8 @@ import { PageDetailService } from './pages/PageDetailService';
 import { PageDevis } from './pages/PageDevis';
 import { PageExpertises } from './pages/PageExpertises';
 import { PageGroupe } from './pages/PageGroupe';
+import { PagePanier } from './pages/PagePanier';
+import { PagePromoVillas } from './pages/PagePromoVillas';
 
 interface VueAffichee {
   page: PageActive;
@@ -36,10 +37,12 @@ function CoquilleApplicationKodan() {
 
   const cleRoute = `${pageActive}::${serviceSelectionneId ?? ''}::${produitSelectionneId ?? ''}`;
 
-  // Carreaux mosaïque vers les pages détaillées et le catalogue, barres verticales pour les autres pages
+  // Carreaux mosaïque vers les pages détaillées, le panier, la promo 12 villas et le catalogue
   const modeRideau =
     pageActive === 'detail-service' ||
     pageActive === 'detail-produit' ||
+    pageActive === 'promo-villas' ||
+    pageActive === 'panier' ||
     pageActive === 'catalogue'
       ? 'carreaux'
       : 'barres';
@@ -71,6 +74,8 @@ function CoquilleApplicationKodan() {
         {vueAffichee.page === 'catalogue' && <PageCatalogue />}
         {vueAffichee.page === 'devis' && <PageDevis />}
         {vueAffichee.page === 'groupe' && <PageGroupe />}
+        {vueAffichee.page === 'promo-villas' && <PagePromoVillas />}
+        {vueAffichee.page === 'panier' && <PagePanier />}
         {vueAffichee.page === 'connexion' && <PageConnexion />}
         {vueAffichee.page === 'detail-service' &&
           (serviceActif ? (
@@ -93,8 +98,6 @@ function CoquilleApplicationKodan() {
         mode={modeRideau}
         auMilieuTransition={basculerVueSousRideau}
       />
-
-      <TiroirPanier />
     </div>
   );
 }

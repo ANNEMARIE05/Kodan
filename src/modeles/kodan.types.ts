@@ -8,6 +8,8 @@ export type PageActive =
   | 'groupe'
   | 'detail-service'
   | 'detail-produit'
+  | 'promo-villas'
+  | 'panier'
   | 'connexion';
 
 export type DeviseActive = 'XOF' | 'EUR';

@@ -16,11 +16,12 @@ import {
   ouvrirDetailProduit,
   ouvrirPoleDansExpertises,
 } from '../magasin/trancheNavigation';
-import { ajouterAuPanier, basculerTiroirPanier } from '../magasin/tranchePanier';
+import { ajouterAuPanier } from '../magasin/tranchePanier';
 import { CarrouselRealisations } from '../composants/CarrouselRealisations';
 import { CarteAnimeeGsap } from '../composants/CarteAnimeeGsap';
 import { HeroSliderKodan } from '../composants/HeroSliderKodan';
 import { ImageResiliente } from '../composants/ImageResiliente';
+import { LucarnePromoVillas } from '../composants/LucarnePromoVillas';
 
 export function PageAccueil() {
   const dispatch = utiliserDispatchKodan();
@@ -241,6 +242,9 @@ export function PageAccueil() {
         </div>
       </section>
 
+      {/* 3b. Lucarne Immobilier — Promotion 12 Villas Duplex Bingerville */}
+      <LucarnePromoVillas variante="accueil" />
+
       {/* 4. Preuves & Carrousel d'Études de Cas (Obsidienne & Émeraude) */}
       <CarrouselRealisations />
 
@@ -321,7 +325,7 @@ export function PageAccueil() {
                       type="button"
                       onClick={() => {
                         dispatch(ajouterAuPanier({ produit, quantite: 1 }));
-                        dispatch(basculerTiroirPanier(true));
+                        dispatch(naviguerVers('panier'));
                       }}
                       className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#123A2D] px-3 py-2 text-xs font-medium text-[#F4F1EA] whitespace-nowrap transition-colors hover:bg-[#111513]"
                     >

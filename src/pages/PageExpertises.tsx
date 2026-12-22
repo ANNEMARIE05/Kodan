@@ -13,6 +13,7 @@ import type { IdentifiantPole, ServiceKodan } from '../modeles/kodan.types';
 import { serviceKodan } from '../services/serviceKodan';
 import { CarteAnimeeGsap } from '../composants/CarteAnimeeGsap';
 import { ImageResiliente } from '../composants/ImageResiliente';
+import { LucarnePromoVillas } from '../composants/LucarnePromoVillas';
 
 const FILTRES_POLES: { id: IdentifiantPole | 'tous'; libelle: string }[] = [
   { id: 'tous', libelle: 'Tous les pôles' },
@@ -132,6 +133,11 @@ export function PageExpertises() {
             </div>
           </div>
         </section>
+      )}
+
+      {/* Lucarne promotion 12 Villas Duplex lorsque le pôle Immobilier est sélectionné */}
+      {filtreActif === 'immobilier' && (
+        <LucarnePromoVillas variante="expertises" />
       )}
 
       {/* Liste des services */}

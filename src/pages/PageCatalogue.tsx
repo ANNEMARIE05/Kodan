@@ -5,11 +5,11 @@ import { formaterMontant } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import {
   definirFiltrePoleCatalogue,
+  naviguerVers,
   ouvrirDetailProduit,
 } from '../magasin/trancheNavigation';
 import {
   ajouterAuPanier,
-  basculerTiroirPanier,
   changerDevise,
 } from '../magasin/tranchePanier';
 import type { IdentifiantPole, ProduitCatalogue } from '../modeles/kodan.types';
@@ -120,7 +120,7 @@ export function PageCatalogue() {
               {/* Bouton ouvrir le panier */}
               <button
                 type="button"
-                onClick={() => dispatch(basculerTiroirPanier(true))}
+                onClick={() => dispatch(naviguerVers('panier'))}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#C5A059] px-4 py-2.5 text-xs font-semibold text-[#141715] whitespace-nowrap transition-colors hover:bg-white"
               >
                 <ShoppingBag className="h-4 w-4" aria-hidden="true" />
@@ -316,7 +316,7 @@ export function PageCatalogue() {
                           type="button"
                           onClick={() => {
                             dispatch(ajouterAuPanier({ produit, quantite: 1 }));
-                            dispatch(basculerTiroirPanier(true));
+                            dispatch(naviguerVers('panier'));
                           }}
                           className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#123A2D] px-3 py-2 text-xs font-medium text-white whitespace-nowrap transition-colors hover:bg-[#123A2D]"
                         >
