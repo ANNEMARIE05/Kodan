@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, Check, MapPin, MessageCircle } from 'lucide-react';
 import { animerEntreeSectionGsap } from '../animations/moteurAnimations';
-import {
-  IMAGES_PROMO_VILLAS,
-  PROGRAMME_12_VILLAS,
-} from '../donnees/donneesKodan';
+import { formaterMontant, IMAGES_PROMO_VILLAS } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
+import { ajouterReservationVilla } from '../magasin/trancheBackoffice';
 import {
   naviguerVers,
   revenirPagePrecedente,
@@ -13,6 +11,8 @@ import {
 import { CarteAnimeeGsap } from '../composants/CarteAnimeeGsap';
 import { ImageResiliente } from '../composants/ImageResiliente';
 import { PlansVillaDuplexSvg } from '../composants/PlansVillaDuplexSvg';
+import { extraireMessageErreurApi } from '../services/clientApi';
+import { serviceKodan } from '../services/serviceKodan';
 import { construireMessageVisiteVilla, ouvrirWhatsApp } from '../services/whatsapp';
 
 /**
@@ -24,13 +24,24 @@ export function PagePromoVillas() {
   const utilisateur = utiliserSelecteurKodan(
     (e) => e.authentification.utilisateur
   );
+  const lotsVillas = utiliserSelecteurKodan((e) => e.backoffice.lotsVillas);
+  const programme = utiliserSelecteurKodan(
+    (e) => e.backoffice.contenuEditorial?.programme12Villas ?? null
+  );
+  const devise = utiliserSelecteurKodan((e) => e.panier.devise);
 
   const [vueArchitecture, definirVueArchitecture] = useState<'facade' | 'plans'>(
     'facade'
   );
   const [lotChoisi, definirLotChoisi] = useState<string>(
-    PROGRAMME_12_VILLAS.lotsTypes[0].id
+    lotsVillas[0]?.id ?? ''
   );
+
+  useEffect(() => {
+    if (!lotChoisi && lotsVillas.length > 0) {
+      definirLotChoisi(lotsVillas[0].id);
+    }
+  }, [lotChoisi, lotsVillas]);
   const [objectif, definirObjectif] = useState<string>('Résidence familiale');
   const [nomComplet, definirNomComplet] = useState(
     utilisateur?.nomComplet ?? ''
@@ -63,7 +74,7 @@ export function PagePromoVillas() {
     formulaireRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const soumettreDemandeVisite = (ev: FormEvent) => {
+  const soumettreDemandeVisite = async (ev: FormEvent) => {
     ev.preventDefault();
     definirErreur('');
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -77,9 +88,36 @@ export function PagePromoVillas() {
       return;
     }
 
-    const ref = `KDN-VIL-${String(Math.floor(1000 + Math.random() * 9000))}`;
-    definirReferenceConfirmee(ref);
+    const lotObj = lotsVillas.find((l) => l.id === lotChoisi);
+    try {
+      const reservation = await serviceKodan.soumettreReservationVilla({
+        lotId: lotChoisi || lotsVillas[0]?.id || 'lot-standard',
+        lotNom: lotObj?.nom ?? lotChoisi,
+        objectif,
+        nomComplet: nomComplet.trim(),
+        telephone: telephone.trim(),
+        email: email.trim(),
+        message: message.trim(),
+      });
+      dispatch(ajouterReservationVilla(reservation));
+      definirReferenceConfirmee(reservation.reference);
+    } catch (err) {
+      definirErreur(
+        extraireMessageErreurApi(
+          err,
+          'Impossible d’enregistrer votre demande de visite. Veuillez réessayer.'
+        )
+      );
+    }
   };
+
+  if (!programme) {
+    return (
+      <div className="min-h-[60vh] bg-[#f7f5ef] py-20 text-center text-sm text-[#69736e]">
+        Chargement du programme 12 Villas Duplex...
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#f7f5ef]">
@@ -97,7 +135,7 @@ export function PagePromoVillas() {
             </button>
 
             <span className="chiffres-tabulaires text-xs text-[#c5a46d]">
-              {PROGRAMME_12_VILLAS.code} · {PROGRAMME_12_VILLAS.localisation}
+              {programme.code} · {programme.localisation}
             </span>
           </div>
 
@@ -105,17 +143,17 @@ export function PagePromoVillas() {
             <div className="flex flex-col justify-between lg:col-span-6">
               <div>
                 <p className="text-xs font-medium text-[#c5a46d]">
-                  {PROGRAMME_12_VILLAS.surtitre}
+                  {programme.surtitre}
                 </p>
                 <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#f7f5ef] sm:text-4xl lg:text-5xl">
                   12 Villas Duplex d’Exception
                 </h1>
                 <p className="mt-3 flex items-center gap-2 text-sm font-medium text-[#c5a46d]">
                   <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{PROGRAMME_12_VILLAS.district}</span>
+                  <span>{programme.district}</span>
                 </p>
                 <p className="mt-5 text-sm leading-relaxed text-[#e6e9e5] sm:text-base tracking-[0.01em]">
-                  {PROGRAMME_12_VILLAS.accroche}
+                  {programme.accroche}
                 </p>
               </div>
 
@@ -178,14 +216,14 @@ export function PagePromoVillas() {
                   Exclusivité résidentielle
                 </p>
                 <p className="chiffres-tabulaires mt-4 text-6xl font-semibold text-[#f7f5ef] sm:text-7xl">
-                  {PROGRAMME_12_VILLAS.chiffres.unites}
+                  {programme.chiffres.unites}
                 </p>
                 <p className="mt-2 text-base font-semibold text-[#c5a46d]">
                   Villas Duplex Contemporaines
                 </p>
               </div>
               <p className="mt-6 border-t border-white/15 pt-4 text-sm leading-relaxed text-[#d0d9d3]">
-                {PROGRAMME_12_VILLAS.chiffres.unitesDetail}
+                {programme.chiffres.unitesDetail}
               </p>
             </div>
 
@@ -193,19 +231,19 @@ export function PagePromoVillas() {
             <div className="flex flex-col justify-between gap-4 lg:col-span-8">
               {[
                 {
-                  valeur: PROGRAMME_12_VILLAS.chiffres.superficieTotale,
+                  valeur: programme.chiffres.superficieTotale,
                   titre: 'Superficie totale du projet',
-                  detail: PROGRAMME_12_VILLAS.chiffres.superficieTotaleDetail,
+                  detail: programme.chiffres.superficieTotaleDetail,
                 },
                 {
-                  valeur: PROGRAMME_12_VILLAS.chiffres.parcelles,
+                  valeur: programme.chiffres.parcelles,
                   titre: 'Surfaces des parcelles',
-                  detail: PROGRAMME_12_VILLAS.chiffres.parcellesDetail,
+                  detail: programme.chiffres.parcellesDetail,
                 },
                 {
-                  valeur: PROGRAMME_12_VILLAS.chiffres.surfaceUtile,
+                  valeur: programme.chiffres.surfaceUtile,
                   titre: 'Surface utile moyenne par villa',
-                  detail: PROGRAMME_12_VILLAS.chiffres.surfaceUtileDetail,
+                  detail: programme.chiffres.surfaceUtileDetail,
                 },
               ].map((metrique) => (
                 <div
@@ -231,7 +269,7 @@ export function PagePromoVillas() {
 
           {/* 4 Atouts résidentiels */}
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PROGRAMME_12_VILLAS.piliers.map((pilier) => (
+            {programme.piliers.map((pilier) => (
               <CarteAnimeeGsap
                 key={pilier.numero}
                 attributAnimation="data-villa-bloc"
@@ -409,18 +447,18 @@ export function PagePromoVillas() {
             <div className="flex flex-col justify-between rounded-sm border border-white/10 bg-[#183b32]/60 p-6 sm:p-8 lg:col-span-5">
               <div>
                 <p className="text-xs font-semibold text-[#c5a46d]">
-                  {PROGRAMME_12_VILLAS.localisation}
+                  {programme.localisation}
                 </p>
                 <h3 className="mt-2 text-2xl font-semibold text-[#f7f5ef]">
-                  {PROGRAMME_12_VILLAS.district}
+                  {programme.district}
                 </h3>
 
                 <div className="mt-6 border-y border-white/15 py-5">
                   <p className="chiffres-tabulaires text-4xl font-semibold text-[#c5a46d]">
-                    {PROGRAMME_12_VILLAS.chiffres.tempsAcces}
+                    {programme.chiffres.tempsAcces}
                   </p>
                   <p className="mt-1 text-sm text-[#E7E5DE]">
-                    {PROGRAMME_12_VILLAS.chiffres.tempsAccesDetail}
+                    {programme.chiffres.tempsAccesDetail}
                   </p>
                 </div>
 
@@ -529,7 +567,7 @@ export function PagePromoVillas() {
                 </p>
 
                 <ul className="mt-6 space-y-3 border-t border-[#e8e8e2] pt-5 text-sm text-[#17231f]">
-                  {PROGRAMME_12_VILLAS.distribution.map((point) => (
+                  {programme.distribution.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-[#9a7b45]"
@@ -546,7 +584,7 @@ export function PagePromoVillas() {
                   Signature des matériaux
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs">
-                  {PROGRAMME_12_VILLAS.materiaux.map((mat) => (
+                  {programme.materiaux.map((mat) => (
                     <div
                       key={mat.numero}
                       className="rounded-sm border border-[#e8e8e2]/55 bg-white px-3 py-2"
@@ -577,7 +615,7 @@ export function PagePromoVillas() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {PROGRAMME_12_VILLAS.strategiesPatrimoniales.map((strat) => (
+            {programme.strategiesPatrimoniales.map((strat) => (
               <CarteAnimeeGsap
                 key={strat.numero}
                 attributAnimation="data-villa-strategie"
@@ -611,7 +649,7 @@ export function PagePromoVillas() {
             </h3>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {PROGRAMME_12_VILLAS.cinqRaisons.map((raison) => (
+              {programme.cinqRaisons.map((raison) => (
                 <div
                   key={raison.numero}
                   className="rounded-sm border border-[#c5a46d]/20 bg-[#102820]/90 p-5"
@@ -658,7 +696,7 @@ export function PagePromoVillas() {
               </div>
 
               <div className="space-y-3">
-                {PROGRAMME_12_VILLAS.lotsTypes.map((lot) => {
+                {lotsVillas.map((lot) => {
                   const actif = lotChoisi === lot.id;
                   return (
                     <button
@@ -678,7 +716,7 @@ export function PagePromoVillas() {
                             actif ? 'text-[#c5a46d]' : 'text-[#9a7b45]'
                           }`}
                         >
-                          {lot.parcelle}
+                          {lot.parcelle} · {formaterMontant(lot.prixIndicatifXof, devise)}
                         </span>
                       </div>
                       <p
@@ -687,7 +725,7 @@ export function PagePromoVillas() {
                         }`}
                       >
                         Surface utile {lot.surfaceUtile} · {lot.atout} ·{' '}
-                        {lot.disponibilite}
+                        {lot.lotsDisponibles}/{lot.lotsTotaux} lots disponibles
                       </p>
                     </button>
                   );
@@ -817,7 +855,7 @@ export function PagePromoVillas() {
                   type="button"
                   onClick={() => {
                     const lotSelectionne =
-                      PROGRAMME_12_VILLAS.lotsTypes.find((l) => l.id === lotChoisi)
+                      programme.lotsTypes.find((l) => l.id === lotChoisi)
                         ?.nom ?? lotChoisi;
                     ouvrirWhatsApp(
                       construireMessageVisiteVilla({

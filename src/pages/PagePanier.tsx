@@ -22,7 +22,6 @@ import { ImageResiliente } from '../composants/ImageResiliente';
 import {
   formaterMontant,
   LOGO_KODAN,
-  PRODUITS_CATALOGUE,
 } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import {
@@ -89,6 +88,8 @@ export function PagePanier() {
   const utilisateur = utiliserSelecteurKodan(
     (e) => e.authentification.utilisateur
   );
+  // Catalogue synchronisé depuis l'API (ou cache local en mode autonome)
+  const produitsActifs = utiliserSelecteurKodan((e) => e.backoffice.produits);
 
   const [etape, definirEtape] = useState<'panier' | 'formulaire' | 'confirmation'>(
     'panier'
@@ -143,12 +144,12 @@ export function PagePanier() {
 
   const produitsSuggestions = useMemo(() => {
     const idsDansPanier = new Set(lignes.map((l) => l.produit.id));
-    const disponibles = PRODUITS_CATALOGUE.filter((p) => !idsDansPanier.has(p.id));
-    return (disponibles.length > 0 ? disponibles : PRODUITS_CATALOGUE).slice(
+    const disponibles = produitsActifs.filter((p) => !idsDansPanier.has(p.id));
+    return (disponibles.length > 0 ? disponibles : produitsActifs).slice(
       0,
       lignes.length === 0 ? 3 : 2
     );
-  }, [lignes]);
+  }, [lignes, produitsActifs]);
 
   const numeroEtapeActive =
     etape === 'panier' ? 1 : etape === 'formulaire' ? 2 : 3;

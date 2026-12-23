@@ -4,12 +4,7 @@ import {
   animerCompteurAnimeJs,
   animerEntreeSectionGsap,
 } from '../animations/moteurAnimations';
-import {
-  CHIFFRES_CLES_KODAN,
-  formaterMontant,
-  POLES_ACTIVITE,
-  PRODUITS_CATALOGUE,
-} from '../donnees/donneesKodan';
+import { formaterMontant } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import {
   naviguerVers,
@@ -30,6 +25,13 @@ import {
 export function PageAccueil() {
   const dispatch = utiliserDispatchKodan();
   const devise = utiliserSelecteurKodan((e) => e.panier.devise);
+  // Données synchronisées exclusivement depuis l'API REST
+  const produitsActifs = utiliserSelecteurKodan((e) => e.backoffice.produits);
+  const contenuEditorial = utiliserSelecteurKodan(
+    (e) => e.backoffice.contenuEditorial
+  );
+  const chiffresCles = contenuEditorial?.chiffresCles ?? [];
+  const polesActivite = contenuEditorial?.polesActivite ?? [];
 
   const sectionPolesRef = useRef<HTMLElement>(null);
   const sectionProduitsRef = useRef<HTMLElement>(null);
@@ -45,7 +47,7 @@ export function PageAccueil() {
       '[data-anime-produit]'
     );
 
-    const animationsCompteurs = CHIFFRES_CLES_KODAN.map((item, idx) =>
+    const animationsCompteurs = chiffresCles.map((item, idx) =>
       animerCompteurAnimeJs(
         compteursRefs.current[idx],
         item.valeurCible,
@@ -59,12 +61,12 @@ export function PageAccueil() {
       contexteProduits?.revert();
       animationsCompteurs.forEach((a) => a?.revert());
     };
-  }, []);
+  }, [chiffresCles]);
 
-  const poleSecurite = POLES_ACTIVITE[0];
-  const poleImmobilier = POLES_ACTIVITE[1];
-  const poleDistribution = POLES_ACTIVITE[2];
-  const produitsPhares = PRODUITS_CATALOGUE.slice(0, 3);
+  const poleSecurite = polesActivite[0];
+  const poleImmobilier = polesActivite[1];
+  const poleDistribution = polesActivite[2];
+  const produitsPhares = produitsActifs.slice(0, 3);
 
   return (
     <div>
@@ -77,7 +79,7 @@ export function PageAccueil() {
         className="border-b border-[#c5a46d]/25 bg-[#183b32] text-[#f7f5ef]"
       >
         <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-x-4 gap-y-6 px-4 py-7 sm:px-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/10 lg:px-8 lg:py-0">
-          {CHIFFRES_CLES_KODAN.map((indicateur, index) => (
+          {chiffresCles.map((indicateur, index) => (
             <div key={indicateur.libelle} className="lg:px-6 lg:py-7 lg:first:pl-0 lg:last:pr-0">
               <p
                 ref={(el) => {
@@ -126,6 +128,7 @@ export function PageAccueil() {
             </button>
           </div>
 
+          {poleSecurite && poleImmobilier && poleDistribution && (
           <div className="mt-12 grid gap-6 lg:grid-cols-12">
             {/* Pôle 01 : Sécurité (carte majeure asymétrique) */}
             <CarteAnimeeGsap
@@ -243,6 +246,7 @@ export function PageAccueil() {
               ))}
             </div>
           </div>
+          )}
         </div>
       </section>
 

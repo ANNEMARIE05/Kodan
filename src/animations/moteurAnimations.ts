@@ -10,7 +10,7 @@ export function prefereMouvementReduit(): boolean {
 }
 
 /**
- * Entrée GSAP spectaculaire avec perspective 3D et vague échelonnée au scroll.
+ * Entrée éditoriale fluide GSAP au défilement (glide vertical mesuré, sans torsion 3D excessive).
  * Utilise uniquement les propriétés compositeur (opacity, transform).
  */
 export function animerEntreeSectionGsap(
@@ -27,27 +27,23 @@ export function animerEntreeSectionGsap(
       elements,
       {
         opacity: 0,
-        y: 44,
-        scale: 0.94,
-        rotateX: 10,
-        transformPerspective: 1000,
-        transformOrigin: 'center bottom',
+        y: 22,
+        scale: 0.985,
       },
       {
         opacity: 1,
         y: 0,
         scale: 1,
-        rotateX: 0,
         duration: 0.78,
         stagger: {
-          amount: 0.32,
+          amount: 0.24,
           from: 'start',
         },
-        ease: 'power4.out',
+        ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: racine,
-          start: 'top 86%',
+          start: 'top 88%',
           once: true,
         },
       }
@@ -56,32 +52,31 @@ export function animerEntreeSectionGsap(
 }
 
 /**
- * Transition cinématique GSAP du Hero Slider avec volet de barres verticales,
- * mouvement Ken Burns léger (zoom / dézoom lent alterné) et entrée cinétique du texte.
+ * Transition cinématique GSAP du Hero Slider :
+ * voile d'ouverture doux, mouvement Ken Burns lent et entrée typographique échelonnée.
  */
 export function animerTransitionSlideGsap(
   conteneur: HTMLElement | null,
   indexSlide = 0,
-  dureeMs = 6500
+  dureeMs = 12000
 ): (() => void) | undefined {
   if (!conteneur || prefereMouvementReduit()) return undefined;
 
   const elementsTexte = conteneur.querySelectorAll('[data-hero-anime]');
   const imageFond = conteneur.querySelector('[data-hero-image]');
-  const barresVolet = conteneur.querySelectorAll('[data-hero-barre]');
+  const voile = conteneur.querySelector('[data-hero-voile]');
 
   const tl = gsap.timeline();
   let animKenBurns: gsap.core.Tween | null = null;
 
-  if (barresVolet.length > 0) {
+  if (voile) {
     tl.fromTo(
-      barresVolet,
-      { scaleY: 1, transformOrigin: 'top center' },
+      voile,
+      { opacity: 0.55 },
       {
-        scaleY: 0,
-        duration: 0.62,
-        stagger: { amount: 0.2, from: 'start' },
-        ease: 'power4.inOut',
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power2.out',
       },
       0
     );
@@ -89,18 +84,18 @@ export function animerTransitionSlideGsap(
 
   if (imageFond) {
     const estZoomAvant = indexSlide % 2 === 0;
-    const dureeSecondes = Math.max(6.5, dureeMs / 1000 + 1);
+    const dureeSecondes = Math.max(12, dureeMs / 1000 + 2);
 
     animKenBurns = gsap.fromTo(
       imageFond,
       {
-        scale: estZoomAvant ? 1.01 : 1.09,
-        xPercent: estZoomAvant ? 0 : -1.2,
-        opacity: 0.92,
+        scale: estZoomAvant ? 1.01 : 1.055,
+        xPercent: estZoomAvant ? 0 : -0.6,
+        opacity: 0.88,
       },
       {
-        scale: estZoomAvant ? 1.09 : 1.01,
-        xPercent: estZoomAvant ? -1.2 : 0,
+        scale: estZoomAvant ? 1.055 : 1.01,
+        xPercent: estZoomAvant ? -0.6 : 0,
         opacity: 1,
         duration: dureeSecondes,
         ease: 'sine.inOut',
@@ -113,17 +108,16 @@ export function animerTransitionSlideGsap(
   if (elementsTexte.length > 0) {
     tl.fromTo(
       elementsTexte,
-      { opacity: 0, y: 28, skewY: 1.5 },
+      { opacity: 0, y: 16 },
       {
         opacity: 1,
         y: 0,
-        skewY: 0,
-        duration: 0.68,
+        duration: 0.72,
         stagger: 0.08,
-        ease: 'power4.out',
+        ease: 'power3.out',
         clearProps: 'transform,opacity',
       },
-      0.16
+      0.08
     );
   }
 
@@ -134,8 +128,8 @@ export function animerTransitionSlideGsap(
 }
 
 /**
- * Attache une interaction GSAP 3D fluide (inclinaison magnétique, reflet lumineux,
- * élévation et balayage de la barre d'accentuation) sur une carte.
+ * Effet de carte architectural sobre et fluide via GSAP :
+ * micro-élévation mesurée, inclinaison subtile (<= 2.5°), reflet champagne et filet doré.
  */
 export function attacherEffetCarte3DGsap(carte: HTMLElement | null): () => void {
   if (!carte || prefereMouvementReduit()) return () => {};
@@ -144,23 +138,23 @@ export function attacherEffetCarte3DGsap(carte: HTMLElement | null): () => void 
   const reflet = carte.querySelector<HTMLElement>('[data-carte-reflet]');
   const image = carte.querySelector<HTMLElement>('img');
 
-  gsap.set(carte, { transformPerspective: 900, transformStyle: 'preserve-3d' });
+  gsap.set(carte, { transformPerspective: 1100, transformStyle: 'preserve-3d' });
 
   const versRotX = gsap.quickTo(carte, 'rotateX', {
-    duration: 0.35,
+    duration: 0.4,
     ease: 'power3.out',
   });
   const versRotY = gsap.quickTo(carte, 'rotateY', {
-    duration: 0.35,
+    duration: 0.4,
     ease: 'power3.out',
   });
   const versY = gsap.quickTo(carte, 'y', {
-    duration: 0.35,
+    duration: 0.36,
     ease: 'power3.out',
   });
 
   const gererEntree = () => {
-    versY(-7);
+    versY(-4);
     if (barreAccent) {
       gsap.to(barreAccent, {
         scaleX: 1,
@@ -171,14 +165,14 @@ export function attacherEffetCarte3DGsap(carte: HTMLElement | null): () => void 
     }
     if (image) {
       gsap.to(image, {
-        scale: 1.07,
-        duration: 0.6,
+        scale: 1.045,
+        duration: 0.65,
         ease: 'power3.out',
         overwrite: 'auto',
       });
     }
     if (reflet) {
-      gsap.to(reflet, { opacity: 1, duration: 0.25, overwrite: 'auto' });
+      gsap.to(reflet, { opacity: 0.75, duration: 0.3, overwrite: 'auto' });
     }
   };
 
@@ -187,17 +181,17 @@ export function attacherEffetCarte3DGsap(carte: HTMLElement | null): () => void 
     const relX = (ev.clientX - rect.left) / rect.width;
     const relY = (ev.clientY - rect.top) / rect.height;
 
-    const rotY = (relX - 0.5) * 9;
-    const rotX = (0.5 - relY) * 8;
+    const rotY = (relX - 0.5) * 2.6;
+    const rotX = (0.5 - relY) * 2.2;
 
     versRotX(rotX);
     versRotY(rotY);
 
     if (reflet) {
       gsap.to(reflet, {
-        xPercent: (relX - 0.5) * 45,
-        yPercent: (relY - 0.5) * 45,
-        duration: 0.25,
+        xPercent: (relX - 0.5) * 32,
+        yPercent: (relY - 0.5) * 32,
+        duration: 0.3,
         ease: 'power2.out',
         overwrite: 'auto',
       });
@@ -211,7 +205,7 @@ export function attacherEffetCarte3DGsap(carte: HTMLElement | null): () => void 
     if (barreAccent) {
       gsap.to(barreAccent, {
         scaleX: 0,
-        duration: 0.32,
+        duration: 0.34,
         ease: 'power2.inOut',
         overwrite: 'auto',
       });
@@ -225,7 +219,7 @@ export function attacherEffetCarte3DGsap(carte: HTMLElement | null): () => void 
       });
     }
     if (reflet) {
-      gsap.to(reflet, { opacity: 0, duration: 0.3, overwrite: 'auto' });
+      gsap.to(reflet, { opacity: 0, duration: 0.32, overwrite: 'auto' });
     }
   };
 
@@ -258,8 +252,8 @@ export function animerCompteurAnimeJs(
   const etat = { valeur: 0 };
   return animate(etat, {
     valeur: valeurCible,
-    duration: 1150,
-    ease: 'outExpo',
+    duration: 1250,
+    ease: 'outQuart',
     onUpdate: () => {
       element.textContent = `${prefixe}${Math.round(etat.valeur)}${suffixe}`;
     },
@@ -267,7 +261,7 @@ export function animerCompteurAnimeJs(
 }
 
 /**
- * Anime une vague échelonnée spectaculaire anime.js sur une grille filtrée.
+ * Anime une vague échelonnée sobre via anime.js sur une grille filtrée.
  */
 export function animerVagueCartesAnimeJs(
   conteneur: HTMLElement | null,
@@ -279,11 +273,11 @@ export function animerVagueCartesAnimeJs(
 
   return animate(cartes, {
     opacity: [0, 1],
-    translateY: [34, 0],
-    scale: [0.93, 1],
-    duration: 540,
-    delay: stagger(65, { from: 'first' }),
-    ease: 'outExpo',
+    translateY: [18, 0],
+    scale: [0.98, 1],
+    duration: 500,
+    delay: stagger(55, { from: 'first' }),
+    ease: 'outCubic',
   });
 }
 
@@ -292,11 +286,12 @@ export function animerVagueCartesAnimeJs(
  */
 export function animerBarreProgressionAnimeJs(
   barre: HTMLElement | null,
-  dureeMs: number
+  dureeMs: number,
+  depart = 0
 ) {
   if (!barre || prefereMouvementReduit()) return;
   return animate(barre, {
-    scaleX: [0, 1],
+    scaleX: [depart, 1],
     duration: dureeMs,
     ease: 'linear',
   });
@@ -319,7 +314,7 @@ export function animerMontantEstimeAnimeJs(
   const obj = { montant: de };
   return animate(obj, {
     montant: vers,
-    duration: 480,
+    duration: 460,
     ease: 'outCubic',
     onUpdate: () => {
       element.textContent = formateur(obj.montant);

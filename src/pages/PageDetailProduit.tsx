@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { animerEntreeSectionGsap } from '../animations/moteurAnimations';
-import { formaterMontant, PRODUITS_CATALOGUE } from '../donnees/donneesKodan';
+import { formaterMontant } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import {
   naviguerVers,
@@ -23,13 +23,13 @@ interface ProprietesPageDetailProduit {
 export function PageDetailProduit({ produit }: ProprietesPageDetailProduit) {
   const dispatch = utiliserDispatchKodan();
   const devise = utiliserSelecteurKodan((e) => e.panier.devise);
+  const produitsStore = utiliserSelecteurKodan((e) => e.backoffice.produits);
   const [quantite, definirQuantite] = useState(1);
   const [messageAjoute, definirMessageAjoute] = useState(false);
   const detailsRef = useRef<HTMLElement>(null);
 
-  const produitsAssocies = PRODUITS_CATALOGUE.filter(
-    (p) => p.id !== produit.id
-  )
+  const produitsAssocies = produitsStore
+    .filter((p) => p.id !== produit.id)
     .sort((a, b) => Number(b.pole === produit.pole) - Number(a.pole === produit.pole))
     .slice(0, 3);
 

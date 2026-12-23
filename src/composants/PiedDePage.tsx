@@ -1,6 +1,6 @@
-import { MessageCircle } from 'lucide-react';
-import { INFOS_CONTACT_KODAN, LOGO_KODAN } from '../donnees/donneesKodan';
-import { utiliserDispatchKodan } from '../magasin/crochets';
+import { Lock, MessageCircle } from 'lucide-react';
+import { MarqueKodanSombre } from './MarqueKodanSombre';
+import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import {
   naviguerVers,
   ouvrirPoleDansExpertises,
@@ -11,8 +11,15 @@ import {
   construireMessageDirect,
 } from '../services/whatsapp';
 
-export function PiedDePage() {
+interface ProprietesPiedDePage {
+  surOuvrirBackoffice?: () => void;
+}
+
+export function PiedDePage({ surOuvrirBackoffice }: ProprietesPiedDePage) {
   const dispatch = utiliserDispatchKodan();
+  const parametresSite = utiliserSelecteurKodan(
+    (e) => e.backoffice.parametresSite
+  );
 
   const allerPage = (page: PageActive) => {
     dispatch(naviguerVers(page));
@@ -28,14 +35,7 @@ export function PiedDePage() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Identité KODAN */}
           <div className="space-y-4">
-            <div className="inline-block rounded-sm border border-[#c5a46d]/30 bg-[#fbfbf9] px-4 py-2.5">
-              <img
-                src={LOGO_KODAN}
-                alt="KODAN Groupe d'Intervention"
-                referrerPolicy="no-referrer"
-                className="h-11 w-auto object-contain"
-              />
-            </div>
+            <MarqueKodanSombre sousTitre="Groupe d'Intervention" />
             <p className="text-sm leading-relaxed text-[#C7CBC6] tracking-[0.01em]">
               KODAN — Groupe d’Intervention. Les professionnels de la sécurité et de
               l’intervention, de l’ingénierie immobilière et de la distribution
@@ -139,13 +139,15 @@ export function PiedDePage() {
               Direction & Permanence
             </h3>
             <div className="space-y-2 text-sm text-[#C7CBC6]">
-              <p>{INFOS_CONTACT_KODAN.localisation}</p>
+              <p>{parametresSite.adresse}</p>
               <p className="chiffres-tabulaires text-[#f7f5ef]">
-                {INFOS_CONTACT_KODAN.telephoneAffiche}
+                {parametresSite.telephoneAffiche}
               </p>
-              <p className="text-[#c5a46d]">{INFOS_CONTACT_KODAN.email}</p>
+              <p className="text-[#c5a46d]">
+                {parametresSite.email}
+              </p>
               <p className="text-xs text-[#9CA39E]">
-                {INFOS_CONTACT_KODAN.horaires}
+                {parametresSite.horaires}
               </p>
               <div className="pt-2">
                 <a
@@ -164,7 +166,22 @@ export function PiedDePage() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#9CA39E] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} KODAN — Groupe d’Intervention. Tous droits réservés.</p>
-          <p className="text-[#c5a46d]/90">Sécurité · Immobilier · Distribution</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="text-[#c5a46d]/90">Sécurité · Immobilier · Distribution</p>
+            {surOuvrirBackoffice && (
+              <a
+                href="/backoffice-kodan"
+                onClick={(e) => {
+                  e.preventDefault();
+                  surOuvrirBackoffice();
+                }}
+                className="inline-flex items-center gap-1.5 text-[#9CA39E] transition-colors hover:text-[#c5a46d]"
+              >
+                <Lock className="h-3 w-3" aria-hidden="true" />
+                <span>Accès Backoffice</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </footer>

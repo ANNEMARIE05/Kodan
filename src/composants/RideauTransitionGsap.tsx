@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { prefereMouvementReduit } from '../animations/moteurAnimations';
-import { LOGO_KODAN } from '../donnees/donneesKodan';
+import { MarqueKodanSombre } from './MarqueKodanSombre';
 
 type ModeRideau = 'barres' | 'carreaux';
 
@@ -11,15 +11,9 @@ interface ProprietesRideauTransition {
   auMilieuTransition: () => void;
 }
 
-const NOMBRE_BARRES = 6;
-const LIGNES_CARREAUX = 4;
-const COLONNES_CARREAUX = 6;
-const TOTAL_CARREAUX = LIGNES_CARREAUX * COLONNES_CARREAUX;
-
 /**
- * Rideau de transition spectaculaire GSAP entre les pages :
- * - Mode 'barres' : 6 barres architecturales verticales balayant l'écran en cascade
- * - Mode 'carreaux' : mosaïque 6×4 de carreaux surgissant en onde depuis le centre
+ * Rideau de transition architectural fluide GSAP entre les pages :
+ * voile émeraude profond à double liseré or champagne et marque KODAN centrée.
  */
 export function RideauTransitionGsap({
   cleRoute,
@@ -53,81 +47,116 @@ export function RideauTransitionGsap({
     if (!actif || !conteneurRef.current) return;
 
     const racine = conteneurRef.current;
+    const voilePrincipal = racine.querySelector<HTMLElement>(
+      '[data-rideau-principal]'
+    );
+    const voileAccent = racine.querySelector<HTMLElement>('[data-rideau-accent]');
     const embleme = racine.querySelector<HTMLElement>('[data-rideau-embleme]');
+    const estHorizontal = modeAffiche === 'carreaux';
+
     const tl = gsap.timeline({
       onComplete: () => {
         definirActif(false);
       },
     });
 
-    if (modeAffiche === 'barres') {
-      const barres = racine.querySelectorAll<HTMLElement>('[data-rideau-barre]');
-      tl.set(barres, { scaleY: 0, transformOrigin: 'bottom center' })
-        .to(barres, {
-          scaleY: 1,
+    if (estHorizontal) {
+      tl.set(voileAccent, { xPercent: -100 })
+        .set(voilePrincipal, { xPercent: -100 })
+        .to(voileAccent, {
+          xPercent: 0,
           duration: 0.34,
-          stagger: { amount: 0.16, from: 'start' },
-          ease: 'power4.inOut',
+          ease: 'power3.inOut',
         })
+        .to(
+          voilePrincipal,
+          {
+            xPercent: 0,
+            duration: 0.36,
+            ease: 'power3.inOut',
+          },
+          '-=0.28'
+        )
         .fromTo(
           embleme,
-          { opacity: 0, scale: 0.9 },
-          { opacity: 1, scale: 1, duration: 0.18, ease: 'power2.out' },
+          { opacity: 0, y: 10, scale: 0.96 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'power2.out' },
           '-=0.14'
         )
         .add(() => {
           callbackRef.current();
         })
-        .to(embleme, { opacity: 0, scale: 1.06, duration: 0.14, ease: 'power2.in' }, '+=0.05')
-        .set(barres, { transformOrigin: 'top center' })
         .to(
-          barres,
+          embleme,
+          { opacity: 0, y: -8, duration: 0.16, ease: 'power2.in' },
+          '+=0.06'
+        )
+        .to(
+          voilePrincipal,
           {
-            scaleY: 0,
-            duration: 0.38,
-            stagger: { amount: 0.18, from: 'end' },
+            xPercent: 100,
+            duration: 0.42,
             ease: 'power4.inOut',
           },
-          '-=0.05'
+          '-=0.06'
+        )
+        .to(
+          voileAccent,
+          {
+            xPercent: 100,
+            duration: 0.44,
+            ease: 'power4.inOut',
+          },
+          '-=0.36'
         );
     } else {
-      const carreaux = racine.querySelectorAll<HTMLElement>('[data-rideau-carreau]');
-      tl.set(carreaux, { scale: 0, opacity: 1, rotate: -6 })
-        .to(carreaux, {
-          scale: 1.03,
-          rotate: 0,
-          duration: 0.32,
-          stagger: {
-            amount: 0.22,
-            grid: [LIGNES_CARREAUX, COLONNES_CARREAUX],
-            from: 'center',
-          },
-          ease: 'power3.out',
+      tl.set(voileAccent, { yPercent: 100 })
+        .set(voilePrincipal, { yPercent: 100 })
+        .to(voileAccent, {
+          yPercent: 0,
+          duration: 0.34,
+          ease: 'power3.inOut',
         })
+        .to(
+          voilePrincipal,
+          {
+            yPercent: 0,
+            duration: 0.36,
+            ease: 'power3.inOut',
+          },
+          '-=0.28'
+        )
         .fromTo(
           embleme,
-          { opacity: 0, scale: 0.9 },
-          { opacity: 1, scale: 1, duration: 0.16, ease: 'power2.out' },
+          { opacity: 0, y: 10, scale: 0.96 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'power2.out' },
           '-=0.14'
         )
         .add(() => {
           callbackRef.current();
         })
-        .to(embleme, { opacity: 0, scale: 1.06, duration: 0.14, ease: 'power2.in' }, '+=0.05')
         .to(
-          carreaux,
+          embleme,
+          { opacity: 0, y: -8, duration: 0.16, ease: 'power2.in' },
+          '+=0.06'
+        )
+        .to(
+          voilePrincipal,
           {
-            scale: 0,
-            rotate: 6,
-            duration: 0.36,
-            stagger: {
-              amount: 0.24,
-              grid: [LIGNES_CARREAUX, COLONNES_CARREAUX],
-              from: 'edges',
-            },
-            ease: 'power3.in',
+            yPercent: -100,
+            duration: 0.42,
+            ease: 'power4.inOut',
           },
-          '-=0.04'
+          '-=0.06'
+        )
+        .to(
+          voileAccent,
+          {
+            yPercent: -100,
+            duration: 0.44,
+            ease: 'power4.inOut',
+          },
+          '-=0.36'
         );
     }
 
@@ -144,47 +173,24 @@ export function RideauTransitionGsap({
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[70] overflow-hidden"
     >
-      {modeAffiche === 'barres' ? (
-        <div className="grid h-full w-full grid-cols-6">
-          {Array.from({ length: NOMBRE_BARRES }).map((_, idx) => (
-            <div
-              key={idx}
-              data-rideau-barre
-              className={`relative h-full w-full border-r border-[#c5a46d]/15 ${
-                idx % 2 === 0 ? 'bg-[#102820]' : 'bg-[#183b32]'
-              }`}
-            >
-              <span className="absolute inset-x-0 top-0 h-1 bg-[#c5a46d]" />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="grid h-full w-full grid-cols-6 grid-rows-4">
-          {Array.from({ length: TOTAL_CARREAUX }).map((_, idx) => (
-            <div
-              key={idx}
-              data-rideau-carreau
-              className={`border border-[#c5a46d]/15 ${
-                idx % 2 === 0 ? 'bg-[#183b32]' : 'bg-[#102820]'
-              }`}
-            />
-          ))}
-        </div>
-      )}
+      {/* Couche d'accentuation or champagne qui précède le rideau */}
+      <div
+        data-rideau-accent
+        className="absolute inset-0 bg-[#c5a46d]"
+      />
 
-      {/* Emblème centré fugace pendant la bascule de page */}
+      {/* Rideau principal vert émeraude profond */}
+      <div
+        data-rideau-principal
+        className="trame-ingenierie-sombre absolute inset-0 bg-[#102820]"
+      />
+
+      {/* Identité centrée intégrée sans bloc blanc */}
       <div
         data-rideau-embleme
         className="absolute inset-0 flex items-center justify-center opacity-0"
       >
-        <div className="rounded-sm border border-[#c5a46d]/40 bg-[#fbfbf9] px-6 py-4 shadow-2xl">
-          <img
-            src={LOGO_KODAN}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="h-12 w-auto object-contain"
-          />
-        </div>
+        <MarqueKodanSombre sousTitre="Groupe d'Intervention" />
       </div>
     </div>
   );

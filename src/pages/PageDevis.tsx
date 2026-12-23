@@ -1,12 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Check, MessageCircle, Printer, RotateCcw } from 'lucide-react';
 import { animerMontantEstimeAnimeJs } from '../animations/moteurAnimations';
-import {
-  formaterMontant,
-  LOGO_KODAN,
-  POLES_ACTIVITE,
-  SERVICES_KODAN,
-} from '../donnees/donneesKodan';
+import { formaterMontant, LOGO_KODAN } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import {
   basculerPoleDevis,
@@ -33,6 +28,11 @@ export function PageDevis() {
   const dispatch = utiliserDispatchKodan();
   const { brouillon, historiqueDevis } = utiliserSelecteurKodan((e) => e.devis);
   const devise = utiliserSelecteurKodan((e) => e.panier.devise);
+  // Données synchronisées exclusivement depuis l'API
+  const servicesActifs = utiliserSelecteurKodan((e) => e.backoffice.services);
+  const polesActivite = utiliserSelecteurKodan(
+    (e) => e.backoffice.contenuEditorial?.polesActivite ?? []
+  );
   const utilisateur = utiliserSelecteurKodan(
     (e) => e.authentification.utilisateur
   );
@@ -61,13 +61,13 @@ export function PageDevis() {
 
   const servicesDisponibles = useMemo(
     () =>
-      SERVICES_KODAN.filter((s) => brouillon.polesSelectionnes.includes(s.pole)),
-    [brouillon.polesSelectionnes]
+      servicesActifs.filter((s) => brouillon.polesSelectionnes.includes(s.pole)),
+    [brouillon.polesSelectionnes, servicesActifs]
   );
 
   const estimation = useMemo(
-    () => serviceKodan.calculerEstimationDevis(brouillon),
-    [brouillon]
+    () => serviceKodan.calculerEstimationDevis(brouillon, servicesActifs),
+    [brouillon, servicesActifs]
   );
 
   useEffect(() => {
@@ -178,7 +178,7 @@ export function PageDevis() {
               </div>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                {POLES_ACTIVITE.map((pole) => {
+                {polesActivite.map((pole) => {
                   const selectionne = brouillon.polesSelectionnes.includes(pole.id);
                   return (
                     <button
@@ -525,10 +525,10 @@ export function PageDevis() {
                 <button
                   type="button"
                   onClick={() => {
-                    const polesNoms = POLES_ACTIVITE.filter((p) =>
+                    const polesNoms = polesActivite.filter((p) =>
                       brouillon.polesSelectionnes.includes(p.id)
                     ).map((p) => p.nom);
-                    const servicesNoms = SERVICES_KODAN.filter((s) =>
+                    const servicesNoms = servicesActifs.filter((s) =>
                       brouillon.servicesIds.includes(s.id)
                     ).map((s) => s.titre);
                     const zoneLibelle =

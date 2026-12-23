@@ -11,6 +11,7 @@ import {
 } from 'redux-persist';
 import type { Storage } from 'redux-persist';
 import reducteurAuthentification from './trancheAuthentification';
+import reducteurBackoffice from './trancheBackoffice';
 import reducteurDevis from './trancheDevis';
 import reducteurNavigation from './trancheNavigation';
 import reducteurPanier from './tranchePanier';
@@ -48,12 +49,15 @@ const reducteurRacine = combineReducers({
   devis: reducteurDevis,
   navigation: reducteurNavigation,
   authentification: reducteurAuthentification,
+  backoffice: reducteurBackoffice,
 });
 
 const configurationPersistance = {
-  key: 'kodan_groupe_etat_v1',
-  version: 1,
+  key: 'kodan_groupe_etat_v2',
+  version: 2,
   storage: stockageLocalKodan,
+  // Les données métier (produits, services, lots, dossiers) proviennent exclusivement de l'API.
+  // Seuls le panier en cours, le brouillon de devis et la session client sont conservés localement.
   whitelist: ['panier', 'devis', 'authentification'],
 };
 

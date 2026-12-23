@@ -8,9 +8,12 @@ import {
   MessageCircle,
   Phone,
 } from 'lucide-react';
-import { INFOS_CONTACT_KODAN, LOGO_KODAN } from '../donnees/donneesKodan';
+import { LOGO_KODAN } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
+import { ajouterMessageContact } from '../magasin/trancheBackoffice';
 import { naviguerVers } from '../magasin/trancheNavigation';
+import { extraireMessageErreurApi } from '../services/clientApi';
+import { serviceKodan } from '../services/serviceKodan';
 import {
   construireLienWhatsApp,
   construireMessageContact,
@@ -34,6 +37,12 @@ export function PageContact() {
   const utilisateur = utiliserSelecteurKodan(
     (e) => e.authentification.utilisateur
   );
+  const parametresSite = utiliserSelecteurKodan(
+    (e) => e.backoffice.parametresSite
+  );
+  const infosContact = utiliserSelecteurKodan(
+    (e) => e.backoffice.contenuEditorial?.infosContact
+  );
 
   const [nom, definirNom] = useState('');
   const [telephone, definirTelephone] = useState('');
@@ -51,7 +60,7 @@ export function PageContact() {
     }
   }, [utilisateur]);
 
-  const gererEnvoiWhatsApp = (ev: FormEvent) => {
+  const gererEnvoiWhatsApp = async (ev: FormEvent) => {
     ev.preventDefault();
     definirErreur('');
 
@@ -63,6 +72,25 @@ export function PageContact() {
     }
     if (!besoin) {
       definirErreur('Veuillez sélectionner votre besoin.');
+      return;
+    }
+
+    try {
+      const msgEnregistre = await serviceKodan.envoyerMessageContact({
+        nom: nom.trim(),
+        telephone: telephone.trim(),
+        email: email.trim(),
+        besoin,
+        message: message.trim(),
+      });
+      dispatch(ajouterMessageContact(msgEnregistre));
+    } catch (err) {
+      definirErreur(
+        extraireMessageErreurApi(
+          err,
+          'Impossible d’enregistrer votre message sur le serveur. Veuillez réessayer.'
+        )
+      );
       return;
     }
 
@@ -86,13 +114,13 @@ export function PageContact() {
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e1c28c]">
-              Contactez-nous · {INFOS_CONTACT_KODAN.pays}
+              Contactez-nous{infosContact?.pays ? ` · ${infosContact.pays}` : ''}
             </p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
               Parlons de votre prochain projet.
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-[#d0d9d3] sm:text-base">
-              {INFOS_CONTACT_KODAN.accrocheContact}
+              {infosContact?.accrocheContact ?? ''}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -120,7 +148,7 @@ export function PageContact() {
       {/* Bandeau de confiance (issu du thème de référence) */}
       <section className="border-b border-[#c5a46d]/25 bg-[#183b32] text-[#f7f5ef]">
         <div className="mx-auto grid max-w-[1320px] grid-cols-1 divide-y divide-white/15 px-4 py-4 text-center sm:px-6 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-8">
-          {INFOS_CONTACT_KODAN.piliersConfiance.map((pilier) => (
+          {(infosContact?.piliersConfiance ?? []).map((pilier) => (
             <div key={pilier.titre} className="px-4 py-4">
               <p className="text-lg font-semibold text-white">{pilier.titre}</p>
               <p className="mt-1 text-xs uppercase tracking-[0.12em] text-[#d0d9d3]">
@@ -161,7 +189,7 @@ export function PageContact() {
 
             {/* Engagements */}
             <ul className="space-y-3 border-t border-white/15 pt-6 text-sm text-[#e6e9e5]">
-              {INFOS_CONTACT_KODAN.engagements.map((item) => (
+              {(infosContact?.engagements ?? []).map((item) => (
                 <li key={item} className="flex items-center gap-3">
                   <Check
                     className="h-4 w-4 shrink-0 text-[#c5a46d]"
@@ -184,7 +212,7 @@ export function PageContact() {
                     Localisation
                   </p>
                   <p className="mt-0.5 font-medium text-white">
-                    {INFOS_CONTACT_KODAN.localisation}
+                    {infosContact?.localisation || parametresSite.adresse}
                   </p>
                 </div>
               </div>
@@ -204,7 +232,7 @@ export function PageContact() {
                     rel="noopener noreferrer"
                     className="chiffres-tabulaires mt-0.5 inline-block font-semibold text-[#e1c28c] hover:underline"
                   >
-                    {INFOS_CONTACT_KODAN.telephoneAffiche}
+                    {parametresSite.telephoneAffiche}
                   </a>
                 </div>
               </div>
@@ -219,10 +247,10 @@ export function PageContact() {
                     Adresse e-mail
                   </p>
                   <a
-                    href={`mailto:${INFOS_CONTACT_KODAN.email}`}
+                    href={`mailto:${parametresSite.email}`}
                     className="mt-0.5 inline-block font-medium text-white hover:text-[#e1c28c]"
                   >
-                    {INFOS_CONTACT_KODAN.email}
+                    {parametresSite.email}
                   </a>
                 </div>
               </div>
@@ -237,7 +265,7 @@ export function PageContact() {
                     Disponibilité
                   </p>
                   <p className="mt-0.5 text-xs text-[#d0d9d3]">
-                    {INFOS_CONTACT_KODAN.horaires}
+                    {parametresSite.horaires}
                   </p>
                 </div>
               </div>
@@ -315,7 +343,7 @@ export function PageContact() {
                     required
                     value={telephone}
                     onChange={(e) => definirTelephone(e.target.value)}
-                    placeholder="+225 01 40 39 30 15"
+                    placeholder="+225 07 00 00 00 00"
                     className="mt-1.5 min-h-[46px] w-full rounded-sm border border-[#e1e4df] bg-[#fbfbf9] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#c5a46d] focus:outline-none"
                   />
                 </div>

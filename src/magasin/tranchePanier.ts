@@ -69,6 +69,31 @@ const tranchePanier = createSlice({
       etat.derniereCommandeId = action.payload.id;
       etat.lignes = [];
     },
+    definirHistoriqueCommandes(etat, action: PayloadAction<CommandeClient[]>) {
+      etat.historiqueCommandes = action.payload;
+    },
+    mettreAJourStatutCommandeClient(
+      etat,
+      action: PayloadAction<{ id: string; statut: CommandeClient['statut'] }>
+    ) {
+      const cmd = etat.historiqueCommandes.find((c) => c.id === action.payload.id);
+      if (cmd) {
+        cmd.statut = action.payload.statut;
+      }
+    },
+    modifierCommandeClient(etat, action: PayloadAction<CommandeClient>) {
+      const idx = etat.historiqueCommandes.findIndex(
+        (c) => c.id === action.payload.id
+      );
+      if (idx !== -1) {
+        etat.historiqueCommandes[idx] = action.payload;
+      }
+    },
+    supprimerCommandeClient(etat, action: PayloadAction<string>) {
+      etat.historiqueCommandes = etat.historiqueCommandes.filter(
+        (c) => c.id !== action.payload
+      );
+    },
   },
 });
 
@@ -80,6 +105,10 @@ export const {
   changerDevise,
   basculerTiroirPanier,
   enregistrerCommande,
+  definirHistoriqueCommandes,
+  mettreAJourStatutCommandeClient,
+  modifierCommandeClient,
+  supprimerCommandeClient,
 } = tranchePanier.actions;
 
 export default tranchePanier.reducer;

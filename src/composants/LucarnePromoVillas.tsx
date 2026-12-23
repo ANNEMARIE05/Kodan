@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
-import { IMAGES_PROMO_VILLAS, PROGRAMME_12_VILLAS } from '../donnees/donneesKodan';
-import { utiliserDispatchKodan } from '../magasin/crochets';
+import { IMAGES_PROMO_VILLAS } from '../donnees/donneesKodan';
+import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import { naviguerVers } from '../magasin/trancheNavigation';
 import { ImageResiliente } from './ImageResiliente';
 import { PlansVillaDuplexSvg } from './PlansVillaDuplexSvg';
@@ -18,7 +18,12 @@ export function LucarnePromoVillas({
   variante = 'accueil',
 }: ProprietesLucarnePromoVillas) {
   const dispatch = utiliserDispatchKodan();
+  const programme = utiliserSelecteurKodan(
+    (e) => e.backoffice.contenuEditorial?.programme12Villas ?? null
+  );
   const [ongletVisuel, definirOngletVisuel] = useState<'facade' | 'plans'>('facade');
+
+  if (!programme) return null;
 
   const ouvrirProgramme = () => {
     dispatch(naviguerVers('promo-villas'));
@@ -41,7 +46,7 @@ export function LucarnePromoVillas({
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#c5a46d]">
                 <span className="font-semibold">Lucarne Immobilier</span>
                 <span aria-hidden="true">·</span>
-                <span className="chiffres-tabulaires">{PROGRAMME_12_VILLAS.code}</span>
+                <span className="chiffres-tabulaires">{programme.code}</span>
               </div>
 
               <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#f7f5ef] sm:text-3xl lg:text-4xl">
@@ -51,13 +56,13 @@ export function LucarnePromoVillas({
               <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#c5a46d]">
                 <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  {PROGRAMME_12_VILLAS.localisation} · À{' '}
-                  {PROGRAMME_12_VILLAS.chiffres.tempsAcces} du centre-ville
+                  {programme.localisation} · À{' '}
+                  {programme.chiffres.tempsAcces} du centre-ville
                 </span>
               </p>
 
               <p className="mt-4 text-sm leading-relaxed text-[#D4D8D2] tracking-[0.01em]">
-                {PROGRAMME_12_VILLAS.accroche}
+                {programme.accroche}
               </p>
 
               {/* Bandeau chiffres issus du dossier */}
@@ -65,7 +70,7 @@ export function LucarnePromoVillas({
                 <div className="rounded-sm border border-[#c5a46d]/20 bg-[#183b32] p-3">
                   <dt className="text-[11px] text-[#d0d9d3]">Collection</dt>
                   <dd className="chiffres-tabulaires mt-1 text-xl font-semibold text-[#c5a46d]">
-                    {PROGRAMME_12_VILLAS.chiffres.unites}
+                    {programme.chiffres.unites}
                   </dd>
                   <dd className="text-[11px] text-[#E7E5DE]">Villas Duplex</dd>
                 </div>
@@ -73,7 +78,7 @@ export function LucarnePromoVillas({
                 <div className="rounded-sm border border-white/10 bg-white/5 p-3">
                   <dt className="text-[11px] text-[#d0d9d3]">Foncier total</dt>
                   <dd className="chiffres-tabulaires mt-1 text-base font-semibold text-[#f7f5ef]">
-                    {PROGRAMME_12_VILLAS.chiffres.superficieTotale}
+                    {programme.chiffres.superficieTotale}
                   </dd>
                   <dd className="text-[11px] text-[#C7CBC6]">Domaine privé</dd>
                 </div>
@@ -81,7 +86,7 @@ export function LucarnePromoVillas({
                 <div className="rounded-sm border border-white/10 bg-white/5 p-3">
                   <dt className="text-[11px] text-[#d0d9d3]">Parcelles</dt>
                   <dd className="chiffres-tabulaires mt-1 text-base font-semibold text-[#f7f5ef]">
-                    {PROGRAMME_12_VILLAS.chiffres.parcelles}
+                    {programme.chiffres.parcelles}
                   </dd>
                   <dd className="text-[11px] text-[#C7CBC6]">Lots variés</dd>
                 </div>
@@ -89,7 +94,7 @@ export function LucarnePromoVillas({
                 <div className="rounded-sm border border-white/10 bg-white/5 p-3">
                   <dt className="text-[11px] text-[#d0d9d3]">Surface utile</dt>
                   <dd className="chiffres-tabulaires mt-1 text-base font-semibold text-[#f7f5ef]">
-                    {PROGRAMME_12_VILLAS.chiffres.surfaceUtile}
+                    {programme.chiffres.surfaceUtile}
                   </dd>
                   <dd className="text-[11px] text-[#C7CBC6]">Moyenne / villa</dd>
                 </div>

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { ETUDES_DE_CAS } from '../donnees/donneesKodan';
 import { prefereMouvementReduit } from '../animations/moteurAnimations';
+import { utiliserSelecteurKodan } from '../magasin/crochets';
 import { ImageResiliente } from './ImageResiliente';
 
 const ETIQUETTES_POLE = {
@@ -12,39 +12,45 @@ const ETIQUETTES_POLE = {
 } as const;
 
 export function CarrouselRealisations() {
+  const etudes = utiliserSelecteurKodan(
+    (e) => e.backoffice.contenuEditorial?.etudesDeCas ?? []
+  );
   const [indexCourant, definirIndexCourant] = useState(0);
   const carteRef = useRef<HTMLDivElement>(null);
-  const etude = ETUDES_DE_CAS[indexCourant];
+  const etude = etudes[indexCourant];
 
   useEffect(() => {
     if (prefereMouvementReduit() || !carteRef.current) return;
-    const carreaux = carteRef.current.querySelectorAll('[data-cas-carreau]');
+    const voile = carteRef.current.querySelector<HTMLElement>('[data-cas-voile]');
+    const textes = carteRef.current.querySelectorAll<HTMLElement>('[data-cas-texte]');
     const tl = gsap.timeline();
 
-    tl.fromTo(
-      carteRef.current,
-      { opacity: 0.72, y: 16, scale: 0.985 },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.45,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      }
-    );
-
-    if (carreaux.length > 0) {
+    if (voile) {
       tl.fromTo(
-        carreaux,
-        { scale: 1 },
+        voile,
+        { scaleX: 1, transformOrigin: 'right center' },
         {
-          scale: 0,
-          duration: 0.48,
-          stagger: { amount: 0.22, grid: [3, 4], from: 'start' },
+          scaleX: 0,
+          duration: 0.62,
           ease: 'power3.inOut',
         },
         0
+      );
+    }
+
+    if (textes.length > 0) {
+      tl.fromTo(
+        textes,
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.48,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        },
+        0.1
       );
     }
 
@@ -54,9 +60,11 @@ export function CarrouselRealisations() {
   }, [indexCourant]);
 
   const precedent = () =>
-    definirIndexCourant((i) => (i - 1 + ETUDES_DE_CAS.length) % ETUDES_DE_CAS.length);
+    definirIndexCourant((i) => (i - 1 + etudes.length) % etudes.length);
   const suivant = () =>
-    definirIndexCourant((i) => (i + 1) % ETUDES_DE_CAS.length);
+    definirIndexCourant((i) => (i + 1) % etudes.length);
+
+  if (!etude) return null;
 
   return (
     <section className="trame-ingenierie-sombre border-t border-[#c5a46d]/20 bg-[#102820] py-14 text-[#f7f5ef] sm:py-20">
@@ -73,7 +81,7 @@ export function CarrouselRealisations() {
 
           <div className="flex items-center gap-2">
             <span className="chiffres-tabulaires mr-2 text-xs text-[#c5a46d]">
-              0{indexCourant + 1} / 0{ETUDES_DE_CAS.length}
+              0{indexCourant + 1} / 0{etudes.length}
             </span>
             <button
               type="button"
@@ -102,25 +110,21 @@ export function CarrouselRealisations() {
             <ImageResiliente
               src={etude.image}
               alt={etude.titre}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 grid grid-cols-4 grid-rows-3"
-            >
-              {Array.from({ length: 12 }).map((_, idx) => (
-                <div
-                  key={idx}
-                  data-cas-carreau
-                  className="scale-0 border border-[#c5a46d]/15 bg-[#102820]"
-                />
-              ))}
-            </div>
+              data-cas-voile
+              className="pointer-events-none absolute inset-0 scale-x-0 border-l-2 border-[#c5a46d] bg-[#102820]"
+            />
           </div>
 
           <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-10">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#D4D8D2]">
+              <div
+                data-cas-texte
+                className="flex flex-wrap items-center gap-2 text-xs text-[#D4D8D2]"
+              >
                 <span className="font-medium text-[#c5a46d]">
                   {ETIQUETTES_POLE[etude.pole]}
                 </span>
@@ -130,11 +134,17 @@ export function CarrouselRealisations() {
                 <span className="chiffres-tabulaires">{etude.periode}</span>
               </div>
 
-              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#f7f5ef]">
+              <h3
+                data-cas-texte
+                className="mt-3 text-2xl font-semibold tracking-tight text-[#f7f5ef]"
+              >
                 {etude.titre}
               </h3>
 
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#D4D8D2] tracking-[0.01em]">
+              <div
+                data-cas-texte
+                className="mt-6 space-y-4 text-sm leading-relaxed text-[#D4D8D2] tracking-[0.01em]"
+              >
                 <div>
                   <p className="font-semibold text-[#c5a46d]">Enjeu client</p>
                   <p className="mt-1">{etude.contexte}</p>
@@ -146,7 +156,10 @@ export function CarrouselRealisations() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-col justify-between gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-end">
+            <div
+              data-cas-texte
+              className="mt-8 flex flex-col justify-between gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-end"
+            >
               <div>
                 <p className="text-xs text-[#C7CBC6]">Résultat mesuré</p>
                 <p className="chiffres-tabulaires mt-1 text-xl font-semibold text-[#c5a46d]">

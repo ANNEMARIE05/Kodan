@@ -1,10 +1,15 @@
-import { INFOS_CONTACT_KODAN } from '../donnees/donneesKodan';
+let numeroWhatsAppActif = '';
+
+/** Met à jour le numéro WhatsApp officiel à partir des paramètres chargés depuis l'API. */
+export function definirNumeroWhatsAppActif(numero: string): void {
+  numeroWhatsAppActif = numero.replace(/\D/g, '');
+}
 
 /**
  * Construit un lien WhatsApp officiel (wa.me) avec message pré-rempli.
  */
 export function construireLienWhatsApp(message: string): string {
-  const numeroPropre = INFOS_CONTACT_KODAN.whatsappNumero.replace(/\D/g, '');
+  const numeroPropre = numeroWhatsAppActif.replace(/\D/g, '');
   return `https://wa.me/${numeroPropre}?text=${encodeURIComponent(message)}`;
 }
 

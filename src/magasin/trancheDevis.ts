@@ -70,8 +70,33 @@ const trancheDevis = createSlice({
       etat.historiqueDevis.unshift(action.payload);
       etat.dernierDevisId = action.payload.id;
     },
+    definirHistoriqueDevis(etat, action: PayloadAction<DemandeDevisEnregistree[]>) {
+      etat.historiqueDevis = action.payload;
+    },
     reinitialiserBrouillonDevis(etat) {
       etat.brouillon = { ...brouillonInitialDevis };
+    },
+    mettreAJourStatutDevisClient(
+      etat,
+      action: PayloadAction<{ id: string; statut: DemandeDevisEnregistree['statut'] }>
+    ) {
+      const devis = etat.historiqueDevis.find((d) => d.id === action.payload.id);
+      if (devis) {
+        devis.statut = action.payload.statut;
+      }
+    },
+    modifierDevisClient(etat, action: PayloadAction<DemandeDevisEnregistree>) {
+      const idx = etat.historiqueDevis.findIndex(
+        (d) => d.id === action.payload.id
+      );
+      if (idx !== -1) {
+        etat.historiqueDevis[idx] = action.payload;
+      }
+    },
+    supprimerDevisClient(etat, action: PayloadAction<string>) {
+      etat.historiqueDevis = etat.historiqueDevis.filter(
+        (d) => d.id !== action.payload
+      );
     },
   },
 });
@@ -82,7 +107,11 @@ export const {
   preremplirDepuisService,
   mettreAJourParametresDevis,
   enregistrerDevisSoumis,
+  definirHistoriqueDevis,
   reinitialiserBrouillonDevis,
+  mettreAJourStatutDevisClient,
+  modifierDevisClient,
+  supprimerDevisClient,
 } = trancheDevis.actions;
 
 export default trancheDevis.reducer;

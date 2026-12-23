@@ -90,11 +90,18 @@ export interface CoordonneesClient {
   notes: string;
 }
 
+export type StatutCommande =
+  | 'Confirmée'
+  | 'En préparation'
+  | 'Planifiée'
+  | 'Livrée'
+  | 'Annulée';
+
 export interface CommandeClient {
   id: string;
   reference: string;
   dateCreation: string;
-  statut: 'Confirmée' | 'En préparation' | 'Planifiée';
+  statut: StatutCommande;
   lignes: LignePanier[];
   sousTotalXof: number;
   tvaXof: number;
@@ -114,16 +121,88 @@ export interface ParametresDevis {
   descriptionProjet: string;
 }
 
+export type StatutDevis =
+  | 'Étude en cours'
+  | 'Pré-validé'
+  | 'Envoyé au client'
+  | 'Accepté'
+  | 'Refusé';
+
 export interface DemandeDevisEnregistree {
   id: string;
   reference: string;
   dateSoumission: string;
-  statut: 'Étude en cours' | 'Pré-validé';
+  statut: StatutDevis;
   parametres: ParametresDevis;
   estimationMinXof: number;
   estimationMaxXof: number;
   client: CoordonneesClient;
 }
+
+export interface LotVillaDuplex {
+  id: string;
+  nom: string;
+  parcelle: string;
+  surfaceUtile: string;
+  lotsDisponibles: number;
+  lotsTotaux: number;
+  atout: string;
+  prixIndicatifXof: number;
+}
+
+export type StatutReservationVilla =
+  | 'Nouvelle'
+  | 'Visite planifiée'
+  | 'Dossier envoyé'
+  | 'Option posée'
+  | 'Clôturée';
+
+export interface ReservationVilla {
+  id: string;
+  reference: string;
+  dateCreation: string;
+  lotId: string;
+  lotNom: string;
+  objectif: string;
+  nomComplet: string;
+  telephone: string;
+  email: string;
+  message: string;
+  statut: StatutReservationVilla;
+}
+
+export type StatutMessageContact = 'Nouveau' | 'En cours' | 'Traité';
+
+export interface MessageContact {
+  id: string;
+  reference: string;
+  dateCreation: string;
+  nom: string;
+  telephone: string;
+  email: string;
+  besoin: string;
+  message: string;
+  statut: StatutMessageContact;
+}
+
+export interface ParametresSiteKodan {
+  telephoneAffiche: string;
+  whatsappNumero: string;
+  email: string;
+  adresse: string;
+  horaires: string;
+}
+
+export type SectionBackoffice =
+  | 'tableau-de-bord'
+  | 'commandes'
+  | 'devis'
+  | 'villas'
+  | 'produits'
+  | 'services'
+  | 'messages'
+  | 'parametres'
+  | 'profil';
 
 export interface SlideHero {
   id: string;
@@ -159,4 +238,69 @@ export interface TemoignageClient {
   pole: IdentifiantPole;
   citation: string;
   impact: string;
+}
+
+export interface InfosContactEditorial {
+  pays: string;
+  localisation: string;
+  accrocheContact: string;
+  engagements: string[];
+  piliersConfiance: { titre: string; sousTitre: string }[];
+}
+
+export interface ChiffreCleKodan {
+  valeurCible: number;
+  prefixe?: string;
+  suffixe: string;
+  libelle: string;
+  detail: string;
+}
+
+export interface Programme12Villas {
+  code: string;
+  surtitre: string;
+  nom: string;
+  localisation: string;
+  district: string;
+  accroche: string;
+  chiffres: {
+    unites: string;
+    unitesDetail: string;
+    superficieTotale: string;
+    superficieTotaleDetail: string;
+    parcelles: string;
+    parcellesDetail: string;
+    surfaceUtile: string;
+    surfaceUtileDetail: string;
+    tempsAcces: string;
+    tempsAccesDetail: string;
+  };
+  piliers: { numero: string; titre: string; description: string }[];
+  materiaux: { numero: string; libelle: string }[];
+  distribution: string[];
+  strategiesPatrimoniales: {
+    numero: string;
+    titre: string;
+    horizon: string;
+    description: string;
+  }[];
+  cinqRaisons: { numero: string; titre: string; detail: string }[];
+  lotsTypes: {
+    id: string;
+    nom: string;
+    parcelle: string;
+    surfaceUtile: string;
+    disponibilite: string;
+    atout: string;
+  }[];
+}
+
+export interface ContenuEditorialKodan {
+  infosContact: InfosContactEditorial;
+  slidesHero: SlideHero[];
+  polesActivite: PoleActivite[];
+  etudesDeCas: EtudeDeCas[];
+  temoignages: TemoignageClient[];
+  chiffresCles: ChiffreCleKodan[];
+  programme12Villas: Programme12Villas;
 }

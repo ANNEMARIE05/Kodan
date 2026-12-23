@@ -4,34 +4,55 @@ import {
   animerBarreProgressionAnimeJs,
   animerTransitionSlideGsap,
 } from '../animations/moteurAnimations';
-import { SLIDES_HERO } from '../donnees/donneesKodan';
-import { utiliserDispatchKodan } from '../magasin/crochets';
+import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import {
   naviguerVers,
   ouvrirPoleDansExpertises,
 } from '../magasin/trancheNavigation';
 import { ImageResiliente } from './ImageResiliente';
 
-const DUREE_SLIDE_MS = 6500;
+const DUREE_SLIDE_MS = 12000;
+const DUREE_REPRISE_MIN_MS = 2500;
 
 export function HeroSliderKodan() {
   const dispatch = utiliserDispatchKodan();
+  const slidesHero = utiliserSelecteurKodan(
+    (e) => e.backoffice.contenuEditorial?.slidesHero ?? []
+  );
   const [indexActif, definirIndexActif] = useState(0);
   const [enLectureAuto, definirEnLectureAuto] = useState(true);
+  const [estSurvole, definirEstSurvole] = useState(false);
+  const [aFocus, definirAFocus] = useState(false);
   const conteneurSlideRef = useRef<HTMLDivElement>(null);
   const barreProgressionRef = useRef<HTMLDivElement>(null);
+  const progressionRef = useRef(0);
 
-  const slideActif = SLIDES_HERO[indexActif];
+  const slideActif = slidesHero[indexActif];
+  const lectureActive =
+    slidesHero.length > 0 && enLectureAuto && !estSurvole && !aFocus;
+
+  const changerSlide = (nouvelIndex: number) => {
+    progressionRef.current = 0;
+    definirIndexActif(nouvelIndex);
+  };
 
   const allerSlideSuivant = () => {
-    definirIndexActif((i) => (i + 1) % SLIDES_HERO.length);
+    if (slidesHero.length === 0) return;
+    progressionRef.current = 0;
+    definirIndexActif((i) => (i + 1) % slidesHero.length);
   };
 
   const allerSlidePrecedent = () => {
-    definirIndexActif((i) => (i - 1 + SLIDES_HERO.length) % SLIDES_HERO.length);
+    if (slidesHero.length === 0) return;
+    progressionRef.current = 0;
+    definirIndexActif((i) => (i - 1 + slidesHero.length) % slidesHero.length);
   };
 
   useEffect(() => {
+    progressionRef.current = 0;
+    if (barreProgressionRef.current) {
+      barreProgressionRef.current.style.transform = 'scaleX(0)';
+    }
     const nettoyer = animerTransitionSlideGsap(
       conteneurSlideRef.current,
       indexActif,
@@ -43,24 +64,57 @@ export function HeroSliderKodan() {
   }, [indexActif]);
 
   useEffect(() => {
-    if (!enLectureAuto) return;
-    const animBarre = animerBarreProgressionAnimeJs(
-      barreProgressionRef.current,
-      DUREE_SLIDE_MS
+    const barre = barreProgressionRef.current;
+
+    if (!lectureActive) {
+      if (barre) {
+        barre.style.transform = `scaleX(${progressionRef.current})`;
+      }
+      return;
+    }
+
+    const depart = progressionRef.current;
+    const tempsRestant = Math.max(
+      DUREE_REPRISE_MIN_MS,
+      Math.round((1 - depart) * DUREE_SLIDE_MS)
     );
-    const minuteur = window.setInterval(() => {
-      definirIndexActif((i) => (i + 1) % SLIDES_HERO.length);
-    }, DUREE_SLIDE_MS);
+    const debut = Date.now();
+
+    const animBarre = animerBarreProgressionAnimeJs(barre, tempsRestant, depart);
+    const minuteur = window.setTimeout(() => {
+      progressionRef.current = 0;
+      definirIndexActif((i) => (i + 1) % slidesHero.length);
+    }, tempsRestant);
 
     return () => {
-      window.clearInterval(minuteur);
+      window.clearTimeout(minuteur);
+      const ecoule = Date.now() - debut;
+      const avancement = Math.min(1, ecoule / tempsRestant);
+      progressionRef.current = Math.min(1, depart + avancement * (1 - depart));
       animBarre?.revert();
+      if (barre) {
+        barre.style.transform = `scaleX(${progressionRef.current})`;
+      }
     };
-  }, [indexActif, enLectureAuto]);
+  }, [indexActif, lectureActive, slidesHero.length]);
+
+  if (!slideActif) {
+    return (
+      <section className="min-h-[420px] bg-[#102820]" aria-busy="true" />
+    );
+  }
 
   return (
     <section
       aria-label="Présentation des pôles KODAN"
+      onMouseEnter={() => definirEstSurvole(true)}
+      onMouseLeave={() => definirEstSurvole(false)}
+      onFocusCapture={() => definirAFocus(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          definirAFocus(false);
+        }
+      }}
       className="relative overflow-hidden bg-[#102820] text-[#f7f5ef]"
     >
       <div
@@ -85,23 +139,12 @@ export function HeroSliderKodan() {
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#102820]/92 via-transparent to-[#102820]/25"
           />
-          {/* Volet de 5 barres architecturales qui s'efface en cascade à chaque slide */}
+          {/* Voile cinématique doux lors du changement de diapositive */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 grid grid-cols-5"
-          >
-            {[0, 1, 2, 3, 4].map((idx) => (
-              <div
-                key={idx}
-                data-hero-barre
-                className={`h-full w-full scale-y-0 border-r border-[#c5a46d]/15 ${
-                  idx % 2 === 0 ? 'bg-[#102820]' : 'bg-[#183b32]'
-                }`}
-              >
-                <span className="block h-1 w-full bg-[#c5a46d]" />
-              </div>
-            ))}
-          </div>
+            data-hero-voile
+            className="pointer-events-none absolute inset-0 z-10 bg-[#102820] opacity-0"
+          />
         </div>
 
         {/* Contenu principal */}
@@ -183,13 +226,13 @@ export function HeroSliderKodan() {
           {/* Contrôles du slider */}
           <div className="flex flex-col gap-3.5 border-t border-[#c5a46d]/20 pt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-5">
             <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
-              {SLIDES_HERO.map((slide, idx) => {
+              {slidesHero.map((slide, idx) => {
                 const actif = idx === indexActif;
                 return (
                   <button
                     key={slide.id}
                     type="button"
-                    onClick={() => definirIndexActif(idx)}
+                    onClick={() => changerSlide(idx)}
                     className={`min-h-[40px] cursor-pointer rounded-md px-2 py-2 text-center text-[11px] font-medium transition-colors sm:min-h-0 sm:px-3.5 sm:text-xs sm:whitespace-nowrap sm:shrink-0 ${
                       actif
                         ? 'bg-[#c5a46d] text-[#102820]'

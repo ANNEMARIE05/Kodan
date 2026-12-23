@@ -30,9 +30,10 @@ export function PageCatalogue() {
   const { lignes, devise, historiqueCommandes } = utiliserSelecteurKodan(
     (e) => e.panier
   );
+  const produitsStore = utiliserSelecteurKodan((e) => e.backoffice.produits);
 
-  const [produits, definirProduits] = useState<ProduitCatalogue[]>([]);
-  const [chargement, definirChargement] = useState(true);
+  const [produits, definirProduits] = useState<ProduitCatalogue[]>(produitsStore);
+  const [chargement, definirChargement] = useState(false);
   const [recherche, definirRecherche] = useState('');
   const [ongletActif, definirOngletActif] = useState<'produits' | 'commandes'>(
     'produits'
@@ -47,17 +48,27 @@ export function PageCatalogue() {
   useEffect(() => {
     let actif = true;
     definirChargement(true);
-
-    serviceKodan.recupererCatalogue(filtrePole).then((donnees) => {
-      if (!actif) return;
-      definirProduits(donnees);
-      definirChargement(false);
-    });
+    serviceKodan
+      .recupererCatalogue(filtrePole)
+      .then((donnees) => {
+        if (!actif) return;
+        definirProduits(donnees);
+        definirChargement(false);
+      })
+      .catch(() => {
+        if (!actif) return;
+        const filtres =
+          filtrePole === 'tous'
+            ? produitsStore
+            : produitsStore.filter((p) => p.pole === filtrePole);
+        definirProduits(filtres);
+        definirChargement(false);
+      });
 
     return () => {
       actif = false;
     };
-  }, [filtrePole]);
+  }, [filtrePole, produitsStore]);
 
   const produitsFiltres = useMemo(() => {
     const terme = recherche.trim().toLowerCase();

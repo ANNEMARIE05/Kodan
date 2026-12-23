@@ -1,30 +1,54 @@
-import type { AxiosAdapter, AxiosResponse } from 'axios';
-import {
-  POLES_ACTIVITE,
-  PRODUITS_CATALOGUE,
-  SERVICES_KODAN,
-} from '../donnees/donneesKodan';
 import type {
   CommandeClient,
+  ContenuEditorialKodan,
   CoordonneesClient,
   DemandeDevisEnregistree,
   IdentifiantPole,
   LignePanier,
+  LotVillaDuplex,
+  MessageContact,
   ParametresDevis,
+  ParametresSiteKodan,
   PoleActivite,
   ProduitCatalogue,
+  ReservationVilla,
   ServiceKodan,
 } from '../modeles/kodan.types';
 import { clientApiKodan } from './clientApi';
 
+export interface DonneesReservationVillaPayload {
+  lotId: string;
+  lotNom: string;
+  objectif: string;
+  nomComplet: string;
+  telephone: string;
+  email: string;
+  message?: string;
+}
+
+export interface DonneesMessageContactPayload {
+  nom: string;
+  telephone: string;
+  email?: string;
+  besoin: string;
+  message?: string;
+}
+
 /**
- * Interface de contrat métier (Principe d'Inversion de Dépendance - SOLID)
+ * Interface de contrat métier (Principe d'Inversion de Dépendance - SOLID).
+ * Toutes les lectures et écritures métier passent exclusivement par l'API REST backend.
  */
 export interface IServiceKodan {
   recupererPoles(): Promise<PoleActivite[]>;
+  recupererContenuEditorial(): Promise<ContenuEditorialKodan>;
   recupererServices(pole?: IdentifiantPole | 'tous'): Promise<ServiceKodan[]>;
   recupererCatalogue(pole?: IdentifiantPole | 'tous'): Promise<ProduitCatalogue[]>;
-  calculerEstimationDevis(parametres: ParametresDevis): {
+  recupererLotsVillas(): Promise<LotVillaDuplex[]>;
+  recupererParametresSite(): Promise<ParametresSiteKodan>;
+  calculerEstimationDevis(
+    parametres: ParametresDevis,
+    services?: ServiceKodan[]
+  ): {
     minXof: number;
     maxXof: number;
   };
@@ -37,104 +61,26 @@ export interface IServiceKodan {
     client: CoordonneesClient,
     modeLivraison: CommandeClient['modeLivraison']
   ): Promise<CommandeClient>;
+  soumettreReservationVilla(
+    donnees: DonneesReservationVillaPayload
+  ): Promise<ReservationVilla>;
+  envoyerMessageContact(
+    donnees: DonneesMessageContactPayload
+  ): Promise<MessageContact>;
 }
 
-const delaiSimule = (ms: number) =>
-  new Promise((resoudre) => {
-    window.setTimeout(resoudre, ms);
-  });
-
 /**
- * Adaptateur Axios local permettant d'exécuter de véritables flux Axios (requête, intercepteurs,
- * statut HTTP, réponse typée) sans nécessiter de backend actif.
+ * Calcule une fourchette indicative en temps réel côté interface à partir des services reçus de l'API
+ * (le montant officiel est recalculé côté serveur lors de POST /api/kodan/devis).
  */
-const adaptateurLocalKodan: AxiosAdapter = async (config) => {
-  await delaiSimule(240);
-
-  const construireReponse = <T,>(donnees: T, status = 200): AxiosResponse<T> => ({
-    data: donnees,
-    status,
-    statusText: status === 201 ? 'Created' : 'OK',
-    headers: { 'content-type': 'application/json' },
-    config,
-  });
-
-  const url = config.url ?? '';
-
-  if (config.method === 'get' && url === '/poles') {
-    return construireReponse(POLES_ACTIVITE);
-  }
-
-  if (config.method === 'get' && url.startsWith('/services')) {
-    const pole = config.params?.pole as IdentifiantPole | 'tous' | undefined;
-    const resultats =
-      !pole || pole === 'tous'
-        ? SERVICES_KODAN
-        : SERVICES_KODAN.filter((s) => s.pole === pole);
-    return construireReponse(resultats);
-  }
-
-  if (config.method === 'get' && url.startsWith('/catalogue')) {
-    const pole = config.params?.pole as IdentifiantPole | 'tous' | undefined;
-    const resultats =
-      !pole || pole === 'tous'
-        ? PRODUITS_CATALOGUE
-        : PRODUITS_CATALOGUE.filter((p) => p.pole === pole);
-    return construireReponse(resultats);
-  }
-
-  if (config.method === 'post' && url === '/devis') {
-    const corps = typeof config.data === 'string' ? JSON.parse(config.data) : config.data;
-    const estimation = calculerEstimationLocale(corps.parametres);
-    const numeroAleatoire = Math.floor(1000 + Math.random() * 9000);
-    const dossierDevis: DemandeDevisEnregistree = {
-      id: `devis-${Date.now()}`,
-      reference: `KDV-2026-${numeroAleatoire}`,
-      dateSoumission: new Date().toISOString(),
-      statut: 'Étude en cours',
-      parametres: corps.parametres,
-      estimationMinXof: estimation.minXof,
-      estimationMaxXof: estimation.maxXof,
-      client: corps.client,
-    };
-    return construireReponse(dossierDevis, 201);
-  }
-
-  if (config.method === 'post' && url === '/commandes') {
-    const corps = typeof config.data === 'string' ? JSON.parse(config.data) : config.data;
-    const lignes: LignePanier[] = corps.lignes ?? [];
-    const sousTotalXof = lignes.reduce(
-      (acc, ligne) => acc + ligne.produit.prixXof * ligne.quantite,
-      0
-    );
-    const tvaXof = Math.round(sousTotalXof * 0.18);
-    const totalTtcXof = sousTotalXof + tvaXof;
-    const numeroAleatoire = Math.floor(10000 + Math.random() * 89999);
-    const commande: CommandeClient = {
-      id: `cmd-${Date.now()}`,
-      reference: `KCM-2026-${numeroAleatoire}`,
-      dateCreation: new Date().toISOString(),
-      statut: 'Confirmée',
-      lignes,
-      sousTotalXof,
-      tvaXof,
-      totalTtcXof,
-      client: corps.client,
-      modeLivraison: corps.modeLivraison,
-    };
-    return construireReponse(commande, 201);
-  }
-
-  return construireReponse({ message: 'Ressource introuvable' }, 404);
-};
-
-clientApiKodan.defaults.adapter = adaptateurLocalKodan;
-
-export function calculerEstimationLocale(parametres: ParametresDevis): {
+export function calculerEstimationLocale(
+  parametres: ParametresDevis,
+  services: ServiceKodan[] = []
+): {
   minXof: number;
   maxXof: number;
 } {
-  const servicesChoisis = SERVICES_KODAN.filter((s) =>
+  const servicesChoisis = services.filter((s) =>
     parametres.servicesIds.includes(s.id)
   );
 
@@ -186,6 +132,11 @@ class ServiceKodanAxios implements IServiceKodan {
     return reponse.data;
   }
 
+  async recupererContenuEditorial(): Promise<ContenuEditorialKodan> {
+    const reponse = await clientApiKodan.get<ContenuEditorialKodan>('/contenu');
+    return reponse.data;
+  }
+
   async recupererServices(pole: IdentifiantPole | 'tous' = 'tous'): Promise<ServiceKodan[]> {
     const reponse = await clientApiKodan.get<ServiceKodan[]>('/services', {
       params: { pole },
@@ -202,8 +153,18 @@ class ServiceKodanAxios implements IServiceKodan {
     return reponse.data;
   }
 
-  calculerEstimationDevis(parametres: ParametresDevis) {
-    return calculerEstimationLocale(parametres);
+  async recupererLotsVillas(): Promise<LotVillaDuplex[]> {
+    const reponse = await clientApiKodan.get<LotVillaDuplex[]>('/villas/lots');
+    return reponse.data;
+  }
+
+  async recupererParametresSite(): Promise<ParametresSiteKodan> {
+    const reponse = await clientApiKodan.get<ParametresSiteKodan>('/parametres');
+    return reponse.data;
+  }
+
+  calculerEstimationDevis(parametres: ParametresDevis, services: ServiceKodan[] = []) {
+    return calculerEstimationLocale(parametres, services);
   }
 
   async soumettreDemandeDevis(
@@ -227,6 +188,23 @@ class ServiceKodanAxios implements IServiceKodan {
       client,
       modeLivraison,
     });
+    return reponse.data;
+  }
+
+  async soumettreReservationVilla(
+    donnees: DonneesReservationVillaPayload
+  ): Promise<ReservationVilla> {
+    const reponse = await clientApiKodan.post<ReservationVilla>(
+      '/villas/reservations',
+      donnees
+    );
+    return reponse.data;
+  }
+
+  async envoyerMessageContact(
+    donnees: DonneesMessageContactPayload
+  ): Promise<MessageContact> {
+    const reponse = await clientApiKodan.post<MessageContact>('/messages', donnees);
     return reponse.data;
   }
 }

@@ -20,16 +20,26 @@ import {
   connecterUtilisateur,
   deconnecterUtilisateur,
 } from '../magasin/trancheAuthentification';
+import { definirHistoriqueDevis } from '../magasin/trancheDevis';
 import {
   naviguerVers,
   revenirPagePrecedente,
 } from '../magasin/trancheNavigation';
+import { definirHistoriqueCommandes } from '../magasin/tranchePanier';
 import { ImageResiliente } from '../composants/ImageResiliente';
+import {
+  definirJetonClientApi,
+  extraireMessageErreurApi,
+} from '../services/clientApi';
+import { serviceClientAuth } from '../services/serviceClientAuth';
 
 export function PageConnexion() {
   const dispatch = utiliserDispatchKodan();
   const utilisateur = utiliserSelecteurKodan(
     (e) => e.authentification.utilisateur
+  );
+  const parametresSite = utiliserSelecteurKodan(
+    (e) => e.backoffice.parametresSite
   );
   const { historiqueCommandes, devise } = utiliserSelecteurKodan(
     (e) => e.panier
@@ -45,6 +55,7 @@ export function PageConnexion() {
   const [confirmationMdp, definirConfirmationMdp] = useState('');
   const [afficherMdp, definirAfficherMdp] = useState(false);
   const [erreur, definirErreur] = useState('');
+  const [chargement, definirChargement] = useState(false);
 
   const formulaireRef = useRef<HTMLDivElement>(null);
 
@@ -63,7 +74,14 @@ export function PageConnexion() {
     );
   }, [mode, utilisateur]);
 
-  const soumettre = (ev: FormEvent) => {
+  const gererDeconnexion = () => {
+    definirJetonClientApi(null);
+    dispatch(deconnecterUtilisateur());
+    dispatch(definirHistoriqueCommandes([]));
+    dispatch(definirHistoriqueDevis([]));
+  };
+
+  const soumettre = async (ev: FormEvent) => {
     ev.preventDefault();
     definirErreur('');
 
@@ -72,43 +90,80 @@ export function PageConnexion() {
       definirErreur('Veuillez saisir une adresse e-mail professionnelle valide.');
       return;
     }
-    if (motDePasse.trim().length < 6) {
-      definirErreur('Le mot de passe doit contenir au moins 6 caractères.');
-      return;
-    }
 
     if (mode === 'inscription') {
       if (!nomComplet.trim()) {
         definirErreur('Veuillez renseigner votre nom et prénom.');
         return;
       }
+      if (motDePasse.length < 8) {
+        definirErreur('Le mot de passe doit contenir au moins 8 caractères.');
+        return;
+      }
       if (motDePasse !== confirmationMdp) {
         definirErreur('Les mots de passe saisis ne correspondent pas.');
         return;
       }
+    } else if (!motDePasse) {
+      definirErreur('Veuillez saisir votre mot de passe.');
+      return;
     }
 
-    const nomFinal =
-      nomComplet.trim() ||
-      email
-        .trim()
-        .split('@')[0]
-        .replace(/[._-]+/g, ' ')
-        .replace(/\b\w/g, (l) => l.toUpperCase());
+    try {
+      definirChargement(true);
+      const reponse =
+        mode === 'inscription'
+          ? await serviceClientAuth.inscrire({
+              nomComplet: nomComplet.trim(),
+              entreprise: entreprise.trim(),
+              email: email.trim(),
+              telephone: telephone.trim(),
+              motDePasse,
+            })
+          : await serviceClientAuth.connecter({
+              email: email.trim(),
+              motDePasse,
+            });
 
-    dispatch(
-      connecterUtilisateur({
-        id: `usr-${Date.now()}`,
-        nomComplet: nomFinal,
-        entreprise: entreprise.trim() || 'Client KODAN',
-        email: email.trim(),
-        telephone: telephone.trim(),
-        dateConnexion: new Date().toISOString(),
-      })
-    );
+      definirJetonClientApi(reponse.token);
+      dispatch(
+        connecterUtilisateur({
+          jetonBearer: reponse.token,
+          utilisateur: {
+            id: reponse.client.id,
+            nomComplet: reponse.client.nomComplet,
+            entreprise: reponse.client.entreprise || 'Client KODAN',
+            email: reponse.client.email,
+            telephone: reponse.client.telephone,
+            dateConnexion: new Date().toISOString(),
+          },
+        })
+      );
 
-    definirMotDePasse('');
-    definirConfirmationMdp('');
+      try {
+        const historique = await serviceClientAuth.recupererHistorique(
+          reponse.token
+        );
+        dispatch(definirHistoriqueCommandes(historique.commandes));
+        dispatch(definirHistoriqueDevis(historique.devis));
+      } catch {
+        // L'historique sera rechargé par le cycle principal si besoin
+      }
+
+      definirMotDePasse('');
+      definirConfirmationMdp('');
+    } catch (err) {
+      definirErreur(
+        extraireMessageErreurApi(
+          err,
+          mode === 'inscription'
+            ? 'Impossible de créer le compte client.'
+            : 'Adresse e-mail ou mot de passe incorrect.'
+        )
+      );
+    } finally {
+      definirChargement(false);
+    }
   };
 
   return (
@@ -190,12 +245,14 @@ export function PageConnexion() {
               </ul>
             </div>
 
-            <div className="relative z-10 mt-10 border-t border-white/15 pt-5 text-xs text-slate-400">
-              Permanence opérationnelle :{' '}
-              <span className="chiffres-tabulaires text-slate-200">
-                +225 01 40 39 30 15
-              </span>
-            </div>
+            {parametresSite.telephoneAffiche && (
+              <div className="relative z-10 mt-10 border-t border-white/15 pt-5 text-xs text-slate-400">
+                Permanence opérationnelle :{' '}
+                <span className="chiffres-tabulaires text-slate-200">
+                  {parametresSite.telephoneAffiche}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Colonne droite : Connexion / Inscription OU Profil connecté */}
@@ -227,7 +284,7 @@ export function PageConnexion() {
 
                   <button
                     type="button"
-                    onClick={() => dispatch(deconnecterUtilisateur())}
+                    onClick={gererDeconnexion}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#e8e8e2] px-4 py-2 text-xs font-semibold text-[#9a7b45] transition-colors hover:bg-[#183b32] hover:text-white"
                   >
                     <LogOut className="h-4 w-4" aria-hidden="true" />
@@ -344,7 +401,7 @@ export function PageConnexion() {
                   {erreur && (
                     <div
                       role="alert"
-                      className="rounded-md border border-[#9a7b45]/30 bg-[#c5a46d]/10 p-3.5 text-xs font-medium text-[#9a7b45]"
+                      className="rounded-md border border-[#DC2626]/30 bg-[#DC2626]/5 p-3.5 text-xs font-medium text-[#991B1B]"
                     >
                       {erreur}
                     </div>
@@ -387,7 +444,7 @@ export function PageConnexion() {
                             type="tel"
                             value={telephone}
                             onChange={(e) => definirTelephone(e.target.value)}
-                            placeholder="+228 90 00 00 00"
+                            placeholder="+225 01 00 00 00 00"
                             className="mt-1.5 w-full rounded-md border border-[#e8e8e2] px-3.5 py-2.5 text-sm text-[#17231f] focus:border-[#183b32] focus:outline-none"
                           />
                         </div>
@@ -422,10 +479,14 @@ export function PageConnexion() {
                         <input
                           type={afficherMdp ? 'text' : 'password'}
                           required
-                          minLength={6}
+                          minLength={mode === 'inscription' ? 8 : 1}
                           value={motDePasse}
                           onChange={(e) => definirMotDePasse(e.target.value)}
-                          placeholder="Minimum 6 caractères"
+                          placeholder={
+                            mode === 'inscription'
+                              ? 'Minimum 8 caractères'
+                              : 'Votre mot de passe'
+                          }
                           className="w-full rounded-md border border-[#e8e8e2] py-2.5 pr-10 pl-3.5 text-sm text-[#17231f] focus:border-[#183b32] focus:outline-none"
                         />
                         <button
@@ -455,7 +516,7 @@ export function PageConnexion() {
                         <input
                           type={afficherMdp ? 'text' : 'password'}
                           required
-                          minLength={6}
+                          minLength={8}
                           value={confirmationMdp}
                           onChange={(e) => definirConfirmationMdp(e.target.value)}
                           placeholder="Répétez le mot de passe"
@@ -467,12 +528,15 @@ export function PageConnexion() {
 
                   <button
                     type="submit"
-                    className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#183b32] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#183b32]"
+                    disabled={chargement}
+                    className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#183b32] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#102820] disabled:opacity-60"
                   >
                     <span>
-                      {mode === 'connexion'
-                        ? 'Se connecter à mon espace'
-                        : 'Créer mon compte KODAN'}
+                      {chargement
+                        ? 'Authentification en cours...'
+                        : mode === 'connexion'
+                          ? 'Se connecter à mon espace'
+                          : 'Créer mon compte KODAN'}
                     </span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>

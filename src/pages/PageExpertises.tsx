@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, FileText } from 'lucide-react';
 import { animerVagueCartesAnimeJs } from '../animations/moteurAnimations';
-import { formaterMontant, POLES_ACTIVITE } from '../donnees/donneesKodan';
+import { formaterMontant } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import { preremplirDepuisService } from '../magasin/trancheDevis';
 import {
@@ -26,25 +26,39 @@ export function PageExpertises() {
   const dispatch = utiliserDispatchKodan();
   const filtreActif = utiliserSelecteurKodan((e) => e.navigation.filtrePoleExpertises);
   const devise = utiliserSelecteurKodan((e) => e.panier.devise);
+  const servicesStore = utiliserSelecteurKodan((e) => e.backoffice.services);
+  const polesActivite = utiliserSelecteurKodan(
+    (e) => e.backoffice.contenuEditorial?.polesActivite ?? []
+  );
 
-  const [services, definirServices] = useState<ServiceKodan[]>([]);
-  const [chargement, definirChargement] = useState(true);
+  const [services, definirServices] = useState<ServiceKodan[]>(servicesStore);
+  const [chargement, definirChargement] = useState(false);
   const grilleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let actif = true;
     definirChargement(true);
-
-    serviceKodan.recupererServices(filtreActif).then((donnees) => {
-      if (!actif) return;
-      definirServices(donnees);
-      definirChargement(false);
-    });
+    serviceKodan
+      .recupererServices(filtreActif)
+      .then((donnees) => {
+        if (!actif) return;
+        definirServices(donnees);
+        definirChargement(false);
+      })
+      .catch(() => {
+        if (!actif) return;
+        const filtres =
+          filtreActif === 'tous'
+            ? servicesStore
+            : servicesStore.filter((s) => s.pole === filtreActif);
+        definirServices(filtres);
+        definirChargement(false);
+      });
 
     return () => {
       actif = false;
     };
-  }, [filtreActif]);
+  }, [filtreActif, servicesStore]);
 
   useEffect(() => {
     if (!chargement && services.length > 0) {
@@ -58,7 +72,7 @@ export function PageExpertises() {
   const poleCourant =
     filtreActif === 'tous'
       ? null
-      : POLES_ACTIVITE.find((p) => p.id === filtreActif) ?? null;
+      : polesActivite.find((p) => p.id === filtreActif) ?? null;
 
   return (
     <div className="bg-[#f7f5ef]">

@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { animerEntreeSectionGsap } from '../animations/moteurAnimations';
-import {
-  IMAGES_KODAN,
-  INFOS_CONTACT_KODAN,
-  LOGO_KODAN,
-  TEMOIGNAGES_KODAN,
-} from '../donnees/donneesKodan';
-import { utiliserDispatchKodan } from '../magasin/crochets';
+import { IMAGES_KODAN, LOGO_KODAN } from '../donnees/donneesKodan';
+import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
+import { ajouterMessageContact } from '../magasin/trancheBackoffice';
 import { naviguerVers } from '../magasin/trancheNavigation';
 import { CarteAnimeeGsap } from '../composants/CarteAnimeeGsap';
 import { ImageResiliente } from '../composants/ImageResiliente';
+import { extraireMessageErreurApi } from '../services/clientApi';
+import { serviceKodan } from '../services/serviceKodan';
 import {
   construireLienWhatsApp,
   construireMessageContact,
@@ -47,6 +45,12 @@ const PRINCIPES_INGENIERIE = [
 
 export function PageGroupe() {
   const dispatch = utiliserDispatchKodan();
+  const parametresSite = utiliserSelecteurKodan(
+    (e) => e.backoffice.parametresSite
+  );
+  const temoignages = utiliserSelecteurKodan(
+    (e) => e.backoffice.contenuEditorial?.temoignages ?? []
+  );
   const principesRef = useRef<HTMLElement>(null);
   const temoignagesRef = useRef<HTMLElement>(null);
 
@@ -55,6 +59,7 @@ export function PageGroupe() {
   const [sujet, definirSujet] = useState('Sécurité & Intervention');
   const [message, definirMessage] = useState('');
   const [erreur, definirErreur] = useState('');
+  const [envoiEnCours, definirEnvoiEnCours] = useState(false);
   const [envoye, definirEnvoye] = useState(false);
 
   useEffect(() => {
@@ -69,7 +74,7 @@ export function PageGroupe() {
     };
   }, []);
 
-  const envoyerMessage = (ev: FormEvent) => {
+  const envoyerMessage = async (ev: FormEvent) => {
     ev.preventDefault();
     definirErreur('');
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -81,10 +86,30 @@ export function PageGroupe() {
       definirErreur('Veuillez saisir une adresse e-mail valide.');
       return;
     }
-    definirEnvoye(true);
-    definirNom('');
-    definirEmail('');
-    definirMessage('');
+    try {
+      definirEnvoiEnCours(true);
+      const enregistre = await serviceKodan.envoyerMessageContact({
+        nom: nom.trim(),
+        telephone: 'Via formulaire Groupe',
+        email: email.trim(),
+        besoin: sujet,
+        message: message.trim(),
+      });
+      dispatch(ajouterMessageContact(enregistre));
+      definirEnvoye(true);
+      definirNom('');
+      definirEmail('');
+      definirMessage('');
+    } catch (err) {
+      definirErreur(
+        extraireMessageErreurApi(
+          err,
+          'Impossible de transmettre votre message au serveur. Veuillez réessayer.'
+        )
+      );
+    } finally {
+      definirEnvoiEnCours(false);
+    }
   };
 
   return (
@@ -177,7 +202,7 @@ export function PageGroupe() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {TEMOIGNAGES_KODAN.map((tem) => (
+            {temoignages.map((tem) => (
               <CarteAnimeeGsap
                 key={tem.id}
                 attributAnimation="data-temoignage"
@@ -225,19 +250,19 @@ export function PageGroupe() {
               <div>
                 <dt className="text-xs text-[#69736e]">Permanence opérationnelle 24/7 & WhatsApp</dt>
                 <dd className="chiffres-tabulaires font-semibold text-[#17231f]">
-                  {INFOS_CONTACT_KODAN.telephoneAffiche}
+                  {parametresSite.telephoneAffiche}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-[#69736e]">Courriel direction</dt>
                 <dd className="font-semibold text-[#17231f]">
-                  {INFOS_CONTACT_KODAN.email}
+                  {parametresSite.email}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-[#69736e]">Localisation</dt>
                 <dd className="font-semibold text-[#17231f]">
-                  {INFOS_CONTACT_KODAN.adresse}
+                  {parametresSite.adresse}
                 </dd>
               </div>
             </dl>
@@ -344,9 +369,10 @@ export function PageGroupe() {
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <button
                 type="submit"
-                className="min-h-[46px] w-full cursor-pointer rounded-md bg-[#183b32] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#102820] sm:w-auto"
+                disabled={envoiEnCours}
+                className="min-h-[46px] w-full cursor-pointer rounded-md bg-[#183b32] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#102820] disabled:opacity-60 sm:w-auto"
               >
-                Transmettre le message
+                {envoiEnCours ? 'Transmission en cours...' : 'Transmettre le message'}
               </button>
               <button
                 type="button"

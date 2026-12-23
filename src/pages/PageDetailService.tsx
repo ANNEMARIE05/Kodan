@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { animerEntreeSectionGsap } from '../animations/moteurAnimations';
-import { formaterMontant, SERVICES_KODAN } from '../donnees/donneesKodan';
+import { formaterMontant } from '../donnees/donneesKodan';
 import { utiliserDispatchKodan, utiliserSelecteurKodan } from '../magasin/crochets';
 import { preremplirDepuisService } from '../magasin/trancheDevis';
 import {
@@ -27,11 +27,12 @@ const NOMS_POLES = {
 export function PageDetailService({ service }: ProprietesPageDetailService) {
   const dispatch = utiliserDispatchKodan();
   const devise = utiliserSelecteurKodan((e) => e.panier.devise);
+  const servicesStore = utiliserSelecteurKodan((e) => e.backoffice.services);
   const corpsRef = useRef<HTMLElement>(null);
 
-  const autresServicesDuPole = SERVICES_KODAN.filter(
-    (s) => s.pole === service.pole && s.id !== service.id
-  ).slice(0, 3);
+  const autresServicesDuPole = servicesStore
+    .filter((s) => s.pole === service.pole && s.id !== service.id)
+    .slice(0, 3);
 
   useEffect(() => {
     const ctx = animerEntreeSectionGsap(corpsRef.current, '[data-bloc-detail]');
